@@ -1,4 +1,14 @@
-Table:
+This page provides a reference of the HomeKit characteristics that homebridge-hue uses.  For each characteristic, it lists the following attributes:
+
+Column | Description
+--- | ---
+__Characteristic__ | The HomeKit characteristic type.<br>Characteristics marked with an asterisk (\*) are custom defined, and might not be supported by all HomeKit apps.
+__W__(riteable) | Indicates whether the characteristic value can be changed from HomeKit.
+__Resource__ | The type of resource for which the characteristic is created.
+__Attribute__ | The Hue bridge attribute to which the characteristic value relates.
+__Notes__ | Notes where applicable.
+
+Here's the overview:
 
 Characteristic | W | Resource | Attribute | Notes
 ---------------| --- | -------- | --------- | -----
