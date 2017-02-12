@@ -1,26 +1,25 @@
 The table below provides an overview of the devices supported by homebridge-hue.
 
 
-Device | Resource | Type | Attribute | Service | Characteristic | Write
------- | -------- | ---- | --------- | --------| -------------- | ---
-Hue bridge | -- | -- | _(heartrate)_ | _(custom)_ | `HeartRate`* | Yes
-Hue bridge | config | -- | `UTC` | _(custom)_ | `LastUpdated`* | No
-Hue bridge | config | -- | `modelid` | `AccessoryInformation` | `Model` | No
-Hue bridge | config | -- | `bridgeid` | `AccessoryInformation` | `SerialNumber` | No
-Hue bridge | config | -- | `modelid` | `AccessoryInformation` | `SerialNumber` | No
-Hue bridge | config | -- | `bridgeid` | `AccessoryInformation` | `SerialNumber` | No
-Hue bridge | config | -- | `UTC` | _(custom)_ | `LastUpdated`* | No
-_(any)_ | _(any)_ | -- | _(resource)_ | _(any)_ | `Resource` | No
-Hue motion sensor | sensor | `ZLLPresence` | `state.presence` | `MotionSensor` | `MotionDetected` | No
-Hue motion sensor | sensor | `ZLLLightLevel` | `state.lightlevel` | `LightSensor` | `CurrentAmbientLightLevel` | No
-Hue motion sensor | `/sensor/y` | `ZLLLightLevel` | `state.dark` | `LightSensor` | `Dark`* | No
-Hue motion sensor | `/sensor/y` | `ZLLLightLevel` | `state.daylight` | `LightSensor` | `Daylight`* | No
-Hue motion sensor | `/sensor/z` | `ZLLPresence` | `state.presence` | `MotionSensor` | `MotionDetected` | No
-Daylight sensor | `/sensors/1` | `Daylight` | `state.daylight` | `LightSensor` | `CurrentAmbientLightLevel`<br>`Daylight`* | No<br>No
--- | `/sensors/x` | `CLIPGenericFlag` | `state.flag` | `Switch` | `On` | Yes
--- | `/sensors/x` | `CLIPGenericStatus` | `state.status` | _(custom)_ | `Status`* | Yes
--- | `/sensors/x` | _(any)_ | `state.lastupdated` | _(any)_ | `LastUpdated`* | No
--- | `/sensors/x` | _(any)_ | `config.on` | _(any)_ | `LastUpdated`* | No
--- | `/sensors/x` | _(any)_ | `state.lastupdated` | _(any)_ | `LastUpdated`* | No
--- | `/sensors/x` | _(any)_ | `state.lastupdated` | _(any)_ | `LastUpdated`* | No
--- | `/sensors/x` | _(any)_ | `state.lastupdated` | _(any)_ | `LastUpdated`* | No
+Device | Resource | Type | Service | Notes
+------ | -------- | ---- | ------- | -----
+Hue bridge | bridge | -- | `AccessoryInformation`<br>_(custom)_ | <br>_Heartrate_ service
+Hue bridge | schedule | -- | _(custom)_ | Schedule service
+Hue bridge | rule | -- | _(custom)_ | Rule service
+Hue motion sensor <br>_(motion)_ | sensor | `ZLLPresence` | `AccessoryInformation`<br>`MotionSensor`<br>`BatteryService` |<br><br>Battery
+Hue motion sensor <br>_(light level)_ | sensor | `ZLLLightLevel` | `AccessoryInformation`<br>`LightSensor`<br>`BatteryService` |<br><br>Battery
+Hue motion sensor <br>_(temperature)_ | sensor | `ZLLTemperature` | `AccessoryInformation`<br>`TemperatureSensor`<br>`BatteryService` |<br><br>Battery
+Hue motion sensor<br>_(future)_ | sensor<br>sensor<br>sensor<br>sensor<br>sensor | `ZLLPresence`<br>`ZLLPresence`<br>`ZLLLightLevel`<br>`ZLLTemperature`<br>`ZLLPresence`<br> | `AccessoryInformation` <br>`MotionSensor` <br>`LightSensor` <br>`LightSensor` <br>`BatteryService` | <br><br><br><br>Battery
+Hue tap | sensor | `ZGPSwitch` | `AccessoryInformation`<br> `StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StateFullProgrammableSwitch` | <br>Button 1 <br>Button 2 <br>Button 3 <br>Button 4 <br>Sensor state and config
+Hue dimmer switch | sensor | `ZLLSwitch` | `StatelessProgrammableSwitch`<br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatefullProgrammableSwitch` <br>`BatteryService` | _On_ button <br>_Dim Up_ button <br>_Dim Down_ button <br>_Off_ button <br>Sensor state and config <br>Battery
+Daylight sensor | sensor | `Daylight` | `LightSensor` |
+CLIP sensor | sensor | `CLIPSwitch` | -- | Not supported
+CLIP sensor | sensor | `CLIPOpenClose` | `ContactSensor` |
+CLIP sensor | sensor | `CLIPPresence`<br>`Geofence` | `OccupancySensor` |
+CLIP sensor | sensor | `CLIPTemperature` | `TemperatureSensor` |
+CLIP sensor | sensor | `CLIPHumidity` | `HumiditySensor` |
+CLIP sensor | sensor | `CLIPLightLevel` | `LightSensor` |
+CLIP sensor | sensor | `CLIPGenericFlag` | `Switch` |
+CLIP sensor | sensor | `CLIPGenericStatus` | _(custom)_ |
+Light | light | `On/Off plug-in unit` | `Switch` |
+Light | light | `Dimmable light`<br>`Color temperature light`<br>`Color light`<br>`Extended color light` | `Lightbulb` |
