@@ -3,12 +3,12 @@ The table below provides an overview of the devices supported by homebridge-hue.
 
 Device | Resource | Service | Notes
 ------ | -------- | ------- | -----
-Hue bridge | bridge | `AccessoryInformation`<br>_(custom)_ | <br>_Heartrate_ service
-Hue bridge | schedule | _(custom)_ | Schedule service
-Hue bridge | rule | _(custom)_ | Rule service
-Hue motion sensor <br>_(motion)_ | `ZLLPresence` sensor | `AccessoryInformation`<br>`MotionSensor`<br>`BatteryService` |<br><br>Battery
-Hue motion sensor <br>_(light level)_ | `ZLLLightLevel` sensor | `AccessoryInformation`<br>`LightSensor`<br>`BatteryService` |<br><br>Battery
-Hue motion sensor <br>_(temperature)_ | `ZLLTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`<br>`BatteryService` |<br><br>Battery
+Hue bridge | bridge | `AccessoryInformation`<br>_(custom)_ | <br>_Heartrate_
+Hue bridge | schedule | _(custom)_ |
+Hue bridge | rule | _(custom)_ |
+Hue motion sensor <br>_(motion)_ | `ZLLPresence` sensor | `AccessoryInformation`<br>`MotionSensor`<br>`BatteryService` |
+Hue motion sensor <br>_(light level)_ | `ZLLLightLevel` sensor | `AccessoryInformation`<br>`LightSensor`<br>`BatteryService` |
+Hue motion sensor <br>_(temperature)_ | `ZLLTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`<br>`BatteryService` |
 
 Hue motion sensor<br>_(future)_ | sensor<br>sensor<br>sensor<br>sensor<br>sensor | `ZLLPresence`<br>`ZLLPresence`<br>`ZLLLightLevel`<br>`ZLLTemperature`<br>`ZLLPresence`<br> | `AccessoryInformation` <br>`MotionSensor` <br>`LightSensor` <br>`LightSensor` <br>`BatteryService` | <br><br><br><br>Battery
 Hue tap | sensor | `ZGPSwitch` | `AccessoryInformation`<br> `StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StateFullProgrammableSwitch` | <br>Button 1 <br>Button 2 <br>Button 3 <br>Button 4 <br>Sensor state and config
