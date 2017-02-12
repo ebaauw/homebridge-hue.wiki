@@ -1,9 +1,8 @@
 Table:
 
-header | header
-------| ----
-row | row
-
+Characteristic | W | Resource | Attribute | Notes
+-------------- | - | -------- | --------- | -----
+test | test | test | test | test
 
 | Characteristic | W | Resource | Attribute | Notes |  
 | ---------------| - | -------- | --------- | ----- |  
