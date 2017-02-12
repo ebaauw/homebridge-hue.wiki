@@ -1,5 +1,5 @@
 | Characteristic | W | Resource | Attribute | Notes |  
-| ---------------| - | -------- | --------- | ----- |
+| ---------------| - | -------- | --------- | ----- |  
 | `AnyOn` | Y | group | `state.any_on`<br>`action.on`| The value shown in HomeKit is derived from `state.any_on`, changes from HomeKit are applied to `action.on`.  See also `On`. |
 
 
