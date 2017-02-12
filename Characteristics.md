@@ -1,6 +1,6 @@
 Table:
 
-Characteristic | Write | Resource | Attribute | Notes
+Characteristic | Wr | Resource | Attribute | Notes
 -------------- | ----- | -------- | --------- | -----
 test | test | test | test | test
 
