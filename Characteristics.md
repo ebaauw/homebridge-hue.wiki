@@ -1,7 +1,7 @@
 Table:
 
 Characteristic | W | Resource | Attribute | Notes
--------------- | ----- | -------- | --------- | -----
+-------------- | -- | -------- | --------- | -----
 test | test | test | test | test
 
 | Characteristic | W | Resource | Attribute | Notes |  
