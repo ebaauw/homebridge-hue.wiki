@@ -1,10 +1,8 @@
 Table:
 
-| Characteristic | W | Resource | Attribute | Notes |  
-| ---------------| --- | -------- | --------- | ----- |  
-| `AnyOn` | Y | group | `state.any_on`<br>`action.on`| The value shown in HomeKit is derived from `state.any_on`, changes from HomeKit are applied to `action.on`.  See also `On`. |
-
-
+Characteristic | W | Resource | Attribute | Notes
+---------------| --- | -------- | --------- | -----
+`AnyOn` | Y | group | `state.any_on`<br>`action.on`| The value shown in HomeKit is derived from `state.any_on`, changes from HomeKit are applied to `action.on`.  See also `On`.
 `BatteryLevel` |N| sensor | `config.battery` | Only for battery-powered ZigBee devices.
 `Brightness` |Y| light<br>group| `state.bri`<br>`action.bri` | Only for (groups containing) lights that support dimming.
 `ChargingState` |N| sensor | `config.battery` | Only applicable for battery-powered ZigBee devices.<br>The value is always set to _Not Chargeable_.  This characteristic has to be included as it is mandatory for a `BatteryService` service.
