@@ -1,4 +1,4 @@
-The table below provides an overview of the devices supported by homebridge-hue.
+The table below provides an overview of the Hue-connected devices supported by homebridge-hue.
 
 See [Supported Devices](https://developers.meethue.com/documentation/supported-devices) on the Hue Developer's portal for an overview of the devices supported by the Hue bridge.
 
