@@ -1,25 +1,21 @@
-This page provides a reference of the HomeKit characteristics that homebridge-hue uses.  For each characteristic, it lists the following attributes:
+The table below provides a overview of the HomeKit characteristics that homebridge-hue creates.
 
-Column | Description
---- | ---
-__Characteristic__ | The HomeKit characteristic type.<br>Characteristics marked with an asterisk (\*) are custom defined, and might not be supported by all HomeKit apps.
-__W__(riteable) | Indicates whether the characteristic value can be changed from HomeKit.
-__Resource__ | The type of resource for which the characteristic is created.
-__Attribute__ | The Hue bridge attribute to which the characteristic value relates.
-__Notes__ | Notes where applicable.
-
-Here's the overview:
+Characteristics marked with an asterisk (\*) are custom defined, and might not be supported by all HomeKit apps.  __W__(riteable) indicates whether the characteristic value can be changed from HomeKit.  __Resource__ contains the type of resource for which the characteristic is created.  __Attribute__ contain the Hue bridge attribute to which the characteristic value relates.
 
 Characteristic | W | Resource | Attribute | Notes
 ---------------| --- | -------- | --------- | -----
 `AnyOn` | Y | group | `state.any_on`<br>`action.on`| The value shown in HomeKit is derived from `state.any_on`, changes from HomeKit are applied to `action.on`.  See also `On`.
 `BatteryLevel` |N| sensor | `config.battery` | Only for battery-powered ZigBee devices.
-`Brightness` |Y| light<br>group| `state.bri`<br>`action.bri` | Only for (groups containing) lights that support dimming.
-`ChargingState` |N| sensor | `config.battery` | Only applicable for battery-powered ZigBee devices.<br>The value is always set to _Not Chargeable_.  This characteristic has to be included as it is mandatory for a `BatteryService` service.
-`ColorTemperature`* |Y| light<br>group| `state.ct`<br>`action.ct` | Only for (groups containing) lights that support colour temperature.
+`Brightness` |Y| light<br> | `state.bri` | Only for lights that support dimming.
+`Brightness` |Y| group| `action.bri` | Only for groups containing lights that support dimming.
+`ChargingState` |N| sensor | `config.battery` | Only for battery-powered ZigBee devices.<br>The value is always set to _Not Chargeable_.  This characteristic is created nonetheless, because it is mandatory for a `BatteryStatus` service.
+`ColorTemperature`* |Y| light | `state.ct` | Only for lights that support colour temperature.
+`ColorTemperature`* |Y| group| `action.ct` | Only for groups containing lights that support colour temperature.
 `Dark`* |N| sensor | `state.dark` | Only for `ZLLLightLevel` sensors.
 `Daylight`* |N| sensor | `state.daylight` | Only for `ZLLLightLevel` and `Daylight` sensors.
-`Enabled`* |Y| sensor<br>schedule<br>rule | `config.on`<br>`status`<br>`status` | See also `StatusActive`.<br>The use of a custom characteristic instead of `Active` is deliberate, so Siri cannot disable unintentionally sensors, schedules, or rules.
+`Enabled`* |Y| sensor | `config.on` | See also `StatusActive`.<br>The use of a custom characteristic instead of `Active` is deliberate, so Siri cannot unintentionally disable the sensor.
+`Enabled`* |Y| schedule | `status` | See also `StatusActive`.<br>The use of a custom characteristic instead of `Active` is deliberate, so Siri cannot unintentionally disable the schedule.
+`Enabled`* |Y| rule | `status` | See also `StatusActive`.<br>The use of a custom characteristic instead of `Active` is deliberate, so Siri cannot unintentionally disable the rule.
 `Heartrate`* |Y| -- | -- | Rate at which homebridge-hue polls the bridge.
 `Hue` |Y| light<br>group| `state.xy`<br>`action.xy` | Only for (groups containing) lights that support colour.<br> Both `Hue` and `Saturation` are based on `xy`.
 `LastTriggered`* |N| rule | `lasttriggered` | Time when the rule was last triggered.
