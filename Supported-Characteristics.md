@@ -1,6 +1,6 @@
 The table below provides a overview of the HomeKit characteristics supported by homebridge-hue.
 
-Characteristics marked with an asterisk (\*) are custom defined, and might not be supported by all HomeKit apps.  __W__(riteable) indicates whether the characteristic value can be changed from HomeKit.  __Resource__ contains the type of resource for which the characteristic is created.  __Attribute__ contain the Hue bridge attribute to which the characteristic value relates.
+Characteristics marked with an asterisk (\*) are custom defined, and might not be supported by all HomeKit apps.  __W__(riteable) indicates whether the characteristic value can be changed from HomeKit.  __Resource__ contains the type of Hue bridge resource for which the characteristic is created.  __Attribute__ contains the Hue bridge attribute to which the characteristic value relates.
 
 Characteristic | W | Resource | Attribute | Notes
 ---------------| --- | -------- | --------- | -----
