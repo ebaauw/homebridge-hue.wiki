@@ -1,24 +1,25 @@
 
-The Hue Developer's portal lists the types of [sensors](https://developers.meethue.com/documentation/supported-sensors), [lights](https://developers.meethue.com/documentation/supported-lights), and [luminaires](https://developers.meethue.com/documentation/multisource-luminaires) supported by the Hue bridge.
+This page provides an overview of the devices supported by homebridge-hue.
 
-The table below provides an overview of the Hue bridge (connected) devices supported by homebridge-hue.
+### Introduction
+For each device, the overview table lists the corresponding Hue bridge resource and the HomeKit services homebridge-hue creates for each resource.  Services marked with an asterisk (\*) are not yet implemented.
 
-For each device, the table shows the corresponding Hue bridge resource and the types of the HomeKit services homebridge-hue creates for the resource.  Note that custom services might not be supported by all HomeKit apps.  Services marked with an asterisk (\*) are not yet implemented.
+Some devices, like the Hue motion sensor, use multiple Hue bridge resources.  For these devices, homebridge-hue currently creates an accessory per resource, containing the services for that resource.  These accessories are marked with a plus (+).  
+Once homebridge-hue will have changed to homebridge's dynamic accessory model (see issue #4) these accessories will be deprecated.  Instead, homebridge-hue will create a single accessory for the device, containing the services of the resources used by the accessory.  These future accessories are marked an asterisk (\*).  See notes below for details.
 
-Some devices, like the Hue motion sensor, use multiple resources on the Hue bridge.  For these devices, homebridge-hue currently creates an accessory (marked +) per resource.  Once homebridge-hue will have changed to homebridge's dynamic accessory model (see issue #4), homebridge-hue will create a single accessory (marked \*) with a service per resource.  See notes below for details.
+Some Hue bridge resources do not correspond to a connected device.  These are listed under the _Hue bridge_ device, at the end of the overview.  For some of these, like the built-in `Daylight` sensor, homebridge-hue creates a separate accessory (with a corresponding `AccessoryInformation` service), for others, like schedules, homebridge-hue adds the corresponding services to the Hue bridge accessory.  See notes below for details.
 
-Some Hue bridge resources do not correspond to a connected device.  For some of these, like the built-in `Daylight` sensor, homebridge-hue creates a separate accessory (with a corresponding `AccessoryInformation` service), for others, like schedules, homebridge-hue adds the corresponding services to the Hue bridge accessory.  See notes below for details.
-
-Device | Bridge Resource | HomeKit Services
------- | -------- | --------
-Hue motion sensor+ | `ZLLPresence` sensor | `AccessoryInformation`<br>`MotionSensor`<br>`BatteryService`
-Hue motion sensor+ | `ZLLLightLevel` sensor |  `AccessoryInformation`<br>`LightSensor`<br>`BatteryService`
-Hue motion sensor+ | `ZLLTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`<br>`BatteryService`
-Hue motion sensor\* |  <br>`ZLLPresence` sensor<br>`ZLLLightLevel` sensor<br>`ZLLTemperature` sensor<br><br> | `AccessoryInformation` <br>`MotionSensor` <br>`LightSensor` <br>`TemperatureSensor` <br>`BatteryService`
+### Overview
+Device | Bridge Resource(s) | HomeKit Service(s)
+------ | --------------- | ---------------
+Hue motion sensor+ | `ZLLPresence` sensor | `AccessoryInformation`<br>`MotionSensor`<br>`Battery`
+Hue motion sensor+ | `ZLLLightLevel` sensor |  `AccessoryInformation`<br>`LightSensor`<br>`Battery`
+Hue motion sensor+ | `ZLLTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`<br>`Battery`
+Hue motion sensor\* |  <br>`ZLLPresence` sensor<br>`ZLLLightLevel` sensor<br>`ZLLTemperature` sensor<br><br> | `AccessoryInformation` <br>`MotionSensor` <br>`LightSensor` <br>`TemperatureSensor` <br>`Battery`
 Hue tap | `ZGPSwitch` sensor | `AccessoryInformation`<br> `StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>_(custom)_
-Hue dimmer switch | `ZLLSwitch` sensor | `StatelessProgrammableSwitch`<br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>_(custom)_ <br>`BatteryService`
+Hue dimmer switch | `ZLLSwitch` sensor | `StatelessProgrammableSwitch`<br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>_(custom)_ <br>`Battery`
 Dimmable light<br>Dimmable plug-in unit<br>Color temperature light<br>Color light<br>Extended color light | light | `AccessoryInformation` <br>`Lightbulb`
-On/Off plug-in unit | light | `AccessoryInformation` <br>`Outlet`
+On/Off plug-in unit | light | `AccessoryInformation` <br>`Switch`
 Luminaire+ | `Luminaire` group | `AccessoryInformation` <br>`Lightbulb`
 Luminaire+ | `LightSource` group | `AccessoryInformation` <br>`Lightbulb`
 Luminaire+ | light | `AccessoryInformation` <br>`Lightbulb`
@@ -47,9 +48,13 @@ Hue bridge | `Room` group | `AccessoryInformation` <br>`Lightbulb` (or `Switch`)
 
 ### Notes
 
+- Not all HomeKit apps support custom services.
+- Not all HomeKit apps support the `StatelessProgrammableSwitch` service.
+- Unsupported services might be might be marked _Not Supported_.  Alternatively, they might simply be missing from the app's _Rooms_ view, appearing only in the app's _Accessories_ view, like the `AccessoryInformation` and `Battery` services.
+
 #### 1. Hue Bridge
 
-A Hue bridge is exposed as an accessory, with the following services:
+A Hue bridge itself is exposed as an accessory, with the following services:
   - An `AccessoryInformation` service;
   - A custom service, _Heartbeat_, to control and monitor the polling of the bridge by homebridge-hue;
   - A `StatelessProgrammableSwitch` service, _Link Button_, tied to the physical link button on the bridge (not yet implemented);
