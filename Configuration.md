@@ -8,7 +8,7 @@ key | default | description
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
 `heartrate`| `5` | The interval in seconds to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
-`host` | `[]` | The hostname or IP address of the Hue bridge.  When set, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use a string, e.g. `"host": "192.168.1.10"`. <br>To specify multiple hostnames and/or IP addresses use an array, e.g. `"host": ["192.168.1.10", "192.168.1.11"]`.
+`host`<br>`hosts` | `""`<br>`[]` | The hostname or IP address of the Hue bridge.  When set, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use a string, e.g. `"host": "192.168.1.10"`. <br>To specify multiple hostnames and/or IP addresses use an array, e.g. `"hosts": ["192.168.1.10", "192.168.1.11"]`.
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `lowBattery` | `25` | The battery level threshold for `StatusLowBattery`.
 `philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
