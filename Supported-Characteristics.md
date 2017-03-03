@@ -17,7 +17,7 @@ Characteristic | W | Resource | Attribute | Notes
 `Heartrate`* |Y| -- | -- | Rate at which homebridge-hue polls the Hue bridge.
 `Hue` |Y| light<br>group| `state.xy`<br>`action.xy` | See also `Saturation`.
 `Identify` |Y| light<br>group<br>sensor | `state.alert` <br>`action.alert` <br>`config.alert` | In `AccessoryInformation` service.<br>Write-only.
-`InputEvent` |N| sensor | `state.buttonevent` |
+`InputEvent` |N| sensor | `state.buttonevent` | Not readable, only for notifications.
 `LastTriggered`* |N| rule | `lasttriggered` |
 `LastUpdated`* |N| bridge<br>sensor | `config.UTC`<br>`state.lastupdated` |
 `LightLevel` |N| sensor | `state.lightlevel`<br>`state.daylight` | For `Daylight` sensor, the value is `100,000` during `daylight` and `0.0001` otherwise.
@@ -55,8 +55,6 @@ Characteristic | W | Resource | Attribute | Notes
   `StatusActive` is used in addition to `Enabled` so Eve shows a warning when the sensor is disabled.
 
 - `LightLevel` is mandatory for a `LightSensor` service, so homebridge-hue must provide it for the `Daylight` sensor, even though the value is derived from `state.daylight`, which is already available as `Daylight`.
-
-- 
 
 - The `lowBattery` setting in `config.json` specifies the threshold for `StatusLowBattery`.
 
