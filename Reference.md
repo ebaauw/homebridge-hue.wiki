@@ -1,7 +1,7 @@
 This section of the Wiki provides a reference for homebridge-hue.
 - [Glossary](Glossary)  
 Gives an overview of the terminology used in the Wiki.
-- [Supported Devices](Supported-Devices)  
+- [Devices](Devices)  
 Gives an overview of the devices supported by homebridge-hue.
 - [Attributes](Attributes)  
 Gives an overview of the Hue bridge attributes supported by homebridge-hue.
