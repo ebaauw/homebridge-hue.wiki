@@ -50,7 +50,7 @@ Characteristic | W | Resource | Attribute | Notes
 
 - There are two different `ColorTemperature` characteristics, one in Kelvin from Nanoleaf, and one in Mired from Philips.  The `ct` setting in `config.json` specifies which one is used.
 
-- When asked to turn on or off a room or a zone, Siri sets the `PowerState` or `Active` characteristic of every service for every accessory in that room or zone.  To prevent Siri from unintentionally disabling sensors, schedules, or rules, homebridge-hue uses `Enabled` instead of `PowerState` or `Active`.  
+- homebridge-hue uses `Enabled` instead of `PowerState` or `Active`, to prevent Siri from unintentionally disabling sensors, schedules, or rules.  When asked to turn on or off a room or a zone, Siri sets the `PowerState` or `Active` characteristic of every service for every accessory in that room or zone.  
   `StatusActive` is used in addition to `Enabled` so Eve shows a warning when the sensor is disabled.
 
 - `LightLevel` is mandatory for a `LightSensor` service, so homebridge-hue must provide it for the `Daylight` sensor, even though the value is derived from `state.daylight`, which is already available as `Daylight`.
