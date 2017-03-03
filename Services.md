@@ -1,4 +1,4 @@
-The table below provides an overview of the HomeKit service types used by homebridge-hue.
+This page provides an overview of the HomeKit service types used by homebridge-hue.
 
 ### 1. Introduction
 
