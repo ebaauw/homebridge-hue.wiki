@@ -18,7 +18,7 @@ Characteristic | W | Resource | Attribute | Notes
 `Heartrate`* |Y| -- | -- | Rate at which homebridge-hue polls the Hue bridge.
 `Hue` |Y| light<br>group| `state.xy`<br>`action.xy` | See also `Saturation`.
 `Identify` |Y| light<br>group<br>sensor | `state.alert` <br>`action.alert` <br>`config.alert` | In `AccessoryInformation` service.<br>Write-only.
-`InputEvent` |N| sensor | `state.buttonevent` | Not readable, only for notifications.
+`InputEvent` |N| sensor | `state.buttonevent` | Not readable, only for notifications. <br>See also `OutputState`.
 `LastTriggered`* |N| rule | `lasttriggered` |
 `LastUpdated`* |N| bridge<br>sensor | `config.UTC`<br>`state.lastupdated` |
 `LightLevel` |N| sensor | `state.lightlevel`<br>`state.daylight` | For `Daylight` sensor, the value is `100,000` during `daylight` and `0.0001` otherwise.
@@ -27,6 +27,7 @@ Characteristic | W | Resource | Attribute | Notes
 `MotionDetected` |Y| sensor | `state.presence`| See also `OccupancyDetected`.
 `Name` |Y| _(any)_ | `name`|
 `OccupancyDetected` |Y| sensor | `state.presence` | See also `MotionDetected`.
+`OutputState` |N| sensor | `state.buttonevent` | See also `InputEvent`.
 `PowerState` |Y| light<br><br><br>group<br> | `state.on`<br><br>`state.all_on`<br>`action.on`| <br><br>The value is read from `state.all_on`, changes are written to `action.on`.<br>See also `AnyOn`.
 `Resource`* |N| _(any)_ | -- | Hue bridge resource.
 `Saturation` |Y| light<br>group| `state.xy`<br>`action.xy` |See also `Hue`.
