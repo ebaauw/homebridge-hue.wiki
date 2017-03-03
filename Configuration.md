@@ -1,7 +1,7 @@
 This page provides an overview of the `config.json` parameters used by homebridge-hue.
 
 ### 1. Overview
-key | default | description
+Key | Default | Description
 --- | ------- | -----------
 `ct` | `false` | Flag to expose colour temperature in Mirek using the `Color Temperature` characteristic that the v2 (square) Hue bridge uses. <br>When not set, colour temperature is exposed in Kelvin, using the `Color Temperature` characteristic that Nanoleaf uses.
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
@@ -25,32 +25,23 @@ key | default | description
 `waitTimeUpdate` | `50` | The time in milliseconds to wait for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
 ### 2. Example
+
+
+The example below exposes Hue motion sensors, Hue dimmer switches, Hue taps, and non-Philips lights (using the same Mired colour temperature characteristic as the v2 (square) Hue bridge.
 ```json
   "platforms": [
     {
       "platform": "Hue",
       "name": "Hue",
-      "host": "",
       "users": {
         "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
-      "sensors": false,
-      "excludeSensorTypes": [],
-      "lowBattery": 25,
-      "lights": false,
-      "philipsLights": false,
-      "ct": false,
-      "groups": false,
-      "group0": false,
-      "rooms": false,
-      "schedules": false,
-      "rules": false,
-      "heartrate": 5,
-      "waitTimeUpdate": 20,
-      "timeout": 5,
-      "parallelRequests": 10,
-      "waitTimeResend": 300
+      "sensors": true,
+      "excludeSensorTypes": ["Daylight", "CLIP", "Geofence"],
+      "lights": true,
+      "ct": true,
+      "heartrate": 5
     }
   ]
 ```
