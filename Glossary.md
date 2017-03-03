@@ -1,4 +1,4 @@
-This page provides an overview of the terminology used in the homebridge-hue Wiki.
+This page provides an overview of the terms used in the homebridge-hue Wiki.
 
 Term | Context | Description
 ---- | ------- | -----------
