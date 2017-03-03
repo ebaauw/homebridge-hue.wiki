@@ -3,10 +3,10 @@ This page provides an overview of the terms used in the homebridge-hue Wiki.
 Term | Context | Description
 ---- | ------- | -----------
 accessory | HomeKit | The HomeKit representation of a real-world device. <br>A HomeKit-enabled device exposes itself to HomeKit using HAP.  It connects over WiFi, over Bluetooth Low Energy, or through a bridge.
-API | HomeKit | The Objective C or Swift API exposed by HomeKit to HomeKit apps, see [HomeKit API Reference](https://developer.apple.com/reference/homekit). <br>This API is _not_ used by homebridge-hue, as it's available only to HomeKit apps on iOS, watchOS, or tvOS. 
+API | HomeKit | The Objective C or Swift API exposed by HomeKit, see [HomeKit API Reference](https://developer.apple.com/reference/homekit). <br>This API is _not_ used by homebridge-hue, as it's available only to HomeKit apps on iOS, watchOS, or tvOS. 
 API | Hue | The RESTful API exposed by the Hue bridge, see [Philips hue API](https://developers.meethue.com/philips-hue-api). <br>This API is used by homebridge-hue to communicate with a Hue bridge.
 attribute | Hue | An attribute of a resource exposed by the Hue bridge API, like `state.on`. <br>Typically, homebridge-hue maps a Hue bridge attribute to a HomeKit characteristic. <br>See [Supported Attributes](Supported-Attributes) for an overview of the Hue bridge attributes supported by homebridge-hue.
-automation | HomeKit | Synonymous for HomeKit rule.
+automation | HomeKit | Synonymous for rule.
 bridge | HomeKit | A HomeKit accessory that provides access to other, bridged, HomeKit accessories. <br>homebridge creates a single bridge accessory to provide shared access over WiFi to the HomeKit accessories created by homebridge plugins, like homebridge-hue.  homebridge-hue acts as a gateway, converting HAP to the Hue API.
 bridge | Hue | A device that provides access to lights, sensors, and switches.  The Hue "bridge" is actually a gateway as it converts the Hue API over TCP/IP to ZLL over ZigBee. <br>homebridge-hue supports both the v2 (square) and the v1 (round) Hue bridge.
 characteristic | HomeKit | A proporty of a HomeKit service that can be read or written by a HomeKit app. <br>Typically, homebridge-hue maps a Hue bridge attribute to a HomeKit characteristic. <br>See [Supported Characteristics](Supported-Characteristics) for an overview of the characteristics used by homebridge-hue.
