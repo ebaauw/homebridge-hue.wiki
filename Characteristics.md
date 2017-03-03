@@ -48,14 +48,21 @@ Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable e
 - `InputEvent` is called `ProgrammableSwitchEvent` in HAP-NodeJS;
 - `OutputState` is called `ProgrammableSwitchOutputState` in HAP-NodeJS.
 
-- `ChargingState` is mandatory for a `Battery` service, so homebridge-hue must provide it, even though the value is always _Not Chargeable_.
+#### 3.1 `ChargingState`
+`ChargingState` is mandatory for a `Battery` service, so homebridge-hue must provide it, even though the value is always _Not Chargeable_.
 
-- There are two different `ColorTemperature` characteristics, one in Kelvin (defined by Nanoleaf), and one in Mired (defined by Philips).  The `ct` setting in `config.json` specifies which one is used.
+#### 3.2 `ColorTemperature`
+homebridge-hue supports two different `ColorTemperature` characteristic types, one in Kelvin (used by the Nanoleaf Aurora), and one in Mired (used by the v2 Hue bridge).  The `ct` parameter in `config.json` specifies which one is used.  Eve supports both characteristic types, but hides them in the colour picker.
 
-- homebridge-hue uses `Enabled` instead of `PowerState` or `Active`, to prevent Siri from unintentionally disabling sensors, schedules, or rules.  When asked to turn on or off a room or a zone, Siri sets the `PowerState` or `Active` characteristic of every service for every accessory in that room or zone.  
-  `StatusActive` is used in addition to `Enabled` so Eve shows a warning when the sensor is disabled.
+#### 3.3 `Enabled` and `StatusActive`
+homebridge-hue uses `Enabled` instead of `PowerState` or `Active`, to prevent Siri from unintentionally disabling sensors, schedules, or rules.  When asked to turn on or off a room or a zone, Siri interacts with the `PowerState` or `Active` characteristic of every service for every accessory in that room or zone.  
+`StatusActive` is used in addition to `Enabled` so Eve shows a warning when the sensor, schedule, or rule is disabled.
 
-- `InputEvent` can neither be written nor read from HomeKit apps, but they can receive a notification when the value changes.  The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `StatelessProgrammableSwitch` service for a programmable switch button.
+#### 3.4 `Hue` and `Saturation`
+In HomeKit, colour is actually defined by two characteristics, `Hue` and `Saturation`.  Most HomeKit apps provide a colour picker of some sort, hiding these characteristics.  The Hue API (and ZigBee Light Link), provides three different
+
+#### 3.5 `InputEvent` and `OutputState`
+`InputEvent` can neither be written nor read from HomeKit apps, but they can receive a notification when the value changes.  The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `StatelessProgrammableSwitch` service for a programmable switch button.
 
 - `LightLevel` is mandatory for a `LightSensor` service, so homebridge-hue must provide it for the `Daylight` sensor, even though the value is derived from `state.daylight`, which is already available as `Daylight`.
 
