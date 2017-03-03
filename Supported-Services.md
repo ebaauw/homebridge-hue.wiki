@@ -1,1 +1,0 @@
-The table below provides an overview of the HomeKit services supported by homebridge-hue.
