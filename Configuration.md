@@ -3,7 +3,7 @@ This page provides an overview of the `config.json` parameters used by homebridg
 key | default | description
 --- | ------- | -----------
 `ct` | `false` | Flag to expose colour temperature in Mirek using the `Color Temperature` characteristic that the v2 (square) Hue bridge uses. <br>When not set, colour temperature is exposed in Kelvin, using the `Color Temperature` characteristic that Nanoleaf uses.
-`excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": [ "CLIP", "Geofence", "Daylight"]`.
+`excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
 `heartrate`| `5` | The interval in seconds to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
