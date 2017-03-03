@@ -1,6 +1,8 @@
 **[Home](Home)**
 
-**Reference**
+**[Getting Started](Getting-Started)**
+
+**[Reference](Reference)**
 - [Glossary](Glossary)
 - [Supported Devices](Supported-Devices)
 - [Supported Attributes](Supported-Attributes)
