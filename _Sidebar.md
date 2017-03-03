@@ -1,5 +1,5 @@
 **Reference**
-- [Supported Devices](Supported-Devices.md)
+- [Supported Devices](Supported-Devices)
 - Supported Attributes
 - Supported Services
 - Supported Characteristics
