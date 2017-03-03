@@ -1,7 +1,7 @@
-This page provides an overview of the HomeKit characteristics supported by homebridge-hue.
+This page provides an overview of the HomeKit characteristic types used by homebridge-hue.
 
 ### 1. Introduction
-For each characteristic, the overview table lists the Hue bridge resource and attribute it represents.  Characteristics marked with an asterisk (\*) are custom defined by homebridge-hue.  Charateristics marked with a plus (+) are also custom defined by some-one else.  __W__(riteable) indicates whether the characteristic value can be changed from HomeKit.
+For each characteristic type, the overview table lists the Hue bridge resource type and attribute type it represents.  Characteristic types marked with an asterisk (\*) are custom defined by homebridge-hue.  Characteristic types marked with a plus (+) are also custom defined, but by some-one else.  __W__(riteable) indicates whether the value of a characteristic of this type can be changed from HomeKit.
 
 ### 2. Overview
 Characteristic | W | Resource | Attribute | Notes
@@ -40,18 +40,22 @@ Characteristic | W | Resource | Attribute | Notes
 `UniqueID`+ |N| light | `uniqueid` | Used by v2 Hue bridge.
 
 ### 3. Notes
-- The overview uses the `HMCharacteristicType` names from the HomeKit API reference.  A HomeKit app might display a characteristic using a different (localised) name.  
-  Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable exceptions are:
-  - `PowerState`: `On`;
-  - `InputEvent`: `ProgrammableSwitchEvent`;
-  - `OutputState`: `ProgrammableSwitchOutputState`.
+
+#### 3.1 Characteristic Names
+The overview uses the `HMCharacteristicType` names from the HomeKit API reference.  A HomeKit app might display a characteristic using a different (localised) name.  
+Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable exceptions are:
+- `PowerState` is called `On` in HAP-NodeJS;
+- `InputEvent` is called `ProgrammableSwitchEvent` in HAP-NodeJS;
+- `OutputState` is called `ProgrammableSwitchOutputState` in HAP-NodeJS.
 
 - `ChargingState` is mandatory for a `Battery` service, so homebridge-hue must provide it, even though the value is always _Not Chargeable_.
 
-- There are two different `ColorTemperature` characteristics, one in Kelvin from Nanoleaf, and one in Mired from Philips.  The `ct` setting in `config.json` specifies which one is used.
+- There are two different `ColorTemperature` characteristics, one in Kelvin (defined by Nanoleaf), and one in Mired (defined by Philips).  The `ct` setting in `config.json` specifies which one is used.
 
 - homebridge-hue uses `Enabled` instead of `PowerState` or `Active`, to prevent Siri from unintentionally disabling sensors, schedules, or rules.  When asked to turn on or off a room or a zone, Siri sets the `PowerState` or `Active` characteristic of every service for every accessory in that room or zone.  
   `StatusActive` is used in addition to `Enabled` so Eve shows a warning when the sensor is disabled.
+
+- `InputEvent` can neither be written nor read from HomeKit apps, but they can receive a notification when the value changes.  The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `StatelessProgrammableSwitch` service for a programmable switch button.
 
 - `LightLevel` is mandatory for a `LightSensor` service, so homebridge-hue must provide it for the `Daylight` sensor, even though the value is derived from `state.daylight`, which is already available as `Daylight`.
 
