@@ -1,5 +1,6 @@
 This page provides an overview of the `config.json` parameters used by homebridge-hue.
 
+### 1. Overview
 key | default | description
 --- | ------- | -----------
 `ct` | `false` | Flag to expose colour temperature in Mirek using the `Color Temperature` characteristic that the v2 (square) Hue bridge uses. <br>When not set, colour temperature is exposed in Kelvin, using the `Color Temperature` characteristic that Nanoleaf uses.
@@ -22,3 +23,7 @@ key | default | description
 `users` | `{}` | A dictionary containing a key/value-pair per Hue bridge, where the key holds the bridge ID and the value holds the bridge username, effectively a security token to access the bridge.  When connecting to a new bridge, homebridge-hue will create the username, and prompt you to edit `config.json`.
 `waitTimeResend` | `300` | The time in milliseconds to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
 `waitTimeUpdate` | `50` | The time in milliseconds to wait for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
+
+### 2. Example
+```json
+```
