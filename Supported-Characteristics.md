@@ -1,8 +1,9 @@
 This page provides an overview of the HomeKit characteristics supported by homebridge-hue.
 
-### Introduction
+### 1. Introduction
 For each characteristic, the overview table lists the Hue bridge resource and attribute it represents.  Characteristics marked with an asterisk (\*) are custom defined by homebridge-hue.  Charateristics marked with a plus (+) are also custom defined by some-one else.  __W__(riteable) indicates whether the characteristic value can be changed from HomeKit.
 
+### 2. Overview
 Characteristic | W | Resource | Attribute | Notes
 ---------------| --- | -------- | --------- | -----
 `AnyOn`* |Y|group| `state.any_on`<br>`action.on`| The value is read from `state.any_on`, changes are written to `action.on`.<br>See also `PowerState`.
@@ -37,15 +38,13 @@ Characteristic | W | Resource | Attribute | Notes
 `TimesTriggered`* |N| rule | `timestriggered` |
 `UniqueID`+ |N| light | `uniqueid` | Used by v2 Hue bridge.
 
-### Notes
-
+### 3. Notes
 - The overview uses the `HMCharacteristicType` names from the HomeKit API reference.  A HomeKit app might display a characteristic using yet another different localised name.
 
 - Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable exceptions are:
   - `PowerState`: `On`;
   - `InputEvent`: `ProgrammableSwitchEvent`;
   - `OutputState`: `ProgrammableSwitchOutputState`.
-
 
 - `ChargingState` is mandatory for a `Battery` service, so homebridge-hue must provide it, even though the value is always _Not Chargeable_.
 
