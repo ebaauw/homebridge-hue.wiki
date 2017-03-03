@@ -11,7 +11,9 @@ key | default | description
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `lowBattery` | `25` | The battery level threshold for `StatusLowBattery`.
 `philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
+`name` | | Highly recommended to set to `"Hue"`.  The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors.  The default is `10` for a v2 bridge and `3` for a v1 bridge.
+`platform` | | Mandatory, must be set to `"Hue"`.
 `rules` | `false` | Flag whether to expose Hue bridge rules to HomeKit.
 `rooms` | `false` | Flag whether to include Room groups when groups are exposed.
 `schedules` | `false` | Flag whether to expose Hue bridge schedules to HomeKit.
