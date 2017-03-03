@@ -39,9 +39,8 @@ Characteristic | W | Resource | Attribute | Notes
 `UniqueID`+ |N| light | `uniqueid` | Used by v2 Hue bridge.
 
 ### 3. Notes
-- The overview uses the `HMCharacteristicType` names from the HomeKit API reference.  A HomeKit app might display a characteristic using yet another different localised name.
-
-- Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable exceptions are:
+- The overview uses the `HMCharacteristicType` names from the HomeKit API reference.  A HomeKit app might display a characteristic using a different (localised) name.  
+  Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable exceptions are:
   - `PowerState`: `On`;
   - `InputEvent`: `ProgrammableSwitchEvent`;
   - `OutputState`: `ProgrammableSwitchOutputState`.
