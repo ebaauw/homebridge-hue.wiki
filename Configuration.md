@@ -26,7 +26,7 @@ Key | Default | Description
 
 ## 2. Examples
 
-### 2.1 Square Bridge
+### 2.1 Configuration for Square Bridge
 The example below is a typical configuration for a v2 (square) bridge, which already exposes the Philips lights to HomeKit.  With this configuration, homebridge-hue exposes Hue motion sensors, Hue dimmer switches, Hue taps, and non-Philips lights, using the same Mired `ColorTemperature` characteristic type as the Hue bridge.
 ```json
   "platforms": [
@@ -45,8 +45,8 @@ The example below is a typical configuration for a v2 (square) bridge, which alr
   ]
 ```
 
-### 2.2 Round Bridge
-This next example is a typical configuration for exposing a v1 (round) bridge, or a v2 (square) bridge where the native HomeKit feature isn't used.  With this configuration, homebridge-hue exposes all sensor resources, except those created by the Hue app for _Home & Away_ routines, and all lights, using the Kelvin `ColorTemperature` characteristic type.
+### 2.2 Configuration for Round Bridge
+The example below is a typical configuration for exposing a v1 (round) bridge, or a v2 (square) bridge where the native HomeKit feature isn't used.  With this configuration, homebridge-hue exposes all sensor resources, except those created by the Hue app for _Home & Away_ routines, and all lights, using the Kelvin `ColorTemperature` characteristic type.
 ```json
   "platforms": [
     {
@@ -60,6 +60,39 @@ This next example is a typical configuration for exposing a v1 (round) bridge, o
       "excludeSensorTypes": ["CLIPPresence", "Geofence"],
       "lights": true,
       "philipsLights": true
+    }
+  ]
+```
+
+### 2.3 Default Configuration
+For reference, the example below contains all parameters and their default values.  Note that with this configuration, homebridge-hue exposes only the Hue bridge itself.
+
+```json
+  "platforms": [
+    {
+      "platform": "Hue",
+      "name": "Hue",
+      "host": "",
+      "users": {
+        "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      },
+      "sensors": false,
+      "excludeSensorTypes": [],
+      "lowBattery": 25,
+      "lights": false,
+      "philipsLights": false,
+      "ct": false,
+      "groups": false,
+      "group0": false,
+      "rooms": false,
+      "schedules": false,
+      "rules": false,
+      "heartrate": 5,
+      "waitTimeUpdate": 20,
+      "timeout": 5,
+      "parallelRequests": 10,
+      "waitTimeResend": 300
     }
   ]
 ```
