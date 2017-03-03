@@ -12,4 +12,4 @@ device | Hue | A real-world physical device, like the Hue bridge, or a light, se
 HAP | HomeKit | The HomeKit Accessory Protocol, through which an accessory exposes itself to HomeKit.  This protocol is used by homebridge and by homebridge-hue to communicate with HomeKit.  The official documentation for this protocol is available only to Apple MFI partners.
 resource | Hue | A resource exposed by the Hue bridge API, like `/lights/1`, typically representing a device.  See [Supported Devices](Supported-Devices) for an overview of the resources per device supported by homebridge-hue.
 ZigBee | Hue | The wireless network technology used by the Hue bridge to connect to lights, sensors, and switches.  See [ZigBee](http://www.zigbee.org/what-is-zigbee/).
-ZLL | Hue | ZigBee Light Link.  The protocol used by the Hue bridge to connect to lights, sensors, and switches, see [ZLL protocol](http://www.zigbee.org/zigbee-for-developers/applicationstandards/zigbee-light-link/).
+ZLL | Hue | The protocol used by the Hue bridge to connect to lights, sensors, and switches, see [ZigBee Light Link](http://www.zigbee.org/zigbee-for-developers/applicationstandards/zigbee-light-link/).
