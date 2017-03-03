@@ -7,5 +7,5 @@
 - [Supported Devices](Supported-Devices)
 - [Supported Attributes](Supported-Attributes)
 - [Supported Services](Supported-Services)
-- [Supported Characteristics](Supported-Characteristics)
+- [Characteristic Types](Characteristic-Types)
 - [Configuration](Configuration)
