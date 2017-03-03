@@ -26,4 +26,31 @@ key | default | description
 
 ### 2. Example
 ```json
+  "platforms": [
+    {
+      "platform": "Hue",
+      "name": "Hue",
+      "host": "",
+      "users": {
+        "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      },
+      "sensors": false,
+      "excludeSensorTypes": [],
+      "lowBattery": 25,
+      "lights": false,
+      "philipsLights": false,
+      "ct": false,
+      "groups": false,
+      "group0": false,
+      "rooms": false,
+      "schedules": false,
+      "rules": false,
+      "heartrate": 5,
+      "waitTimeUpdate": 20,
+      "timeout": 5,
+      "parallelRequests": 10,
+      "waitTimeResend": 300
+    }
+  ]
 ```
