@@ -4,8 +4,8 @@
 
 **[Reference](Reference)**
 - [Glossary](Glossary)
-- [Supported Devices](Supported-Devices)
-- [Supported Attributes](Supported-Attributes)
-- [Supported Services](Supported-Services)
-- [Characteristic Types](Characteristic-Types)
+- [Devices](Devices)
+- [Attributes](Attributes)
+- [Services](Services)
+- [Characteristics](Characteristics)
 - [Configuration](Configuration)
