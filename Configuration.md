@@ -25,9 +25,7 @@ Key | Default | Description
 `waitTimeUpdate` | `50` | The time in milliseconds to wait for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
 ### 2. Example
-
-
-The example below exposes Hue motion sensors, Hue dimmer switches, Hue taps, and non-Philips lights (using the same Mired colour temperature characteristic as the v2 (square) Hue bridge.
+The example below is a typical configuration for a v2 (square) bridge, which already exposes the Philips lights to HomeKit.  With this configuration, homebridge-hue exposes Hue motion sensors, Hue dimmer switches, Hue taps, and non-Philips lights, using the same Mired `ColorTemperature` characteristic type as the Hue bridge.
 ```json
   "platforms": [
     {
@@ -40,8 +38,25 @@ The example below exposes Hue motion sensors, Hue dimmer switches, Hue taps, and
       "sensors": true,
       "excludeSensorTypes": ["Daylight", "CLIP", "Geofence"],
       "lights": true,
-      "ct": true,
-      "heartrate": 5
+      "ct": true
+    }
+  ]
+```
+
+This next example is a typical configuration for exposing a v1 (round) bridge, or a v2 (square) bridge where the native HomeKit feature isn't used.  With this configuration, homebridge-hue exposes all lights, using the Kelvin `ColorTemperature` characteristic type.
+```
+  "platforms": [
+    {
+      "platform": "Hue",
+      "name": "Hue",
+      "users": {
+        "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      },
+      "sensors": true,
+      "excludeSensorTypes": ["CLIPPresence", "Geofence"],
+      "lights": true,
+      "philipsLights": true
     }
   ]
 ```
