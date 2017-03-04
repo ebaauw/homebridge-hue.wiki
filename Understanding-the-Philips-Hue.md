@@ -11,8 +11,10 @@ When a Hue bridge searches for new devices, it broadcasts a message on the ZLL n
 When the Hue bridge resource is deleted, the Hue bridge sends a reset message to the corresponding device.  The device forgets the network key so it can be discovered by another network controller.  In case the communication between the bridge and device fails (because the device is disconnected from power or out of reach), the device remains part of the ZLL network and continues to react to broadcast messages, until it is reset or joins another network through TouchLink.  
 When a device is reset manually, the Hue bridge resource continues to exist, but the bridge won't be able to contact the device, marking it unreachable.  When the device re-joins the bridge network (e.g. by Touchlink), the bridge continues to use the existing configuration.
 
-### Hue API
+### Hue Bridge
+A Hue bridge is a small computer running Linux, with a ZigBee network adapter and an Ethernet adapter.  It acts as a ZigBee gateway, between the ZigBee Light Link (ZLL) protocol and the Hue API.  The v2 (square) bridge also contains an Apple HomeKit hardware and acts as a gateway between ZLL and the HomeKit Accessory Protocol (HAP).
 
+The [Hue API](https://developers.meethue.com/philips-hue-api) provides access to a Hue bridge and to the ZigBee lights, sensors, and switches connected to the bridge.  This is a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) API, using HTTP `GET`, `POST`, `PUT`, and `DELETE` requests to read, create, update, or delete resources on the Hue bridge.  For resources related to a ZigBee light, sensor, or switch, the bridge translates the request to the corresponding messages on the ZigBee network.
 
 RESTful
 Resources
