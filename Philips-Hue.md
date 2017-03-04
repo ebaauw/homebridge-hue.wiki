@@ -29,14 +29,19 @@ A Hue bridge supports the following resource types:
 
 Resource Type | URI | Comments
 ------------- | --- | --------
-sensor | `/sensors/#` | Built-in (Daylight sensor). <br>Created by the Hue bridge, when a new sensor is found (ZLL and ZGP sensors). <br>Created through the Hue API (CLIP sensors).
+`Daylight` sensor | `/sensors/1` | Built-in.
+`ZLL` sensor <br>`ZGP` sensor| `/sensors/#` | Created by the Hue bridge, when a new sensor or switch is found.
+`CLIP` sensor | `/sensors/#` | Created through the Hue API.
 light | `/lights/#` | Created by the Hue bridge, when a new light is found.
-group | `/groups/#` | Built-in (`/groups/0` for all lights). <br>Created through the Hue API (`LightGroup` and `Room` groups). <br>Created by the Hue bridge, when a new light is found (`Luminaire` and `LightSource` groups).
-scene | `/scenes/id` | Created through the Hue API.
-config | `/config` | Built-in.
+all lights group | `/groups/0` | Built-in.
+`Luminaire` group <br>`LightSource`group | `/groups/#` | Created by the Hue bridge, when a new multi-source luminaire is found.
+`LightGroup` group <br>`Room` group | `/groups/#` | Created through the Hue API.
 schedule | `/schedules/#` | Created through the Hue API.
-rules | `/rules/#` | Created through the Hue API.
+rule | `/rules/#` | Created through the Hue API.
 resourcelink | `/resourcelinks/id` | Created through the Hue API.
-capability | `/capabilities` | Built-in.
+config | `/config` | Built-in.
+capabilities | `/capabilities` | Built-in.
+
+
 
 ### Meethue portal
