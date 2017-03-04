@@ -26,6 +26,7 @@ When a device is reset manually, the corresponding Hue bridge resource continues
 
 ### Hue Bridge Resources
 A Hue bridge supports the following resource types:
+
 Resource Type | URI | Comments
 ------------- | --- | --------
 sensor | `/sensors/#` | Built-in (Daylight sensor). <br>Created by the Hue bridge, when a new sensor is found (ZLL and ZGP sensors). <br>Created through the Hue API (CLIP sensors).
