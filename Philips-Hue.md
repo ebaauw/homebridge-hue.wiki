@@ -12,9 +12,12 @@ When the Hue bridge resource is deleted, the Hue bridge sends a reset message to
 When a device is reset manually, the Hue bridge resource continues to exist, but the bridge won't be able to contact the device, marking it unreachable.  When the device re-joins the bridge network (e.g. by Touchlink), the bridge continues to use the existing configuration.
 
 ### Hue Bridge
-A Hue bridge is a small computer running Linux, with a ZigBee network adapter and an Ethernet adapter.  It acts as a ZigBee gateway, between the ZigBee Light Link (ZLL) protocol and the Hue API.  The v2 (square) bridge also contains an Apple HomeKit hardware and acts as a gateway between ZLL and the HomeKit Accessory Protocol (HAP).
+A Hue bridge is a small computer running Linux, with a ZigBee network adapter and an Ethernet adapter.  It acts as a ZigBee gateway, between the ZigBee Light Link (ZLL) protocol and the Hue API.  The v2 (square) bridge also contains HomeKit hardware and acts as a gateway between ZLL and the HomeKit Accessory Protocol (HAP).
 
-The [Hue API](https://developers.meethue.com/philips-hue-api) provides access to a Hue bridge and to the ZigBee lights, sensors, and switches connected to the bridge.  This is a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) API, using HTTP `GET`, `POST`, `PUT`, and `DELETE` requests to read, create, update, or delete resources on the Hue bridge.  For resources related to a ZigBee light, sensor, or switch, the bridge translates the request to the corresponding messages on the ZigBee network.
+The [Hue API](https://developers.meethue.com/philips-hue-api) provides access to a Hue bridge and to the ZigBee lights, sensors, and switches connected to the bridge.  This is a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) API, using HTTP `GET`, `POST`, `PUT`, and `DELETE` requests to read, create, update, or delete resources on the Hue bridge.  The request body (for `POST` and `PUT`) and response body contain the resource attributes in [JSON](http://www.json.org).  
+Philips provide SDKs on top of the Hue API for Objective C (for macOS applications and iOS apps) and Java (for Android apps), but any command or library supporting HTTP and JSON can be used in conjunction with the Hue API.  homebridge-hue uses the [`request`](https://github.com/request/request) package.  To issue requests manually, you could even use `curl` or the web-based API debug tool provided by the Hue bridge, see [Getting Started](https://developers.meethue.com/documentation/getting-started) on the Hue developer portal.
+
+For resources related to a ZigBee light, sensor, or switch, the bridge translates the request to the corresponding messages on the ZigBee network.  The Hue bridge throttles the rate of these messages
 
 RESTful
 Resources
