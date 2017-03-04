@@ -22,21 +22,20 @@ The [Hue API](https://developers.meethue.com/philips-hue-api) provides access to
 Philips provide SDKs on top of the Hue API for Objective C (for macOS applications and iOS apps) and Java (for Android apps), but any command or library supporting HTTP and JSON can be used in conjunction with the Hue API.  homebridge-hue uses the [`request`](https://github.com/request/request) package.  To issue requests manually, you could even use `curl` or the web-based API debug tool provided by the Hue bridge, see [Getting Started](https://developers.meethue.com/documentation/getting-started) on the Hue developer portal.
 
 After a Hue bridge finds a device, it creates the corresponding resource for it.  When the Hue bridge resource is deleted, the Hue bridge sends a reset message to the corresponding device.  The device forgets the network key so it can be found by another network controller.  In case the communication between the bridge and device fails (because the device is disconnected from power or out of reach), the device remains part of the network and continues to react to broadcast messages, until it is reset or joins another network through TouchLink.  
-When a device is reset manually, the corresponding Hue bridge resource continues to exist, but the bridge won't be able to contact the device, marking it unreachable.  When the device re-joins the network (e.g. by Touchlink), the bridge continues to use the existing configuration.
+When a device is reset manually, the corresponding Hue bridge resource continues to exist, but the bridge won't be able to contact the device.  When the device re-joins the network (e.g. by Touchlink), the bridge continues to use the existing configuration.
 
+### Hue Bridge Resources
+A Hue bridge supports the following resource types:
 Resource Type | URI | Comments
 ------------- | --- | --------
-sensor | `/sensors/#`
-light | `/lights/#`
-group | `/groups/#`
-scene | `/scenes/id`
-config | `/config`
-schedule | `/schedules/#`
-rules | `/rules/#`
-resourcelink | `/resourcelinks/id`
-capability | `/capabilities`
+sensor | `/sensors/#` | Built-in (Daylight sensor). <br>Created by the Hue bridge, when a new sensor is found (ZLL and ZGP sensors). <br>Created through the Hue API (CLIP sensors).
+light | `/lights/#` | Created by the Hue bridge, when a new light is found.
+group | `/groups/#` | Built-in (`/groups/0` for all lights). <br>Created through the Hue API (`LightGroup` and `Room` groups). <br>Created by the Hue bridge, when a new light is found (`Luminaire` and `LightSource` groups).
+scene | `/scenes/id` | Created through the Hue API.
+config | `/config` | Built-in.
+schedule | `/schedules/#` | Created through the Hue API.
+rules | `/rules/#` | Created through the Hue API.
+resourcelink | `/resourcelinks/id` | Created through the Hue API.
+capability | `/capabilities` | Built-in.
 
-RESTful
-Resources
-Attributes
 ### Meethue portal
