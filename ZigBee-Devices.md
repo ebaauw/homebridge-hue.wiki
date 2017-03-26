@@ -17,24 +17,24 @@ Here's the configuration for a second-generation Hue bridge:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __F2__ | __ZGP__ | | __0061__ ___unknown___
-| |   0021   | ZigBee Green Power Proxy
+<br>|<br>|   0021   | ZigBee Green Power Proxy
 __40__ | __ZLL__ | | __Control Bridge__
-<br> | <br> | __1000__ | ZLL Commissioning
- | | __0019__ | OTAU
- | |   1000   | ZLL Commissioning
- | |   0004   | Groups
- | |   0005   | Scenes
- | |   0000   | Basic
- | |   0300   | Color Control
- | |   0008   | Level Control
- | |   0006   | On/Off
+<br>|<br>| __1000__ | ZLL Commissioning
+<br>|<br>| __0019__ | OTAU
+<br>|<br>|   1000   | ZLL Commissioning
+<br>|<br>|   0004   | Groups
+<br>|<br>|   0005   | Scenes
+<br>|<br>|   0000   | Basic
+<br>|<br>|   0300   | Color Control
+<br>|<br>|   0008   | Level Control
+<br>|<br>|   0006   | On/Off
 __41__ | __ZHA__ | | __Combined Interface__
- | |   000F   | Binary Input (Basic)
- | |   0406   | Occupancy Sensing
- | |   0402   | Temperature Measurement
- | |   0405   | Humidify Measurement
- | |   FC00   | ? Device Setup
- | |   0400   | Illuminance Measurement
+<br>|<br>|   000F   | Binary Input (Basic)
+<br>|<br>|   0406   | Occupancy Sensing
+<br>|<br>|   0402   | Temperature Measurement
+<br>|<br>|   0405   | Humidify Measurement
+<br>|<br>|   FC00   | ? Device Setup
+<br>|<br>|   0400   | Illuminance Measurement
 
 Notes:
 - The ZGG endpoint matches the Hue lights and, I suspect, the Hue tap.
@@ -51,18 +51,18 @@ Here's the configuration for a Hue _Extended Color Light_:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __02__ | __ZLL__ | | __Extended Color Light__
-| | __0000__ | Basic
-| | __0003__ | Identify
-| | __0004__ | Groups
-| | __0005__ | Scenes
-| | __0006__ | On/Off
-| | __0008__ | Level Control
-| | __0300__ | Color Control
-| | __1000__ | ZLL Commissioning
-| |   0019   | OTAU
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0004__ | Groups
+<br>|<br>| __0005__ | Scenes
+<br>|<br>| __0006__ | On/Off
+<br>|<br>| __0008__ | Level Control
+<br>|<br>| __0300__ | Color Control
+<br>|<br>| __1000__ | ZLL Commissioning
+<br>|<br>|   0019   | OTAU
 __F2__ | __ZGP__ | | __0061__ ___unknown___
-| | __0021__ | ZigBee Green Power Sink
-| |   0021   | ZigBee Green Power Proxy
+<br>|<br>| __0021__ | ZigBee Green Power Sink
+<br>|<br>|   0021   | ZigBee Green Power Proxy
 
 Notes:
 - A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that, of course, it misses the Color Control cluster.
@@ -74,22 +74,22 @@ Here's the configuration for a Hue motion sensor:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __02__ | __ZHA__ | | __Occupancy Sensor__
-| | __0000__ | Basic
-| | __0001__ | Power Configuration
-| | __0003__ | Identify
-| | __0406__ | Occupancy Sensing
-| | __0400__ | Illuminance Measurement
-| | __0402__ | Temperature Measurement
-| |   0019   | OTAU
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0001__ | Power Configuration
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0406__ | Occupancy Sensing
+<br>|<br>| __0400__ | Illuminance Measurement
+<br>|<br>| __0402__ | Temperature Measurement
+<br>|<br>|   0019   | OTAU
 __01__ | __ZLL__ | | __On/Off Sensor__
-| | __0000__ | Basic
-| |   0000   | Basic
-| |   0003   | Identify
-| |   0004   | Groups
-| |   0006   | On/Off
-| |   0008   | Level Control
-| |   0300   | Color Control
-| |   0005   | Scenes
+<br>|<br>| __0000__ | Basic
+<br>|<br>|   0000   | Basic
+<br>|<br>|   0003   | Identify
+<br>|<br>|   0004   | Groups
+<br>|<br>|   0006   | On/Off
+<br>|<br>|   0008   | Level Control
+<br>|<br>|   0300   | Color Control
+<br>|<br>|   0005   | Scenes
 
 Notes:
 - So the Hue motion sensor does talk ZHA?!
@@ -102,27 +102,27 @@ Here's the configuration for a Hue dimmer switch:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Non-Color-Scene Controller__
-| | __0000__ | Basic
-| |   0000   | Basic
-| |   0003   | Identify
-| |   0004   | Groups
-| |   0006   | On/Off
-| |   0008   | Level Control
-| |   0005   | Scenes
+<br>|<br>| __0000__ | Basic
+<br>|<br>|   0000   | Basic
+<br>|<br>|   0003   | Identify
+<br>|<br>|   0004   | Groups
+<br>|<br>|   0006   | On/Off
+<br>|<br>|   0008   | Level Control
+<br>|<br>|   0005   | Scenes
 __02__ | __ZHA__ | | __000C__ ___unknown___
-| | __0000__ | Basic
-| | __0001__ | Power Configuration
-| | __0003__ | Identify
-| | __000F__ | Binary Input (Basic)
-| | __FC00__ | Device Setup
-| |   0019   | OTAU
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0001__ | Power Configuration
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __000F__ | Binary Input (Basic)
+<br>|<br>| __FC00__ | Device Setup
+<br>|<br>|   0019   | OTAU
 
 Notes:
+- The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
 - So the Hue dimmer switch does talk ZHA?!
 - On the Hue bridge, a Hue dimmer switch is exposed as a ZLLSwitch sensor with a `uniqueid` of `00:17:88:01:10:xx:xx:xx-02-fc00`.  This matches the ZHA endpoint and the FC00 cluster.
 - The Hue bridge has a corresponding clients for the 000F and FC00 clusters.  I suspect one of these to be used for `buttonevent`.  Functionally, I'd expect 000F (Binary Input), but the `uniqueid` seems to suggest FC00.
-- deCONZ seems to have problems communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
-- The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
+- deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
 
 ### Hue tap
 Notes:
@@ -137,16 +137,16 @@ Here's the configuration for an Osram E14 bulb:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __03__ | __ZLL__ | | __Color Temperature Light__
-| | __1000__ | ZLL Commissioning
-| | __0000__ | Basic
-| | __0003__ | Identify
-| | __0004__ | Groups
-| | __0005__ | Scenes
-| | __0006__ | On/Off
-| | __0008__ | Level Control
-| | __0300__ | Color Control
-| | __FC0F__ | ? Device Setup
-| |   0019   | OTAU
+<br>|<br>| __1000__ | ZLL Commissioning
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0004__ | Groups
+<br>|<br>| __0005__ | Scenes
+<br>|<br>| __0006__ | On/Off
+<br>|<br>| __0008__ | Level Control
+<br>|<br>| __0300__ | Color Control
+<br>|<br>| __FC0F__ | ? Device Setup
+<br>|<br>|   0019   | OTAU
 
 Notes:
 - On the Hue bridge, an OSRAM light has a `uniqueid` of `84:18:26:00:00:xx:xx:xx-03`, matching the ZLL endpoint.
@@ -158,14 +158,14 @@ Here's the configuration for an Osram plug:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __03__ | __ZLL__ | | __On/Off Plug-In Unit__
-| | __1000__ | ZLL Commissioning
-| | __0000__ | Basic
-| | __0003__ | Identify
-| | __0004__ | Groups
-| | __0005__ | Scenes
-| | __0006__ | On/Off
-| | __0B04__ | ? Electrical Measurement
-| |   0019   | OTAU
+<br>|<br>| __1000__ | ZLL Commissioning
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0004__ | Groups
+<br>|<br>| __0005__ | Scenes
+<br>|<br>| __0006__ | On/Off
+<br>|<br>| __0B04__ | ? Electrical Measurement
+<br>|<br>|   0019   | OTAU
 
 Notes:
 - On the Hue bridge, an OSRAM plug has a `uniqueid` of `84:18:26:00:00:xx:xx:xx-03`, matching the ZLL endpoint.
@@ -179,14 +179,14 @@ Here's the configuration for an innr RB 162 dimmable light:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Dimmable Light__
-| | __0000__ | Basic
-| | __0004__ | Groups
-| | __0003__ | Identify
-| | __0006__ | On/Off
-| | __0008__ | Level Control
-| | __0005__ | Scenes
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0004__ | Groups
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0006__ | On/Off
+<br>|<br>| __0008__ | Level Control
+<br>|<br>| __0005__ | Scenes
 __02__ | __ZLL__ | | 1000 ___unknown___
-| | __1000__ | ZLL Commissioning
+<br>|<br>| __1000__ | ZLL Commissioning
 
 Notes:
 - On the Hue bridge, an innr bulb has a `uniqueid` of `00:15:8d:00:00:xx:xx:xx-01`, matching the first ZLL endpoint.
@@ -194,31 +194,31 @@ Notes:
 - deCONZ seems to have problems communicating with these lights.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
 
 #### innr Control Board
-Here's the configuration for an innr PL 110 or UC 110, which use the same control board:
+Here's the configuration for an innr PL 110 or UC 110, which use the same control box:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Dimmable Light__
-| | __0000__ | Basic
-| | __0004__ | Groups
-| | __0003__ | Identify
-| | __0006__ | On/Off
-| | __0008__ | Level Control
-| | __0005__ | Scenes
-| | __FFFF__ | ?
-| | __0019__ | OTAU
-| |   0000   | Basic
-| |   0004   | Groups
-| |   0003   | Identify
-| |   0006   | On/Off
-| |   0008   | Level Control
-| |   0005   | Scenes
-| |   0019   | OTAU
+<br>|<br>| __0000__ | Basic
+<br>|<br>| __0004__ | Groups
+<br>|<br>| __0003__ | Identify
+<br>|<br>| __0006__ | On/Off
+<br>|<br>| __0008__ | Level Control
+<br>|<br>| __0005__ | Scenes
+<br>|<br>| __FFFF__ | ?
+<br>|<br>| __0019__ | OTAU
+<br>|<br>|   0000   | Basic
+<br>|<br>|   0004   | Groups
+<br>|<br>|   0003   | Identify
+<br>|<br>|   0006   | On/Off
+<br>|<br>|   0008   | Level Control
+<br>|<br>|   0005   | Scenes
+<br>|<br>|   0019   | OTAU
 
 Notes:
 - On the Hue bridge, an innr light has a `uniqueid` of `00:15:8d:00:00:xx:xx:xx-01`, matching the ZLL endpoint.
 - Huh, support for over-the-air update for the firmware?
 - Huh, no ZLL Commissioning?  Maybe that's why these aren't listed under certified devices on the ZigBee alliance website?
-- I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control board can be touch linked to the Hue bridge.
-- The control board seems to be configurable as a ZigBee control device as well.  Physically, it does contain an unused header.  Maybe innr uses the same board for their gateway?
+- I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control box can be touch linked to the Hue bridge.
+- The box seems to be configurable as a ZigBee control device as well.  It does contain an unused header.  Maybe innr uses the same board for their gateway?
 - deCONZ seems to have problems communicating with these control boards.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
