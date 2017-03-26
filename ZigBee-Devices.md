@@ -1,4 +1,4 @@
-I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.
+I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  Server clusters are in __boldface__.
 
 Maybe try an make the RaspBee join network by Osram Lightify or innr gateway .
 
@@ -61,23 +61,23 @@ Here's the configuration for a Hue motion sensor:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__02__ | __ZHA__ || __Occupancy Sensor__
-|| __0000__ | Basic
-|| __0001__ | Power Configuration
-|| __0003__ | Identify
-|| __0406__ | Occupancy Sensing
-|| __0400__ | Illuminance Measurement
-|| __0402__ | Temperature Measurement
-||   0019   | OTAU
-__01__ | __ZLL__ || __On/Off Sensor__
-|| __0000__ | Basic
-||   0000   | Basic
-||   0003   | Identify
-||   0004   | Groups
-||   0006   | On/Off
-||   0008   | Level Control
-||   0300   | Color Control
-||   0005   | Scenes
+__02__ | __ZHA__ | | __Occupancy Sensor__
+| | __0000__ | Basic
+| | __0001__ | Power Configuration
+| | __0003__ | Identify
+| | __0406__ | Occupancy Sensing
+| | __0400__ | Illuminance Measurement
+| | __0402__ | Temperature Measurement
+| |   0019   | OTAU
+__01__ | __ZLL__ | | __On/Off Sensor__
+| | __0000__ | Basic
+| |   0000   | Basic
+| |   0003   | Identify
+| |   0004   | Groups
+| |   0006   | On/Off
+| |   0008   | Level Control
+| |   0300   | Color Control
+| |   0005   | Scenes
 
 So the motion sensor talks ZHA?!  The 01 endpoint seems to suggest it could work without a Hue bridge?!
 
