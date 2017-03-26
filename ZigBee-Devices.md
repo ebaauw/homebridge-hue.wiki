@@ -125,8 +125,13 @@ Notes:
 - deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
 
 ### Hue tap
+The Hue tap doesn't show in the deCONZ gui, but the REST API reports `ep` of `242` which is `0xF2`.
+
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
+__F2__ | __ZGP__ | | ?
+
 Notes:
-- The Hue tap doesn't show in the deCONZ gui.
 - On the Hue bridge, a Hue tap is exposed as a ZGPSwitch sensor with a `uniqueid` of `00:00:00:00:00:xx:xx:xx-f2`, matching the ZHA endpoint on the Hue bridge and Hue lights.
 
 ### Osram
