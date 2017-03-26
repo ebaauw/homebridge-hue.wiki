@@ -42,7 +42,7 @@ Notes:
 - So the Hue bridge does talk ZHA?!
 - The Hue motion sensor has corresponding server clusters for the ZHA 0406, 0402, and 0040 clients.
 - The Hue dimmer switch has a corresponding server clusters for the ZHA 000F and FC00 clients.  I suspect one of these to be used for `buttonevent`.
-- When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.  Not sure if that's supported by ZLL Commissioning or whether the 000F or FC00 is used for this.
+- When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.  Since the Hue dimmer switch lacks a ZLL Commissioning cluster, I suspect the 000F or FC00 might be used for this.
 - I cannot find a matching server cluster for the ZHA 0405 client.  Apparently Philips considered a ZigBee version of the CLIPHumidity sensor?  However, there doesn't seem to be a ZigBee version of the CLIPOpenClose sensor?
 
 #### Hue Lights
