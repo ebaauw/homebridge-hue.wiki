@@ -16,7 +16,7 @@ Here's the configuration for a second-generation Hue bridge:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
-__F2__ | __ZGP__ | | 0061 ___unknown___
+__F2__ | __ZGP__ | | __0061__ ___unknown___
 | |   0021   | ZigBee Green Power Proxy
 __40__ | __ZLL__ | | __Control Bridge__
 | | __1000__ | ZLL Commissioning
@@ -37,11 +37,13 @@ __41__ | __ZHA__ | | __Combined Interface__
 | |   0400   | Illuminance Measurement
 
 Notes:
+- The ZGG endpoint matches the Hue lights and, I suspect, the Hue tap.
+- The ZLL endpoint matches the Hue lights, except for the ZLL Commissioning server cluster.  As mentioned in the [Hue developer forum](https://developers.meethue.com/content/bridges-zigbee-repeaters), it was possible to (touch?) link two Hue bridges, but the procedure seems to be lost.
 - So the Hue bridge does talk ZHA?!
-- I suspect the Binary Input (Basic) is used for the `buttonevent` of the Hue dimmer switch.
-- Apparently Philips planned for a ZigBee version of the CLIPHumidity sensor?  But no ZigBee version of the CLIPOpenClose sensor?
-- The Hue dimmer switch has a corresponding server for the FC00 cluster.  Could it be for keeping track which lights are connected to the dimmer switch using touchlink?  When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.
-- The Hue bridge has a ZLL Commissioning server cluster.  As mentioned in the [Hue developer forum](https://developers.meethue.com/content/bridges-zigbee-repeaters), it was possible to (touch?) link two Hue bridges, but the procedure seems to be lost.
+- The Hue motion sensor has corresponding server clusters for the ZHA 0406, 0402, and 0040 clients.
+- The Hue dimmer switch has a corresponding server clusters for the ZHA 000F and FC00 clients.  I suspect one of these to be used for `buttonevent`.
+- When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.  Not sure if that's supported by ZLL Commissioning or whether the 000F or FC00 is used for this.
+- I cannot find a matching server cluster for the ZHA 0405 client.  Apparently Philips considered a ZigBee version of the CLIPHumidity sensor?  However, there doesn't seem to be a ZigBee version of the CLIPOpenClose sensor?
 
 #### Hue Lights
 Here's the configuration for a Hue _Extended Color Light_:
@@ -58,12 +60,13 @@ __02__ | __ZLL__ | | __Extended Color Light__
 | | __0300__ | Color Control
 | | __1000__ | ZLL Commissioning
 | |   0019   | OTAU
-__F2__ | __ZGP__ | | 0061 ___unknown___
+__F2__ | __ZGP__ | | __0061__ ___unknown___
 | | __0021__ | ZigBee Green Power Sink
 | |   0021   | ZigBee Green Power Proxy
 
 Notes:
 - A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that, of course, it misses the Color Control cluster.
+- On the Hue bridge, the `uniqueid` attribute for a Hue light is `00:17:88:01:00:xx:xx:xx-0b`.  I would expect an endpoint `0B` (or a `uniqueid` of `00:17:88:01:00:xx:xx:xx-02`).
 
 #### Hue Motion Sensor
 Here's the configuration for a Hue motion sensor:
@@ -90,7 +93,8 @@ __01__ | __ZLL__ | | __On/Off Sensor__
 
 Notes:
 - So the Hue motion sensor does talk ZHA?!
-- The 01 endpoint seems to suggest it could work standalone, without a Hue bridge, like the Hue dimmer switch?!
+- On the Hue bridge, a Hue motion sensor is exposed as three sensor resources: a ZLLPresence with a `uniqueid` of `00:17:88:01:02:xx:xx:xx-02-0406`, a ZLLLightLevel with `00:17:88:01:02:02:7f:1a-02-0400`, and a ZLLTemperature with `00:17:88:01:02:02:7f:1a-02-0402`.  These match the ZHA endpoint and cluster.
+- The ZLL endpoint seems to suggest a Hue motion sensor could work standalone, without a Hue bridge, like the Hue dimmer switch?!
 
 #### Hue Dimmer Switch
 Here's the configuration for a Hue dimmer switch:
@@ -105,23 +109,25 @@ __01__ | __ZLL__ | | __Non-Color-Scene Controller__
 | |   0006   | On/Off
 | |   0008   | Level Control
 | |   0005   | Scenes
-__02__ | __ZHA__ | | 000C
+__02__ | __ZHA__ | | __000C__ ___unknown___
 | | __0000__ | Basic
 | | __0001__ | Power Configuration
 | | __0003__ | Identify
 | | __000F__ | Binary Input (Basic)
-| | __FC00__ | ? Device Setup
+| | __FC00__ | Device Setup
 | |   0019   | OTAU
 
 Notes:
-- So the Hue dimmer switch does talk ZHA?!
-- deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
 - The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
-- I suspect the Binary Input (Basic) is used for `buttonevent`.
-- The Hue bridge has a corresponding client for the FC00 cluster.
+- So the Hue dimmer switch does talk ZHA?!
+- On the Hue bridge, a Hue dimmer switch is exposed as a ZLLSwitch sensor with a `uniqueid` of `00:17:88:01:10:xx:xx:xx-02-fc00`.  This matches the ZHA endpoint and the FC00 cluster.
+- The Hue bridge has a corresponding clients for the 000F and FC00 clusters.  I suspect one of these to be used for `buttonevent`.  Functionally, I'd expect 000F (Binary Input), but the `uniqueid` seems to suggest FC00.
+- deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
 
 ### Hue tap
-The Hue tap doesn't show in the deCONZ gui.
+Notes:
+- The Hue tap doesn't show in the deCONZ gui.
+- On the Hue bridge, a Hue tap is exposed as a ZGPSwitch sensor with a `uniqueid` of `00:00:00:00:00:xx:xx:xx-f2`, matching the ZHA endpoint on the Hue bridge and Hue lights.
 
 ### Osram
 
@@ -143,7 +149,7 @@ __03__ | __ZLL__ | | __Color Temperature Light__
 | |   0019   | OTAU
 
 Notes:
-- No support for ZGP proxy.
+- On the Hue bridge, an OSRAM light has a `uniqueid` of `84:18:26:00:00:xx:xx:xx-03`, matching the ZLL endpoint.
 - I suspect OSRAM use the FC0F cluster for setting the power-on default.
 
 #### Lightify Plug
@@ -162,6 +168,7 @@ __03__ | __ZLL__ | | __On/Off Plug-In Unit__
 | |   0019   | OTAU
 
 Notes:
+- On the Hue bridge, an OSRAM plug has a `uniqueid` of `84:18:26:00:00:xx:xx:xx-03`, matching the ZLL endpoint.
 - I don't remember seeing some Electrical Measurement features in the OSRAM Lightly app.
 
 ### innr
@@ -182,6 +189,7 @@ __02__ | __ZLL__ | | 1000 ___unknown___
 | | __1000__ | ZLL Commissioning
 
 Notes:
+- On the Hue bridge, an innr bulb has a `uniqueid` of `00:15:8d:00:00:xx:xx:xx-01`, matching the first ZLL endpoint.
 - Indeed, no over-the-air update for the firmware as innr support had indicated.
 - deCONZ seems to have problems communicating with these lights.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
 
@@ -207,8 +215,10 @@ __01__ | __ZLL__ | | __Dimmable Light__
 | |   0005   | Scenes
 | |   0019   | OTAU
 
+Notes:
+- On the Hue bridge, an innr light has a `uniqueid` of `00:15:8d:00:00:xx:xx:xx-01`, matching the ZLL endpoint.
 - Huh, support for over-the-air update for the firmware?
 - Huh, no ZLL Commissioning?  Maybe that's why these aren't listed under certified devices on the ZigBee alliance website?
-- I've no clue about the FFFF cluster.
+- I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control box can be touch linked to the Hue bridge.
 - The box seems to be configurable as a ZigBee control device as well.  It does contain an unused header.  Maybe innr uses the same board for their gateway?
 - deCONZ seems to have problems communicating with these control boards.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
