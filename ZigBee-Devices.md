@@ -1,4 +1,4 @@
-This page provides an overview per manufacturer of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  It lists the endpoints and clusters per device.  Server clusters are in __boldface__.
+This page provides an overview per manufacturer of the ZCL configuration of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  It lists the endpoints and clusters per device type.  Server clusters are in __boldface__.
 
 I joined my RaspBee to the ZigBee network created by my Hue bridge and, after that, these devices where discovered automatically by deCONZ.
 
