@@ -19,7 +19,7 @@ __02__ | __ZLL__ | | __Extended Color Light__
 | | __0300__ | Color Control
 | | __1000__ | ZLL Commissioning
 | |   0019   | OTAU
-__F2__ | __ZGP__ || 0061 ___unknown___
+__F2__ | __ZGP__ | | 0061 ___unknown___
 | | __0021__ | ZigBee Green Power Sink
 | |   0021   | ZigBee Green Power Proxy
 
@@ -34,25 +34,25 @@ Here's the configuration for a second-generation Hue bridge:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__F2__ | __ZGP__ || 0061 ___unknown___
-||   0021   | ZigBee Green Power Proxy
-__40__ | __ZLL__ || __Control Bridge__
-|| __1000__ | ZLL Commissioning
-|| __0019__ | OTAU
-||   1000   | ZLL Commissioning
-||   0004   | Groups
-||   0005   | Scenes
-||   0000   | Basic
-||   0300   | Color Control
-||   0008   | Level Control
-||   0006   | On/Off
-__41__ | __ZHA__ || __Combined Interface__
-||   000F   | Binary Input (Basic)
-||   0406   | Occupancy Sensing
-||   0402   | Temperature Measurement
-||   0405   | Humidify Measurement
-||   FC00   | Device Setup (manufacturer specific)
-||   0400   | Illuminance Measurement
+__F2__ | __ZGP__ | | 0061 ___unknown___
+| |   0021   | ZigBee Green Power Proxy
+__40__ | __ZLL__ | | __Control Bridge__
+| | __1000__ | ZLL Commissioning
+| | __0019__ | OTAU
+| |   1000   | ZLL Commissioning
+| |   0004   | Groups
+| |   0005   | Scenes
+| |   0000   | Basic
+| |   0300   | Color Control
+| |   0008   | Level Control
+| |   0006   | On/Off
+__41__ | __ZHA__ | | __Combined Interface__
+| |   000F   | Binary Input (Basic)
+| |   0406   | Occupancy Sensing
+| |   0402   | Temperature Measurement
+| |   0405   | Humidify Measurement
+| |   FC00   | Device Setup (manufacturer specific)
+| |   0400   | Illuminance Measurement
 
 I suspect the Binary Input (Basic) is used for `buttonevent` for the Hue dimmer switch.  Apparently they planned for a ZigBee version of the CLIPHumidity sensor?  Then why no ZigBee version of the CLIPContact sensor?  No clue about the FC00 cluster, but the Hue dimmer switch has a corresponding server.  Could it be for the lights commissioned by the dimmer switch?
 
