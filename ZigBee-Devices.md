@@ -42,7 +42,7 @@ Notes:
 - So the Hue bridge does talk ZHA?!
 - The Hue motion sensor has corresponding server clusters for the ZHA 0406, 0402, and 0040 clients.
 - The Hue dimmer switch has a corresponding server clusters for the ZHA 000F and FC00 clients.  I suspect one of these to be used for `buttonevent`.
-- When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.  Not sure if that's supported by ZLL Commissioning or whether the 000F or FC00 is used for this.
+- When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.  Since the Hue dimmer switch lacks a ZLL Commissioning cluster, I suspect the 000F or FC00 might be used for this.
 - I cannot find a matching server cluster for the ZHA 0405 client.  Apparently Philips considered a ZigBee version of the CLIPHumidity sensor?  However, there doesn't seem to be a ZigBee version of the CLIPOpenClose sensor?
 
 #### Hue Lights
@@ -50,7 +50,7 @@ Here's the configuration for a Hue _Extended Color Light_:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
-__02__ | __ZLL__ | | __Extended Color Light__
+__0B__ | __ZLL__ | | __Extended Color Light__
 <br>|<br>| __0000__ | Basic
 <br>|<br>| __0003__ | Identify
 <br>|<br>| __0004__ | Groups
@@ -66,7 +66,7 @@ __F2__ | __ZGP__ | | __0061__ ___unknown___
 
 Notes:
 - A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that, of course, it misses the Color Control cluster.
-- On the Hue bridge, the `uniqueid` attribute for a Hue light is `00:17:88:01:00:xx:xx:xx-0b`.  I would expect an endpoint `0B` (or a `uniqueid` of `00:17:88:01:00:xx:xx:xx-02`).
+- On the Hue bridge, the `uniqueid` attribute for a Hue light is `00:17:88:01:0x:xx:xx:xx-0b`, matching the ZLL endpoint.
 
 #### Hue Motion Sensor
 Here's the configuration for a Hue motion sensor:
@@ -93,7 +93,7 @@ __01__ | __ZLL__ | | __On/Off Sensor__
 
 Notes:
 - So the Hue motion sensor does talk ZHA?!
-- On the Hue bridge, a Hue motion sensor is exposed as three sensor resources: a ZLLPresence with a `uniqueid` of `00:17:88:01:02:xx:xx:xx-02-0406`, a ZLLLightLevel with `00:17:88:01:02:02:7f:1a-02-0400`, and a ZLLTemperature with `00:17:88:01:02:02:7f:1a-02-0402`.  These match the ZHA endpoint and cluster.
+- On the Hue bridge, a Hue motion sensor is exposed as three sensor resources: a ZLLPresence with a `uniqueid` of `00:17:88:01:02:xx:xx:xx-02-0406`, a ZLLLightLevel with `00:17:88:01:02:xx:xx:xx-02-0400`, and a ZLLTemperature with `00:17:88:01:02:xx:xx:xx-02-0402`.  These match the ZHA endpoint and cluster.
 - The ZLL endpoint seems to suggest a Hue motion sensor could work standalone, without a Hue bridge, like the Hue dimmer switch?!
 
 #### Hue Dimmer Switch
@@ -125,8 +125,13 @@ Notes:
 - deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
 
 ### Hue tap
+The Hue tap doesn't show in the deCONZ gui, but the REST API reports `ep` of `242` which is `0xF2`.
+
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
+__F2__ | __ZGP__ | | ?
+
 Notes:
-- The Hue tap doesn't show in the deCONZ gui.
 - On the Hue bridge, a Hue tap is exposed as a ZGPSwitch sensor with a `uniqueid` of `00:00:00:00:00:xx:xx:xx-f2`, matching the ZHA endpoint on the Hue bridge and Hue lights.
 
 ### Osram
@@ -220,5 +225,5 @@ Notes:
 - Huh, support for over-the-air update for the firmware?
 - Huh, no ZLL Commissioning?  Maybe that's why these aren't listed under certified devices on the ZigBee alliance website?
 - I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control board can be touch linked to the Hue bridge.
-- The control board seems to be configurable as a ZigBee control device as well.  It does contain an unused header.  Maybe innr uses the same board in their gateway?
+- The control board seems to be configurable as a ZigBee control device as well.  Physically, it does contain an unused header.  Maybe innr uses the same board in their gateway?
 - deCONZ seems to have problems communicating with these control boards.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
