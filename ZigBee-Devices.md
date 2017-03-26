@@ -3,6 +3,8 @@ This page provides an overview per manufacturer of the ZCL configuration of the 
 I joined my RaspBee to the ZigBee network created by my Hue bridge and, after that, these devices where discovered automatically by deCONZ.
 
 TODO:
+- Try and touch link a second Hue bridge to a Hue bridge;
+- Try and touch link a Hue bridge to a Hue dimmer switch;
 - Try an make the RaspBee join a ZigBee network created by an Osram Lightify gateway.
 - Double check that the Lightify Gateway has FC0F and 0B04 client clusters for Device Setup and Electrical Measurement.
 - Try and make the RaspBee join a ZigBee network created by an innr gateway.
