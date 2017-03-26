@@ -19,22 +19,22 @@ Endpoint | Profile | Cluster | Name
 __F2__ | __ZGP__ | | __0061__ ___unknown___
 | |   0021   | ZigBee Green Power Proxy
 __40__ | __ZLL__ | | __Control Bridge__
-| | __1000__ | ZLL Commissioning
-| | __0019__ | OTAU
-| |   1000   | ZLL Commissioning
-| |   0004   | Groups
-| |   0005   | Scenes
-| |   0000   | Basic
-| |   0300   | Color Control
-| |   0008   | Level Control
-| |   0006   | On/Off
+ | | __1000__ | ZLL Commissioning
+ | | __0019__ | OTAU
+ | |   1000   | ZLL Commissioning
+ | |   0004   | Groups
+ | |   0005   | Scenes
+ | |   0000   | Basic
+ | |   0300   | Color Control
+ | |   0008   | Level Control
+ | |   0006   | On/Off
 __41__ | __ZHA__ | | __Combined Interface__
-| |   000F   | Binary Input (Basic)
-| |   0406   | Occupancy Sensing
-| |   0402   | Temperature Measurement
-| |   0405   | Humidify Measurement
-| |   FC00   | ? Device Setup
-| |   0400   | Illuminance Measurement
+ | |   000F   | Binary Input (Basic)
+ | |   0406   | Occupancy Sensing
+ | |   0402   | Temperature Measurement
+ | |   0405   | Humidify Measurement
+ | |   FC00   | ? Device Setup
+ | |   0400   | Illuminance Measurement
 
 Notes:
 - The ZGG endpoint matches the Hue lights and, I suspect, the Hue tap.
