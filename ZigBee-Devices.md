@@ -1,33 +1,11 @@
-I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  It lists the endpoints and clusters per device.  Server clusters are in __boldface__.
+I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview per manufacturer of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  It lists the endpoints and clusters per device.  Server clusters are in __boldface__.
 
-TODO: Try an make the RaspBee join the ZigBee network created by an Osram Lightify or innr gateway.
+TODO:
+- Try an make the RaspBee join a ZigBee network created by an Osram Lightify gateway.
+- Double check that the Lightify Gateway has FC0F and 0B04 client clusters for Device Setup and Electrical Measurement.
+- Try and make the RaspBee join a ZigBee network created by an innr gateway.
 
 ### Philips
-
-#### Hue Lights
-Here's the configuration for a Hue _Extended Color Light_:
-
-Endpoint | Profile | Cluster | Name
--------- | ------- | ------- | ----
-__02__ | __ZLL__ | | __Extended Color Light__
-| | __0000__ | Basic
-| | __0003__ | Identify
-| | __0004__ | Groups
-| | __0005__ | Scenes
-| | __0006__ | On/Off
-| | __0008__ | Level Control
-| | __0300__ | Color Control
-| | __1000__ | ZLL Commissioning
-| |   0019   | OTAU
-__F2__ | __ZGP__ | | 0061 ___unknown___
-| | __0021__ | ZigBee Green Power Sink
-| |   0021   | ZigBee Green Power Proxy
-
-A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that it misses the Color Control cluster.
-
-No clue what the 0021 cluster is.  There is a matching client service in the Hue bridge.  It's reserved in the ZCL under the General functional domain.
-
-A1E0 is the ZigBee Green Power (ZGP) profile.
 
 #### Hue Bridge
 Here's the configuration for a second-generation Hue bridge:
@@ -51,10 +29,36 @@ __41__ | __ZHA__ | | __Combined Interface__
 | |   0406   | Occupancy Sensing
 | |   0402   | Temperature Measurement
 | |   0405   | Humidify Measurement
-| |   FC00   | Device Setup (manufacturer specific)
+| |   FC00   | ? Device Setup
 | |   0400   | Illuminance Measurement
 
-I suspect the Binary Input (Basic) is used for `buttonevent` for the Hue dimmer switch.  Apparently they planned for a ZigBee version of the CLIPHumidity sensor?  Then why no ZigBee version of the CLIPContact sensor?  No clue about the FC00 cluster, but the Hue dimmer switch has a corresponding server.  Could it be for the lights commissioned by the dimmer switch?
+Notes:
+- So the Hue bridge does talk ZHA?!
+- I suspect the Binary Input (Basic) is used for the `buttonevent` of the Hue dimmer switch.
+- Apparently they planned for a ZigBee version of the CLIPHumidity sensor?  Then why no ZigBee version of the CLIPOpenClose sensor?
+- The Hue dimmer switch has a corresponding server for the FC00 cluster.  Could it be for keeping track which lights are connected to the dimmer switch using touchlink?  When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge seems to "inherit" the lights from the dimmer switch.
+
+#### Hue Lights
+Here's the configuration for a Hue _Extended Color Light_:
+
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
+__02__ | __ZLL__ | | __Extended Color Light__
+| | __0000__ | Basic
+| | __0003__ | Identify
+| | __0004__ | Groups
+| | __0005__ | Scenes
+| | __0006__ | On/Off
+| | __0008__ | Level Control
+| | __0300__ | Color Control
+| | __1000__ | ZLL Commissioning
+| |   0019   | OTAU
+__F2__ | __ZGP__ | | 0061 ___unknown___
+| | __0021__ | ZigBee Green Power Sink
+| |   0021   | ZigBee Green Power Proxy
+
+Notes:
+- A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that, of course, it misses the Color Control cluster.
 
 #### Hue Motion Sensor
 Here's the configuration for a Hue motion sensor:
@@ -79,7 +83,9 @@ __01__ | __ZLL__ | | __On/Off Sensor__
 | |   0300   | Color Control
 | |   0005   | Scenes
 
-So the motion sensor talks ZHA?!  The 01 endpoint seems to suggest it could work without a Hue bridge?!
+Notes:
+- So the Hue motion sensor does talk ZHA?!
+- The 01 endpoint seems to suggest it could work standalone, without a Hue bridge, like the Hue dimmer switch?!
 
 #### Hue Dimmer Switch
 Here's the configuration for a Hue dimmer switch:
@@ -99,12 +105,18 @@ __02__ | __ZHA__ | | 000C
 | | __0001__ | Power Configuration
 | | __0003__ | Identify
 | | __000F__ | Binary Input (Basic)
-| | __FC00__ | Device Setup (manufacturer specific)
+| | __FC00__ | ? Device Setup
 | |   0019   | OTAU
 
-The Scenes cluster is missing from one of the dimmers, which reports as _Non-Color Controler_.  Read error or different firmware?
+Notes:
+- So the Hue dimmer switch does talk ZHA?!
+- deCONZ has troubles connecting to the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface, and two show red.
+- The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
+- I suspect the Binary Input (Basic) is used for `buttonevent`.
+- The Hue bridge has a corresponding client for the FC00 cluster.
 
-I suspect the Binary Input (Basic) is used for `buttonevent`.  No clue about the FC00 cluster, but the Hue bridge has a corresponding client.
+### Hue tap
+The Hue tap doesn't show in the deCONZ gui.
 
 ### Osram
 
@@ -122,10 +134,12 @@ __03__ | __ZLL__ | | __Color Temperature Light__
 | | __0006__ | On/Off
 | | __0008__ | Level Control
 | | __0300__ | Color Control
-| | __FC0F__ | ? Device Setup (power-on defaults)
+| | __FC0F__ | ? Device Setup
 | |   0019   | OTAU
 
-Except for the FC0F cluster, it looks pretty straightforward.  Maybe Orsam uses this to set the power-on default?
+Notes:
+- No support for ZGP proxy.
+- I suspect OSRAM use the FC0F cluster for setting the power-on default.
 
 #### Lightify Plug
 Here's the configuration for an Osram plug:
@@ -139,10 +153,11 @@ __03__ | __ZLL__ | | __On/Off Plug-In Unit__
 | | __0004__ | Groups
 | | __0005__ | Scenes
 | | __0006__ | On/Off
-| | __0B04__ | Electrical Measurement
+| | __0B04__ | ? Electrical Measurement
 | |   0019   | OTAU
 
-Looks pretty straightforward.
+Notes:
+- I don't remember seeing some Electrical Measurement features in the OSRAM Lightly app.
 
 ### innr
 
@@ -161,10 +176,13 @@ __01__ | __ZLL__ | | __Dimmable Light__
 __02__ | __ZLL__ | | 1000 ___unknown___
 | | __1000__ | ZLL Commissioning
 
-Indeed, no over-the-air update for the firmware as innr support had indicated.  ZLL Commissioning is in a separate endpoint, but otherwise no surprises.
+Notes:
+- Indeed, no over-the-air update for the firmware as innr support had indicated.
+- ZLL Commissioning is in a separate endpoint, but otherwise no surprises.
+- These lights show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
 
 #### innr Control Board
-Here's the configuration for an innr PL 110 or UC 110:
+Here's the configuration for an innr PL 110 or UC 110, which use the same control box:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
@@ -185,4 +203,7 @@ __01__ | __ZLL__ | | __Dimmable Light__
 | |   0005   | Scenes
 | |   0019   | OTAU
 
-Huh, over-the-air update for the firmware?  Furthermore, the box seems to be configurable as a ZigBee control device as well.  Maybe innr uses the same board for their gateway?
+- Huh, support for over-the-air update for the firmware?
+- Huh, no ZLL Commissioning?  Maybe that's why these aren't listed under certified devices on the ZigBee alliance website?
+- I've no clue about the FFFF cluster.
+- The box seems to be configurable as a ZigBee control device as well.  It does contain an unused header.  Maybe innr uses the same board for their gateway?
