@@ -194,7 +194,7 @@ Notes:
 - deCONZ seems to have problems communicating with these lights.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
 
 #### innr Control Board
-Here's the configuration for an innr PL 110 or UC 110, which use the same control box:
+Here's the configuration for an innr PL 110 or UC 110, which use the same control board:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
@@ -219,6 +219,6 @@ Notes:
 - On the Hue bridge, an innr light has a `uniqueid` of `00:15:8d:00:00:xx:xx:xx-01`, matching the ZLL endpoint.
 - Huh, support for over-the-air update for the firmware?
 - Huh, no ZLL Commissioning?  Maybe that's why these aren't listed under certified devices on the ZigBee alliance website?
-- I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control box can be touch linked to the Hue bridge.
-- The box seems to be configurable as a ZigBee control device as well.  It does contain an unused header.  Maybe innr uses the same board for their gateway?
+- I've no clue about the FFFF cluster.  Maybe it's the ZLL Commissioning with a wrong cluster ID?  The control board can be touch linked to the Hue bridge.
+- The control board seems to be configurable as a ZigBee control device as well.  Physically, it does contain an unused header.  Maybe innr uses the same board for their gateway?
 - deCONZ seems to have problems communicating with these control boards.  They show red after a while in the deCONZ gui.  When trying to send a command (from cluster info), deCONZ reports _sending failed_.
