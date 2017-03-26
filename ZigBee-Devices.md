@@ -12,16 +12,16 @@ Endpoint | Profile | Cluster | Name
 __02__ | __ZLL__ | | __Extended Color Light__
 | | __0000__ | Basic
 | | __0003__ | Identify
- || __0004__ | Groups
- || __0005__ | Scenes
- || __0006__ | On/Off
- || __0008__ | Level Control
- || __0300__ | Color Control
- || __1000__ | ZLL Commissioning
- ||   0019   | OTAU
+| | __0004__ | Groups
+| | __0005__ | Scenes
+| | __0006__ | On/Off
+| | __0008__ | Level Control
+| | __0300__ | Color Control
+| | __1000__ | ZLL Commissioning
+| |   0019   | OTAU
 __F2__ | __ZGP__ || 0061 ___unknown___
- || __0021__ | ZigBee Green Power Sink
- ||   0021   | ZigBee Green Power Proxy
+| | __0021__ | ZigBee Green Power Sink
+| |   0021   | ZigBee Green Power Proxy
 
 A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that it misses the Color Control cluster.
 
