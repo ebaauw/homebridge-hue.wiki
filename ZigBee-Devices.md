@@ -19,7 +19,7 @@ Endpoint | Profile | Cluster | Name
 __F2__ | __ZGP__ | | __0061__ ___unknown___
 | |   0021   | ZigBee Green Power Proxy
 __40__ | __ZLL__ | | __Control Bridge__
- | | __1000__ | ZLL Commissioning
+. |. | __1000__ | ZLL Commissioning
  | | __0019__ | OTAU
  | |   1000   | ZLL Commissioning
  | |   0004   | Groups
