@@ -86,21 +86,21 @@ Here's the configuration for a Hue dimmer switch:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__01__ | __ZLL__ || __Non-Color-Scene Controller__
-|| __0000__ | Basic
-||   0000   | Basic
-||   0003   | Identify
-||   0004   | Groups
-||   0006   | On/Off
-||   0008   | Level Control
-||   0005   | Scenes
-__02__ | __ZHA__ || 000C
-|| __0000__ | Basic
-|| __0001__ | Power Configuration
-|| __0003__ | Identify
-|| __000F__ | Binary Input (Basic)
-|| __FC00__ | Device Setup (manufacturer specific)
-||   0019   | OTAU
+__01__ | __ZLL__ | | __Non-Color-Scene Controller__
+| | __0000__ | Basic
+| |   0000   | Basic
+| |   0003   | Identify
+| |   0004   | Groups
+| |   0006   | On/Off
+| |   0008   | Level Control
+| |   0005   | Scenes
+__02__ | __ZHA__ | | 000C
+| | __0000__ | Basic
+| | __0001__ | Power Configuration
+| | __0003__ | Identify
+| | __000F__ | Binary Input (Basic)
+| | __FC00__ | Device Setup (manufacturer specific)
+| |   0019   | OTAU
 
 The Scenes cluster is missing from one of the dimmers, which reports as _Non-Color Controler_.  Read error or different firmware?
 
@@ -113,17 +113,17 @@ Here's the configuration for an Osram E14 bulb:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__03__ | __ZLL__ || __Color Temperature Light__
-|| __1000__ | ZLL Commissioning
-|| __0000__ | Basic
-|| __0003__ | Identify
-|| __0004__ | Groups
-|| __0005__ | Scenes
-|| __0006__ | On/Off
-|| __0008__ | Level Control
-|| __0300__ | Color Control
-|| __FC0F__ | ? Device Setup (power-on defaults)
-||   0019   | OTAU
+__03__ | __ZLL__ | | __Color Temperature Light__
+| | __1000__ | ZLL Commissioning
+| | __0000__ | Basic
+| | __0003__ | Identify
+| | __0004__ | Groups
+| | __0005__ | Scenes
+| | __0006__ | On/Off
+| | __0008__ | Level Control
+| | __0300__ | Color Control
+| | __FC0F__ | ? Device Setup (power-on defaults)
+| |   0019   | OTAU
 
 Except for the FC0F cluster, it looks pretty straightforward.  Maybe Orsam uses this to set the power-on default?
 
@@ -132,15 +132,15 @@ Here's the configuration for an Osram plug:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__03__ | __ZLL__ || __On/Off Plug-In Unit__
-|| __1000__ | ZLL Commissioning
-|| __0000__ | Basic
-|| __0003__ | Identify
-|| __0004__ | Groups
-|| __0005__ | Scenes
-|| __0006__ | On/Off
-|| __0B04__ | Electrical Measurement
-||   0019   | OTAU
+__03__ | __ZLL__ | | __On/Off Plug-In Unit__
+| | __1000__ | ZLL Commissioning
+| | __0000__ | Basic
+| | __0003__ | Identify
+| | __0004__ | Groups
+| | __0005__ | Scenes
+| | __0006__ | On/Off
+| | __0B04__ | Electrical Measurement
+| |   0019   | OTAU
 
 Looks pretty straightforward.
 
@@ -151,15 +151,15 @@ Here's the configuration for an innr RB 162 dimmable light:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__01__ | __ZLL__ || __Dimmable Light__
-|| __0000__ | Basic
-|| __0004__ | Groups
-|| __0003__ | Identify
-|| __0006__ | On/Off
-|| __0008__ | Level Control
-|| __0005__ | Scenes
-__02__ | __ZLL__ || 1000 ___unknown___
-|| __1000__ | ZLL Commissioning
+__01__ | __ZLL__ | | __Dimmable Light__
+| | __0000__ | Basic
+| | __0004__ | Groups
+| | __0003__ | Identify
+| | __0006__ | On/Off
+| | __0008__ | Level Control
+| | __0005__ | Scenes
+__02__ | __ZLL__ | | 1000 ___unknown___
+| | __1000__ | ZLL Commissioning
 
 Indeed, no over-the-air update for the firmware as innr support had indicated.  ZLL Commissioning is in a separate endpoint, but otherwise no surprises.
 
@@ -168,21 +168,21 @@ Here's the configuration for an innr PL 110 or UC 110:
 
 EP | Profile | Cluster | Name
 -- | ------- | ------- | ----
-__01__ | __ZLL__ || __Dimmable Light__
-|| __0000__ | Basic
-|| __0004__ | Groups
-|| __0003__ | Identify
-|| __0006__ | On/Off
-|| __0008__ | Level Control
-|| __0005__ | Scenes
-|| __FFFF__ | ?
-|| __0019__ | OTAU
-||   0000   | Basic
-||   0004   | Groups
-||   0003   | Identify
-||   0006   | On/Off
-||   0008   | Level Control
-||   0005   | Scenes
-||   0019   | OTAU
+__01__ | __ZLL__ | | __Dimmable Light__
+| | __0000__ | Basic
+| | __0004__ | Groups
+| | __0003__ | Identify
+| | __0006__ | On/Off
+| | __0008__ | Level Control
+| | __0005__ | Scenes
+| | __FFFF__ | ?
+| | __0019__ | OTAU
+| |   0000   | Basic
+| |   0004   | Groups
+| |   0003   | Identify
+| |   0006   | On/Off
+| |   0008   | Level Control
+| |   0005   | Scenes
+| |   0019   | OTAU
 
 Huh, over-the-air update for the firmware?  Furthermore, the box seems to be configurable as a ZigBee control device as well.  Maybe innr uses the same board for their gateway?
