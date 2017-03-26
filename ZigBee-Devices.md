@@ -118,11 +118,11 @@ __02__ | __ZHA__ | | __000C__ ___unknown___
 | |   0019   | OTAU
 
 Notes:
-- The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
 - So the Hue dimmer switch does talk ZHA?!
 - On the Hue bridge, a Hue dimmer switch is exposed as a ZLLSwitch sensor with a `uniqueid` of `00:17:88:01:10:xx:xx:xx-02-fc00`.  This matches the ZHA endpoint and the FC00 cluster.
 - The Hue bridge has a corresponding clients for the 000F and FC00 clusters.  I suspect one of these to be used for `buttonevent`.  Functionally, I'd expect 000F (Binary Input), but the `uniqueid` seems to suggest FC00.
-- deCONZ seems to have troubles communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
+- deCONZ seems to have problems communicating with the dimmer switches.  Of my six dimmer switches, only two are reporting in the web interface; two show grey, but trying to read attributes through Cluster Info does nothing; two show red and don't even list the discovered endpoints and clusters.
+- The Scenes cluster is missing from one of my dimmers, which reports as a _Non-Color Controler_ device.  Not sure if this is due to a deCONZ communication error or different firmware?
 
 ### Hue tap
 Notes:
