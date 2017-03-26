@@ -1,6 +1,6 @@
-I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  Server clusters are in __boldface__.
+I joined my RaspBee to the ZigBee network created by my Hue bridge.  This page provides an overview of the ZigBee Devices connected to my Hue bridge, as reported by deCONZ.  It lists the endpoints and clusters per device.  Server clusters are in __boldface__.
 
-Maybe try an make the RaspBee join network by Osram Lightify or innr gateway .
+TODO: Try an make the RaspBee join the ZigBee network created by an Osram Lightify or innr gateway.
 
 ### Philips
 
@@ -32,8 +32,8 @@ A1E0 is the ZigBee Green Power (ZGP) profile.
 #### Hue Bridge
 Here's the configuration for a second-generation Hue bridge:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __F2__ | __ZGP__ | | 0061 ___unknown___
 | |   0021   | ZigBee Green Power Proxy
 __40__ | __ZLL__ | | __Control Bridge__
@@ -59,8 +59,8 @@ I suspect the Binary Input (Basic) is used for `buttonevent` for the Hue dimmer 
 #### Hue Motion Sensor
 Here's the configuration for a Hue motion sensor:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __02__ | __ZHA__ | | __Occupancy Sensor__
 | | __0000__ | Basic
 | | __0001__ | Power Configuration
@@ -84,8 +84,8 @@ So the motion sensor talks ZHA?!  The 01 endpoint seems to suggest it could work
 #### Hue Dimmer Switch
 Here's the configuration for a Hue dimmer switch:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Non-Color-Scene Controller__
 | | __0000__ | Basic
 | |   0000   | Basic
@@ -111,8 +111,8 @@ I suspect the Binary Input (Basic) is used for `buttonevent`.  No clue about the
 #### Lightify Light
 Here's the configuration for an Osram E14 bulb:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __03__ | __ZLL__ | | __Color Temperature Light__
 | | __1000__ | ZLL Commissioning
 | | __0000__ | Basic
@@ -130,8 +130,8 @@ Except for the FC0F cluster, it looks pretty straightforward.  Maybe Orsam uses 
 #### Lightify Plug
 Here's the configuration for an Osram plug:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __03__ | __ZLL__ | | __On/Off Plug-In Unit__
 | | __1000__ | ZLL Commissioning
 | | __0000__ | Basic
@@ -149,8 +149,8 @@ Looks pretty straightforward.
 #### innr Bulbs
 Here's the configuration for an innr RB 162 dimmable light:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Dimmable Light__
 | | __0000__ | Basic
 | | __0004__ | Groups
@@ -166,8 +166,8 @@ Indeed, no over-the-air update for the firmware as innr support had indicated.  
 #### innr Control Board
 Here's the configuration for an innr PL 110 or UC 110:
 
-EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+Endpoint | Profile | Cluster | Name
+-------- | ------- | ------- | ----
 __01__ | __ZLL__ | | __Dimmable Light__
 | | __0000__ | Basic
 | | __0004__ | Groups
