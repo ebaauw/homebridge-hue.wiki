@@ -10,8 +10,8 @@ Here's the configuration for a Hue _Extended Color Light_:
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
 __02__ | __ZLL__ | | __Extended Color Light__
- | | __0000__ | Basic
- || __0003__ | Identify
+| | __0000__ | Basic
+| | __0003__ | Identify
  || __0004__ | Groups
  || __0005__ | Scenes
  || __0006__ | On/Off
