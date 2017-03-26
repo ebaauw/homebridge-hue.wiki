@@ -8,7 +8,7 @@ Maybe try an make the RaspBee join network by Osram Lightify or innr gateway .
 Here's the configuration for a Hue _Extended Color Light_:
 
 EP | Profile | Cluster | Name
--- | ------- | ------- | ----
+---- | ------- | ------- | ----
 __02__ | __ZLL__ || __Extended Color Light__
 || __0000__ | Basic
 || __0003__ | Identify
