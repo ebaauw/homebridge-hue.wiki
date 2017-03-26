@@ -50,7 +50,7 @@ Here's the configuration for a Hue _Extended Color Light_:
 
 Endpoint | Profile | Cluster | Name
 -------- | ------- | ------- | ----
-__02__ | __ZLL__ | | __Extended Color Light__
+__0B__ | __ZLL__ | | __Extended Color Light__
 <br>|<br>| __0000__ | Basic
 <br>|<br>| __0003__ | Identify
 <br>|<br>| __0004__ | Groups
@@ -66,7 +66,7 @@ __F2__ | __ZGP__ | | __0061__ ___unknown___
 
 Notes:
 - A Hue _Color Light_ and a Hue _Color Temperature Lights_ have the same configuration.  So does a Hue _Dimmable Light_, except that, of course, it misses the Color Control cluster.
-- On the Hue bridge, the `uniqueid` attribute for a Hue light is `00:17:88:01:00:xx:xx:xx-0b`.  I would expect an endpoint `0B` (or a `uniqueid` of `00:17:88:01:00:xx:xx:xx-02`).
+- On the Hue bridge, the `uniqueid` attribute for a Hue light is `00:17:88:01:0x:xx:xx:xx-0b`, matching the ZLL endpoint.
 
 #### Hue Motion Sensor
 Here's the configuration for a Hue motion sensor:
@@ -93,7 +93,7 @@ __01__ | __ZLL__ | | __On/Off Sensor__
 
 Notes:
 - So the Hue motion sensor does talk ZHA?!
-- On the Hue bridge, a Hue motion sensor is exposed as three sensor resources: a ZLLPresence with a `uniqueid` of `00:17:88:01:02:xx:xx:xx-02-0406`, a ZLLLightLevel with `00:17:88:01:02:02:7f:1a-02-0400`, and a ZLLTemperature with `00:17:88:01:02:02:7f:1a-02-0402`.  These match the ZHA endpoint and cluster.
+- On the Hue bridge, a Hue motion sensor is exposed as three sensor resources: a ZLLPresence with a `uniqueid` of `00:17:88:01:02:xx:xx:xx-02-0406`, a ZLLLightLevel with `00:17:88:01:02:xx:xx:xx-02-0400`, and a ZLLTemperature with `00:17:88:01:02:xx:xx:xx-02-0402`.  These match the ZHA endpoint and cluster.
 - The ZLL endpoint seems to suggest a Hue motion sensor could work standalone, without a Hue bridge, like the Hue dimmer switch?!
 
 #### Hue Dimmer Switch
