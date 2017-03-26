@@ -39,6 +39,7 @@ Notes:
 - I suspect the Binary Input (Basic) is used for the `buttonevent` of the Hue dimmer switch.
 - Apparently Philips planned for a ZigBee version of the CLIPHumidity sensor?  But no ZigBee version of the CLIPOpenClose sensor?
 - The Hue dimmer switch has a corresponding server for the FC00 cluster.  Could it be for keeping track which lights are connected to the dimmer switch using touchlink?  When connecting a previously standalone dimmer switch to a Hue bridge (using the Hue app), the bridge can "inherit" the lights from the dimmer switch.
+- The Hue bridge has a ZLL Commissioning server cluster.  As mentioned in the [Hue developer forum](https://developers.meethue.com/content/bridges-zigbee-repeaters), it was possible to (touch?) link two Hue bridges, but the procedure seems to be lost.
 
 #### Hue Lights
 Here's the configuration for a Hue _Extended Color Light_:
