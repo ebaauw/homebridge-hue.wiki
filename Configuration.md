@@ -7,12 +7,12 @@ Key | Default | Description
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
-`heartrate`| `5` | The interval in seconds to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
+`heartrate`| `5` | The interval, in seconds, to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
 `host`<br>`hosts` | `""`<br>`[]` | The hostname or IP address of the Hue bridge.  When set, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use a string, e.g. `"host": "192.168.1.10"`. <br>To specify multiple hostnames and/or IP addresses use an array, e.g. `"hosts": ["192.168.1.10", "192.168.1.11"]`.
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `lowBattery` | `25` | The battery level threshold for `StatusLowBattery`.
-`philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
+`philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
 `rules` | `false` | Flag whether to expose Hue bridge rules to HomeKit.
@@ -21,8 +21,10 @@ Key | Default | Description
 `sensors` | `false` | Flag whether to expose Hue bridge sensors to HomeKit.
 `timeout` | `5` | The timeout in seconds to wait for a response from a Hue bridge (or the Meethue portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if homebridge-hue reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
 `users` | `{}` | A dictionary containing a key/value-pair per Hue bridge, where the key holds the bridge ID and the value holds the bridge username, effectively a security token to access the bridge.  When connecting to a new bridge, homebridge-hue will create the username, and prompt you to edit `config.json`.
-`waitTimeResend` | `300` | The time in milliseconds to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
-`waitTimeUpdate` | `50` | The time in milliseconds to wait for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
+`wallSwitch` | `false` | Flag whether you use traditional wall switches to power off your lights.  When set, homebridge-hue attempts to match the wall switch actions and reports a light's `Power State` as _Off_, while its `state.reachable` attribute is `false`.<br>Note however, that the `state.reachable` attribute does _not_ accurately reflect whether a light is currently reachable, let alone whether it's currently connected to power.<br>Also note that, when exposing (Philips) lights to HomeKit, the v2 (square) Hue bridge behaves like the homebridge-hue default.  You might _not_ want to set `wallSwitch` in this case.
+`waitTimeResend` | `300` | The time, in milliseconds, to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
+`waitTimeSwitch` | `100` | The time, in milliseconds, homebridge-hue waits to change the `Input Event` characteristic to match the button pressed, after it has reset the `Input Event`.  Must be between `20` and `1000`.  You might want to increase this, when HomeKit actions for the Hue tap or Hue dimmer switch don't fire.
+`waitTimeUpdate` | `50` | The time, in milliseconds, homebridge-hue waits for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
 ### 2. Examples
 
@@ -59,7 +61,8 @@ The example below is a typical configuration for exposing a v1 (round) bridge, o
       "sensors": true,
       "excludeSensorTypes": ["CLIPPresence", "Geofence"],
       "lights": true,
-      "philipsLights": true
+      "philipsLights": true,
+      "wallSwitch": true
     }
   ]
 ```
@@ -83,6 +86,7 @@ For reference, the example below contains all parameters and their default value
       "lights": false,
       "philipsLights": false,
       "ct": false,
+      "wallSwitch": false,
       "groups": false,
       "group0": false,
       "rooms": false,
