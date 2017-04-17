@@ -33,8 +33,6 @@ The Hue bridge uses a `ZGPSwitch` sensor per Hue tap and a `ZLLSwitch` sensor pe
 1. Four `Stateless Programmable Switch` services, one for each button, with an `Input Event` characteristic.  As of iOS 10.3, Apple's [Home](http://www.apple.com/ios/home/) app treats this as a four-button programmable switch.  For the Hue dimmer, Button 1 is mapped to _On_, button 2 to _Dim Up_, button 3 to _Dim Down_, and button 4 to _Off_.  The Hue tap supports _Single Press_ per button, the hue dimmer switch _Single Press_ (for press) and _Long Press_ (for hold);
 - One custom service, for the sensor status characteristics, see 2.5 below.
 
-Note that iOS 10.3 is still in beta.  The way Apple's [Home](http://www.apple.com/ios/home/) app deals with programmable switches might change and other HomeKit apps might not treat programmable switches in the way Apple's app does.
-
 ### 2.3 Daylight Sensor
 The built-in `Daylight` sensor is exposed a as an accessory with a `Light Sensor` service and a custom `Daylight` characteristic.  The mandatory `Ambient Light Level` characteristic is set to 100,000 lux during daylight and to 0.0001 lux otherwise.  Apple's [Home](http://www.apple.com/ios/home/) app supports triggers on sunrise and sunset, but HomeKit only supports these as conditions.  The `Daylight` characteristic might come in handy if you want to trigger automation on sunrise or sunset from other HomeKit apps.
 

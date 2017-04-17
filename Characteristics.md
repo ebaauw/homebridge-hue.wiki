@@ -28,7 +28,7 @@ Characteristic  | W | Resource | Attribute | Notes
 `Motion Detected` |Y| sensor | `state.presence`| See also `Occupancy Detected`.
 `Name` |Y| _(any)_ | `name`|
 `Occupancy Detected` |Y| sensor | `state.presence` | See also `Motion Detected`.
-`Output State` |N| sensor | `state.buttonevent` | See also `Input Event`.
+`Output State` |N| sensor | `state.buttonevent` | Deprecated.  See also `Input Event`.
 `Power State` |Y| light | `state.on`<br>`state.reachable` | The value is read from `state.on` and `state.reachable`, changes are written to `state.on`.<br>See also `Status Fault`.
 `Power State` |Y| group | `state.all_on`<br>`action.on` | The value is read from `state.all_on`, changes are written to `action.on`.<br>See also `Any On`.
 `Power State` |Y| sensor | `state.flag` |
@@ -66,7 +66,11 @@ homebridge-hue uses `Enabled` instead of `Power State` or `Active`, to prevent S
 In HomeKit, colour is actually defined by two characteristics, `Hue` and `Saturation`.  Most HomeKit apps provide a colour picker of some sort, hiding these characteristics.  In the Hue bridge, colour is defined by the IEC 1931 colour space `xy` coordinates.  homebridge-hue translates `Hue` and `Saturation` into `xy` and back.
 
 #### 3.5 `Input Event` and `Output State`
-`Input Event` can neither be written nor read from HomeKit apps, but they can receive a notification when the value changes.  The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `Stateless Programmable Switch` service for a programmable switch button.
+`Input Event` can neither be written nor read from HomeKit apps.  It is used to trigger HomeKit rules and HomeKit apps can receive a notification when the value changes.  
+The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `Stateless Programmable Switch` service) for a programmable switch button.  When adding an action to a button, Home creates a hidden rule with a condition based on the `Input Event` value.  Value `0` is used for a _Short Press_ (Hue tap and Hue dimmer switch) and value `2` for a _Long Press_ (Hue dimmer switch only).
+
+`Output State`, which was used before iOS 10.3, is still provided, but has been deprecated.  Please change your HomeKit rules to use `Input Event` instead.  
+`Output State` holds the number of the button last pressed (for the Hue dimmer switch that's `1` for _On_, `2` for _Dim Up_, `3` for _Dim Down_, and `4` for _Off_).  It doesn't distinguish between short and long presses.
 
 #### 3.6 `Light Level`
 `Light Level` is mandatory for a `Light Sensor` service, so homebridge-hue must provide it for the `Daylight` sensor, even though the value is derived from `state.daylight`, which is already available as `Daylight`.
