@@ -17,7 +17,7 @@ HomeKit Service | Bridge Resource | Device
 `LightSensor` | `ZLLLightLevel` sensor <br>`Daylight` sensor <br>`CLIPLightLevel` sensor | Hue motion sensor <br>Hue bridge <br>Hue bridge
 `MotionSensor` | `ZLLPresence` sensor | Hue motion sensor
 `Occupancy Sensor` | `CLIPPresence` sensor <br>`Geofence` sensor | Hue bridge
-`StatelessProgrammableSwitch` | `ZLLSwitch` sensor <br>`ZGPSwitch` sensor <br>config | Hue dimmer switch button <br>Hue tap button <br>Hue bridge button+
+`StatelessProgrammableSwitch` | `ZLLSwitch` sensor <br>`ZGPSwitch` sensor <br>config | Hue dimmer switch button <br>Hue tap button <br>Hue bridge button
 `Switch` | `CLIPGenericFlag` sensor<br>light<br>group | Hue bridge <br>On/Off plug-in unit<br>Hue bridge
 `TemperatureSensor` | `ZLLTemperature` sensor <br>`CLIPTemperature` sensor | Hue motion sensor <br>Hue bridge
 

@@ -10,13 +10,13 @@ Some Hue bridge resources do not correspond to a connected device.  These are li
 Device | Bridge Resource | HomeKit Service
 ------ | --------------- | ---------------
 Hue motion sensor |  <br>`ZLLPresence` sensor<br>`ZLLLightLevel` sensor<br>`ZLLTemperature` sensor<br><br> | `AccessoryInformation` <br>`MotionSensor` <br>`LightSensor` <br>`TemperatureSensor` <br>`Battery`
-Hue tap | `ZGPSwitch` sensor | `AccessoryInformation`<br> `StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`HueSwitch`*
-Hue dimmer switch | `ZLLSwitch` sensor | `AccessoryInformation`<br> `StatelessProgrammableSwitch`<br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`HueSwitch`* <br>`Battery`
+Hue tap | `ZGPSwitch` sensor | `AccessoryInformation`<br> `StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`HueResource`*
+Hue dimmer switch | `ZLLSwitch` sensor | `AccessoryInformation`<br> `StatelessProgrammableSwitch`<br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`StatelessProgrammableSwitch` <br>`HueResource`* <br>`Battery`
 Dimmable light<br>Dimmable plug-in unit<br>Color temperature light<br>Color light<br>Extended color light | light | `AccessoryInformation` <br>`Lightbulb`
 On/Off plug-in unit | light | `AccessoryInformation` <br>`Switch`
 Multisource luminaire+ | <br>`Luminaire` group<br>`LightSource` group<br>light | `AccessoryInformation`+ <br>`Lightbulb`+ <br>`Lightbulb`+ <br>`Lightbulb`+
 Wireless ballast | <br>light<br>light | `AccessoryInformation` <br>`Lightbulb` <br>`Lightbulb`
-Hue bridge | config | `AccessoryInformation`<br>`Heartbeat`\* <br>`StatelessProgrammableSwitch`+ <br>`HueResource`\* (_Link Button_)+ <br>`HueResource`\* (_Touchlink_)+ <br>`HueResource`\* (_Search_)+
+Hue bridge | config | `AccessoryInformation`<br>`HueBridge`\* <br>`StatelessProgrammableSwitch`
 Hue bridge | schedule | `HueResource`\*
 Hue bridge | rule | `HueResource`\*
 Hue bridge | scene | _(not supported)_
@@ -60,14 +60,9 @@ A dresden elektronik [FLS-PP lp](https://www.dresden-elektronik.de/funktechnik/s
 #### Hue Bridge
 A Hue bridge itself is exposed as an accessory, with the following services:
   - An `AccessoryInformation` service;
-  - A custom service, _Heartbeat_, to control and monitor the polling of the bridge by homebridge-hue;
-  - A `StatelessProgrammableSwitch` service, _Link Button_, tied to the physical link button on the bridge (not yet implemented);
-  - A custom service, _Link Button_, to enable linking a new app, without firing the programmable switch (not yet implemented);
-  - A custom service, _Touch Link_, to enable touchlink (not yet implemented);
-  - A custom service, _Search_, to control and monitor searching for new ZigBee devices (not yet implemented);
+  - A custom service to control and monitor the polling of the bridge by homebridge-hue, to link new apps, and to touchlink devices;
+  - A `StatelessProgrammableSwitch` service, tied to the physical button on the bridge;
   - A custom service for each schedule, to enable/disable the schedule;
   - A custom service for each rule, to enable/disable and monitoring the triggering of that rule.
-
-
 
 Once homebridge-hue will have changed to homebridge's dynamic accessory model (see issue #4), the bridge accessory will hold the bridge username.  This will eliminate the need to edit `config.json`.

@@ -19,16 +19,17 @@ Characteristic  | W | Resource | Attribute | Notes
 `Heartrate`* |Y| -- | -- | Rate (in seconds) at which homebridge-hue polls the Hue bridge.
 `Hue` |Y| light<br>group| `state.xy`<br>`action.xy` | See also `Saturation`.
 `Identify` |Y| light<br>group<br>sensor | `state.alert` <br>`action.alert` <br>`config.alert` | In `Accessory Information` service.<br>Write-only.
-`Input Event` |N| sensor | `state.buttonevent` | Not readable, only for notifications. <br>See also `Output State`.
+`Input Event` |N| config<br>sensor | `linkbutton` <br>`state.buttonevent` | Not readable, only for triggers and notifications.
 `Last Triggered`* |N| rule | `lasttriggered` |
-`Last Updated`* |N| bridge<br>sensor | `config.UTC`<br>`state.lastupdated` |
+`Last Updated`* |N| config<br>sensor | `UTC`<br>`state.lastupdated` |
 `Light Level` |N| sensor | `state.lightlevel`<br>`state.daylight` | For `Daylight` sensor, the value is `100,000` during `daylight` and `0.0001` otherwise.
+`Link`* |Y| config | `linkbutton` | See also `Input Event`.
 `Manufacturer` |N| _(any)_ | `manufacturername` | In `Accessory Information` service.
 `Model` |N| _(any)_ | `modelid`<br>`type` | In `Accessory Information` service.
 `Motion Detected` |Y| sensor | `state.presence`| See also `Occupancy Detected`.
 `Name` |Y| _(any)_ | `name`|
 `Occupancy Detected` |Y| sensor | `state.presence` | See also `Motion Detected`.
-`Output State` |N| sensor | `state.buttonevent` | Deprecated.  See also `Input Event`.
+`Output State` |N| sensor | `state.buttonevent` | Deprecated. <br>See also `Input Event`.
 `Power State` |Y| light | `state.on`<br>`state.reachable` | The value is read from `state.on` and `state.reachable`, changes are written to `state.on`.<br>See also `Status Fault`.
 `Power State` |Y| group | `state.all_on`<br>`action.on` | The value is read from `state.all_on`, changes are written to `action.on`.<br>See also `Any On`.
 `Power State` |Y| sensor | `state.flag` |
@@ -41,6 +42,7 @@ Characteristic  | W | Resource | Attribute | Notes
 `Status Fault` |N| light<br>sensor | `state.reachable`<br>`config.reachable` | Value `0` corresponds to `true`; value `1` to `false`.
 `Status Low Battery` |N| sensor | `config.battery` | In `Battery` service.<br>See also `Battery Level`.
 `Times Triggered`* |N| rule | `timestriggered` |
+`Touchlink`* |Y| config | `touchlink` | Write-only.
 `Unique ID`+ |N| light | `uniqueid` | Used by v2 Hue bridge.
 
 ### 3. Notes
@@ -69,7 +71,7 @@ In HomeKit, colour is actually defined by two characteristics, `Hue` and `Satura
 `Input Event` can neither be written nor read from HomeKit apps.  It is used to trigger HomeKit rules and HomeKit apps can receive a notification when the value changes.  
 The built-in Home app in iOS 10.3 uses this characteristic (and the corresponding `Stateless Programmable Switch` service) for a programmable switch button.  When adding an action to a button, Home creates a hidden rule with a condition based on the `Input Event` value.  Value `0` is used for a _Short Press_ (Hue tap and Hue dimmer switch) and value `2` for a _Long Press_ (Hue dimmer switch only).
 
-`Output State`, which was used before iOS 10.3, is still provided, but has been deprecated.  Please change your HomeKit rules to use `Input Event` instead.  
+`Output State`, which was used before iOS 10.3, has been deprecated.  Please change your HomeKit rules to use `Input Event` instead.  
 `Output State` holds the number of the button last pressed (for the Hue dimmer switch that's `1` for _On_, `2` for _Dim Up_, `3` for _Dim Down_, and `4` for _Off_).  It doesn't distinguish between short and long presses.
 
 #### 3.6 `Light Level`
