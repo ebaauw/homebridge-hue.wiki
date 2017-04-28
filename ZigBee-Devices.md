@@ -339,4 +339,4 @@ __01__ | __ZHA__ | | __Color scene controller__
 <br>|<br>|   1000   | ZLL commissioning
 
 Notes:
-- As with the Trådfri light, 
+- As with the Trådfri light, it exposes the usual cluster, but on a ZHA endpoint.
