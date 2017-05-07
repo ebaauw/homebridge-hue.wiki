@@ -1,13 +1,17 @@
+### Terminology
 Endpoint
+
 Cluster
+
 Attribute
+
 Command
 
-Bindings for:
+### Bindings
 - Attribute reporting (from server to client)
 - Commands (from client to server)
 
-Bindings vs Bridge Rules
+### Bindings vs Bridge Rules
 
 Bindings | Bridge Rules
 -------- | ------------
