@@ -51,6 +51,7 @@ Sensor Type | Service | Characteristic | Notes
 `CLIPOpenClose` | `ContactSensor` | `ContactSensorState` |
 `CLIPLightLevel` | `LightSensor` | `LightLevel` |
 `CLIPSwitch` | -- | -- | Not supported.
+
 \* These charcteristics can be updated from HomeKit, the other characteristics are read-only.
 
 #### 2.4.1 Home Automation
