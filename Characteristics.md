@@ -10,8 +10,7 @@ Characteristic  | W | Resource | Attribute | Notes
 `Battery Level` |N|sensor| `config.battery` | In `Battery` service.<br>See also `Status Low Battery`.
 `Brightness` |Y| light<br>group | `state.bri`<br>`action.bri` |
 `ChargingState` |N| sensor | `config.battery` | In `Battery` service.<br>Value is _Not Chargeable_.
-`Color Temperature`+ |Y| light<br>group | `state.ct`<br>`action.ct` | Used by Nanoleaf. In Kelvin.
-`Color Temperature`+ |Y| light<br>group | `state.ct`<br>`action.ct` | Used by v2 Hue bridge.  In Mired.
+`Color Temperature` |Y| light<br>group | `state.ct`<br>`action.ct` | In mired.
 `Dark`* |N| sensor | `state.dark` |
 `Daylight`* |N| sensor | `state.daylight` | For `Daylight` sensor, see also `Light Level`.
 `Duration`* |Y| sensor | -- | Duration (in minutes) for homebridge-hue to report `Motion Detected`.
@@ -43,6 +42,7 @@ Characteristic  | W | Resource | Attribute | Notes
 `Status Low Battery` |N| sensor | `config.battery` | In `Battery` service.<br>See also `Battery Level`.
 `Times Triggered`* |N| rule | `timestriggered` |
 `Touchlink`* |Y| config | `touchlink` | Write-only.
+`Transition Time`* |Y| light<br>group | `state.transitiontime`<br>`action.transitiontime`| Write-only.
 `Unique ID`+ |N| light | `uniqueid` | Used by v2 Hue bridge.
 
 ### 3. Notes
