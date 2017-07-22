@@ -94,7 +94,7 @@ For reference, the example below contains all parameters and their default value
       "rules": false,
       "heartrate": 5,
       "timeout": 5,
-      "resouce": true,
+      "resource": true,
       "parallelRequests": 10,
       "waitTimeResend": 300,
       "waitTimeSwitch": 100,
