@@ -13,7 +13,7 @@ Characteristic  | W | Resource | Attribute | Notes
 `Color Temperature` |Y| light<br>group | `state.ct`<br>`action.ct` | In mired.
 `Dark`* |N| sensor | `state.dark` |
 `Daylight`* |N| sensor | `state.daylight` | For `Daylight` sensor, see also `Light Level`.
-`Duration`* |Y| sensor | `config.duration`<br>-- | When `cpnfig.duration` is not present: Duration (in seconds) for homebridge-hue to report `Motion Detected`.
+`Duration`* |Y| sensor | `config.duration`<br>-- | When `config.duration` is not present: Duration (in seconds) for homebridge-hue to report `Motion Detected`.
 `Enabled`* |Y| sensor<br>schedule<br>rule | `config.on`<br>`status`<br>`status` | See also `Status Active`.
 `Heartrate`* |Y| -- | -- | Rate (in seconds) at which homebridge-hue polls the Hue bridge.
 `Hue` |Y| light<br>group| `state.xy`<br>`action.xy` | See also `Saturation`.
