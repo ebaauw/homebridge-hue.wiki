@@ -57,8 +57,10 @@ Typically, HAP-NodeJS uses the `HMCharacteristicType` names.  The most notable e
 #### 3.1 `Charging State`
 `Charging State` is mandatory for a `Battery` service, so homebridge-hue must provide it, even though the value is always _Not Chargeable_.
 
-#### 3.2 `Color Temperature`
-homebridge-hue supports two different `Color Temperature` characteristic types, one in Kelvin (used by the Nanoleaf Aurora), and one in Mired (used by the v2 Hue bridge).  The `ct` parameter in `config.json` specifies which one is used.  Eve supports both characteristic types, but hides them in the colour picker.
+#### 3.2 `Duration`
+homebridge-hue supports `Duration` in two different ways:
+- When `config.duration` is available, (e.g. for Hue motion sensor connected to the deCONZ gateway), `Duration` is linked to `config.duration`.  As the sensor (or gateway) has implemented `config.duration`, homebridge-hue reports `Motion Detected` as reported by the gateway;
+- When `config.duration` is not available (e.g. for Hue motion sensor connected to the Hue bridge), `Duration` is handled by homebridge-hue itself.  homebridge-hue keeps reporting `Motion Detected` for `Duration` seconds after the bridge/gateway reports no more motion.
 
 #### 3.3 `Enabled` and `Status Active`
 homebridge-hue uses `Enabled` instead of `Power State` or `Active`, to prevent Siri from unintentionally disabling sensors, schedules, or rules.  When asked to turn on or off a room or a zone, Siri interacts with the `Power State` or `Active` characteristic of every service for every accessory in that room or zone.  
