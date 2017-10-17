@@ -54,7 +54,7 @@ Sensor Type | Service | Characteristic | Notes
 `CLIPSwitch` | -- | -- | Not supported.
 
 \* Custom service / characteristic
-\+ These characteristics can be updated from HomeKit, the other characteristics are read-only.
+<br>\+ These characteristics can be updated from HomeKit, the other characteristics are read-only.
 
 #### 2.4.1 Home Automation
 To turn on the lights and music when entering a room, and to turn them off again when leaving, I use the following setup:
