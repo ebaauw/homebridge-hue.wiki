@@ -1,6 +1,8 @@
 
 This page provides an overview of the devices supported by homebridge-hue.
 
+Note: needs to be updated with devices supported by deCONZ gateway.
+
 ### 1. Introduction
 For each device, the overview table lists the corresponding Hue bridge resource and the HomeKit services that homebridge-hue creates for each resource.  Custom services are marked with an asterisk (\*).  Devices and services marked with a plus (+) are not yet implemented.
 
