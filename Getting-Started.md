@@ -31,7 +31,7 @@ Note that homebridge-hue does not support setting the thresholds for `Dark` and 
 The Hue bridge uses a `ZGPSwitch` sensor per Hue tap and a `ZLLSwitch` sensor per Hue dimmer switch.  For each of these, homebridge-hue creates a separate HomeKit accessory with the following services:
 
 1. Four `Stateless Programmable Switch` services, one for each button, with an `Input Event` characteristic.  As of iOS 10.3, Apple's [Home](http://www.apple.com/ios/home/) app treats this as a four-button programmable switch.  For the Hue dimmer, Button 1 is mapped to _On_, button 2 to _Dim Up_, button 3 to _Dim Down_, and button 4 to _Off_.  The Hue tap supports _Single Press_ per button, the hue dimmer switch _Single Press_ (for press) and _Long Press_ (for hold);
-- One custom service, for the sensor status characteristics, see 2.5 below.
+2. One custom service, for the sensor status characteristics, see 2.5 below.
 
 ### 2.3 Daylight Sensor
 The built-in `Daylight` sensor is exposed a as an accessory with a `Light Sensor` service and a custom `Daylight` characteristic.  The mandatory `Ambient Light Level` characteristic is set to 100,000 lux during daylight and to 0.0001 lux otherwise.  Apple's [Home](http://www.apple.com/ios/home/) app supports triggers on sunrise and sunset, but HomeKit only supports these as conditions.  The `Daylight` characteristic might come in handy if you want to trigger automation on sunrise or sunset from other HomeKit apps.
@@ -43,16 +43,18 @@ Homebridge-hue supports the following CLIP sensors:
 
 Sensor Type | Service | Characteristic | Notes
 ----------- | ------- | -------------- | -----
-`CLIPGenericFlag` | `Switch` | `Power`* | Typically used as virtual switch, see the home automation example below.
-`CLIPGenericStatus` | _(custom)_ | `Status`* | Typically used to keep state in conjunction with Hue bridge rules, see home automation example below.<br>Note that `Status` is a custom characteristic type, which might not be supported by all HomeKit apps.
-`CLIPPresence`<br>`Geofence` | `OccupanySensor` | `OccupancyDetected` | The [Philips Hue](http://www2.meethue.com/en-us/philipshueapp) app uses these extensively for _Home & Away_ routines.
+`CLIPGenericFlag` | `Switch` | `Power`+ | Typically used as virtual switch, see the home automation example below.
+`CLIPGenericStatus` | _(custom)_ | `Status`+* | Typically used to keep state in conjunction with Hue bridge rules, see home automation example below.<br>Note that `Status` is a custom characteristic type, which might not be supported by all HomeKit apps.
+`CLIPPresence`<br>`Geofence` | `MotionSensor` | `MotionDetected` | The [Philips Hue](http://www2.meethue.com/en-us/philipshueapp) app uses these extensively for _Home & Away_ routines.
 `CLIPTemperature` | `TemperatureSensor` | `CurrentTemperature` | See virtual weather station example below.
-`CLIPHumidity` | `HumiditySensor` | `CurrentRelativeHumidity` | See virtual weather station exampl below.
+`CLIPHumidity` | `HumiditySensor` | `CurrentRelativeHumidity` | See virtual weather station example below.
+`CLIPPressure` | `PressureSensor`* | `AirPressure`* | See virtual weather station example below.
 `CLIPOpenClose` | `ContactSensor` | `ContactSensorState` |
 `CLIPLightLevel` | `LightSensor` | `LightLevel` |
 `CLIPSwitch` | -- | -- | Not supported.
 
-\* These charcteristics can be updated from HomeKit, the other characteristics are read-only.
+\* Custom service / characteristic
+\+ These characteristics can be updated from HomeKit, the other characteristics are read-only.
 
 #### 2.4.1 Home Automation
 To turn on the lights and music when entering a room, and to turn them off again when leaving, I use the following setup:
