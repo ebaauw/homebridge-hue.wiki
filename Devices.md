@@ -29,6 +29,7 @@ Hue bridge | `CLIPPresence` sensor | `AccessoryInformation`<br>`MotionSensor`
 Hue bridge | `Geofence` sensor | `AccessoryInformation`<br>`MotionSensor`
 Hue bridge | `CLIPTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`
 Hue bridge | `CLIPHumidity` sensor | `AccessoryInformation`<br>`HumiditySensor`
+Hue bridge | `CLIPPressure` sensor | `Accessory Information`<br>`PressureSensor`\*
 Hue bridge | `CLIPLightLevel` sensor | `AccessoryInformation`<br>`LightSensor`
 Hue bridge | `CLIPGenericFlag` sensor | `AccessoryInformation`<br>`Switch`
 Hue bridge | `CLIPGenericStatus`  sensor| `AccessoryInformation`<br>`HueStatus`\*
