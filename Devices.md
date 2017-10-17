@@ -25,8 +25,8 @@ Hue bridge | capabilities | _(not supported)_
 Hue bridge | `Daylight` sensor | `AccessoryInformation`<br>`LightSensor`
 Hue bridge | `CLIPSwitch` sensor | _(not supported)_
 Hue bridge | `CLIPOpenClose` sensor | `AccessoryInformation`<br>`ContactSensor`
-Hue bridge | `CLIPPresence` sensor | `AccessoryInformation`<br>`OccupancySensor`
-Hue bridge | `Geofence` sensor | `AccessoryInformation`<br>`OccupancySensor`
+Hue bridge | `CLIPPresence` sensor | `AccessoryInformation`<br>`MotionSensor`
+Hue bridge | `Geofence` sensor | `AccessoryInformation`<br>`MotionSensor`
 Hue bridge | `CLIPTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`
 Hue bridge | `CLIPHumidity` sensor | `AccessoryInformation`<br>`HumiditySensor`
 Hue bridge | `CLIPLightLevel` sensor | `AccessoryInformation`<br>`LightSensor`
