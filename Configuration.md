@@ -11,7 +11,6 @@ Key | Default | Description
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `linkButton` | `true` | Flag whether to expose the link button on the Hue bridge to HomeKit as stateless switch.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
-`name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
 `nativeHomeKit` | `true` | Use the native HomeKit feature of the second-generation (square) Hue bridge.  When set, don't expose Philips lights, sensors, and switches connected to a second-generation Hue bridge.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
 `philipsLights` | `false` | Deprecated.  Use `nativeHomeKit` instead.
@@ -24,49 +23,43 @@ Key | Default | Description
 `timeout` | `5` | The timeout in seconds to wait for a response from a Hue bridge (or the Meethue portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if homebridge-hue reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
 `users` | `{}` | A dictionary containing a key/value-pair per Hue bridge, where the key holds the bridge ID and the value holds the bridge username, effectively a security token to access the bridge.  When connecting to a new bridge, homebridge-hue will create the username, and prompt to edit `config.json`.
 `waitTimeResend` | `300` | The time, in milliseconds, to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
-`waitTimeSwitch` | | Deprecated.
 `waitTimeUpdate` | `20` | The time, in milliseconds, to wait for a change from HomeKit to another characteristic for the same light or group, before updating the Hue bridge.  Must be between `20` and `500`. <br>You might want to increase this when homebridge-hue reports `hue bridge error 201: parameter, xy, is not modifiable. Device is set to off.` on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 `wallSwitch` | `false` | Flag whether you use traditional wall switches to power off your lights.  When set, attempt to match the wall switch actions and report a light's `Power State` as _Off_, while its `state.reachable` attribute is `false`.<br>Note however, that the `state.reachable` attribute does _not_ reflect accurately whether a light is currently reachable, let alone whether it's currently connected to power.<br>Also note that, when exposing (Philips) lights to HomeKit, the v2 (square) Hue bridge behaves like the homebridge-hue default.  You might _not_ want to set `wallSwitch` when using the Hue bridge to expose lights to HomeKit.
 
 ### 2. Examples
 
 #### 2.1 Configuration for Square Bridge
-The example below is a typical configuration for a v2 (square) bridge, which already exposes the Philips lights to HomeKit.  With this configuration, homebridge-hue exposes Hue motion sensors, Hue dimmer switches, Hue taps, and non-Philips lights.
+The example below is a typical configuration for a v2 (square) bridge, which already exposes the Philips lights to HomeKit.  With this configuration, homebridge-hue exposes non-Philips lights.
 ```json
   "platforms": [
     {
       "platform": "Hue",
-      "name": "Hue",
       "users": {
         "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
-      "sensors": true,
-      "excludeSensorTypes": ["Daylight", "CLIP", "Geofence"],
       "lights": true
     }
   ]
 ```
 
 #### 2.2 Configuration for Round Bridge
-The example below is a typical configuration for exposing a v1 (round) bridge, or a v2 (square) bridge where the native HomeKit feature isn't used.  With this configuration, homebridge-hue exposes all sensor resources, except those created by the Hue app for _Home & Away_ routines, and all lights.
+The example below is a typical configuration for exposing a v1 (round) bridge or deCONZ gateway.  With this configuration, homebridge-hue exposes all light and sensor resources, except those created by the Hue app for _Home & Away_ routines, and all lights.
 ```json
   "platforms": [
     {
       "platform": "Hue",
-      "name": "Hue",
       "users": {
         "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
       "sensors": true,
       "excludeSensorTypes": ["CLIPPresence", "Geofence"],
-      "lights": true,
-      "philipsLights": true,
-      "wallSwitch": true
+      "lights": true
     }
   ]
 ```
+To expose all lights and sensors on a v2 Hue bridge, add `"nativeHomeKit": false`
 
 #### 2.3 Default Configuration
 For reference, the example below contains all parameters and their default values.  Note that with this configuration, homebridge-hue exposes only the Hue bridge itself.
@@ -75,17 +68,16 @@ For reference, the example below contains all parameters and their default value
   "platforms": [
     {
       "platform": "Hue",
-      "name": "Hue",
       "host": "",
       "users": {
         "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
+      "nativeHomeKit": true,
       "sensors": false,
       "excludeSensorTypes": [],
       "lowBattery": 25,
       "lights": false,
-      "philipsLights": false,
       "wallSwitch": false,
       "groups": false,
       "group0": false,
