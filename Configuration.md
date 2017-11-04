@@ -11,7 +11,7 @@ Key | Default | Description
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `linkButton` | `true` | Flag whether to expose the link button on the Hue bridge to HomeKit as stateless switch.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
-`nativeHomeKit` | `true` | Use the native HomeKit feature of the second-generation (square) Hue bridge.  When set, don't expose Philips lights, sensors, and switches connected to a second-generation Hue bridge.
+`nativeHomeKit` | `true` | Use the native HomeKit feature of the v2 (square) Hue bridge.  When set, don't expose Philips lights, sensors, and switches connected to a v2 Hue bridge.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
 `philipsLights` | `false` | Deprecated.  Use `nativeHomeKit` instead.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
