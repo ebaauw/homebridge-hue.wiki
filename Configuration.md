@@ -3,7 +3,6 @@ This page provides an overview of the `config.json` parameters used by homebridg
 ### 1. Overview
 Key | Default | Description
 --- | ------- | -----------
-`ct` | | Deprecated.
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
@@ -13,8 +12,9 @@ Key | Default | Description
 `linkButton` | `true` | Flag whether to expose the link button on the Hue bridge to HomeKit as stateless switch.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
+`nativeHomeKit` | `true` | Use the native HomeKit feature of the second generation (square) Hue bridge.  When set, don't expose Philips lights, sensors, and switches connected to a second-generation Hue bridge.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
-`philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
+`philipsLights` | `false` | Deprecated.  Use `nativeHomeKit` instead.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
 `resource` | `true` | Flag wether to expose `Resource` characteristic. <br>Set to `false`, to reduce the memory footprint of the accessories exposed by homebridge-hue.
 `rooms` | `false` | Flag whether to include Room groups when groups are exposed.
