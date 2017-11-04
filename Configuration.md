@@ -89,7 +89,6 @@ For reference, the example below contains all parameters and their default value
       "resource": true,
       "parallelRequests": 10,
       "waitTimeResend": 300,
-      "waitTimeSwitch": 100,
       "waitTimeUpdate": 20
     }
   ]
