@@ -1,6 +1,8 @@
 
 This page provides an overview of the devices supported by homebridge-hue.
 
+Note: needs to be updated with devices supported by deCONZ gateway.
+
 ### 1. Introduction
 For each device, the overview table lists the corresponding Hue bridge resource and the HomeKit services that homebridge-hue creates for each resource.  Custom services are marked with an asterisk (\*).  Devices and services marked with a plus (+) are not yet implemented.
 
@@ -25,10 +27,11 @@ Hue bridge | capabilities | _(not supported)_
 Hue bridge | `Daylight` sensor | `AccessoryInformation`<br>`LightSensor`
 Hue bridge | `CLIPSwitch` sensor | _(not supported)_
 Hue bridge | `CLIPOpenClose` sensor | `AccessoryInformation`<br>`ContactSensor`
-Hue bridge | `CLIPPresence` sensor | `AccessoryInformation`<br>`OccupancySensor`
-Hue bridge | `Geofence` sensor | `AccessoryInformation`<br>`OccupancySensor`
+Hue bridge | `CLIPPresence` sensor | `AccessoryInformation`<br>`MotionSensor`
+Hue bridge | `Geofence` sensor | `AccessoryInformation`<br>`MotionSensor`
 Hue bridge | `CLIPTemperature` sensor | `AccessoryInformation`<br>`TemperatureSensor`
 Hue bridge | `CLIPHumidity` sensor | `AccessoryInformation`<br>`HumiditySensor`
+Hue bridge | `CLIPPressure` sensor | `Accessory Information`<br>`PressureSensor`\*
 Hue bridge | `CLIPLightLevel` sensor | `AccessoryInformation`<br>`LightSensor`
 Hue bridge | `CLIPGenericFlag` sensor | `AccessoryInformation`<br>`Switch`
 Hue bridge | `CLIPGenericStatus`  sensor| `AccessoryInformation`<br>`HueStatus`\*
