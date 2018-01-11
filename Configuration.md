@@ -13,8 +13,9 @@ Key | Default | Description
 `linkButton` | `true` | Flag whether to expose the link button on the Hue bridge to HomeKit as stateless switch.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
+`nativeHomeKitLights` | `true` | Do not expose Philips Hue lights, connected to a v2 (square) Hue bridge, as the bridge already exposes these.
+`nativeHomeKitSensors` | `true` | Do not expose Philips Hue motion sensors, dimmer switches, and tabs, connected to a v2 (square) Hue bridge, as the bridge already exposes these.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
-`philipsLights` | `false` | Flag whether to include Philips lights when lights are exposed.  To expose all lights, set `lights` as well as `philipsLights`; to expose only non-Philips lights, only set `lights`.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
 `resource` | `true` | Flag wether to expose `Resource` characteristic. <br>Set to `false`, to reduce the memory footprint of the accessories exposed by homebridge-hue.
 `rooms` | `false` | Flag whether to include Room groups when groups are exposed.
@@ -42,6 +43,7 @@ The example below is a typical configuration for a v2 (square) bridge, which alr
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
       "sensors": true,
+      "nativeHomeKitSensors": false,
       "excludeSensorTypes": ["Daylight", "CLIP", "Geofence"],
       "lights": true
     }
@@ -60,9 +62,10 @@ The example below is a typical configuration for exposing a v1 (round) bridge, o
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
       "sensors": true,
+      "nativeHomeKitSensors": false,
       "excludeSensorTypes": ["CLIPPresence", "Geofence"],
       "lights": true,
-      "philipsLights": true,
+      "nativeHomeKitLights": false,
       "wallSwitch": true
     }
   ]
@@ -82,10 +85,11 @@ For reference, the example below contains all parameters and their default value
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
       },
       "sensors": false,
+      "nativeHomeKitSensors": true,
       "excludeSensorTypes": [],
       "lowBattery": 25,
       "lights": false,
-      "philipsLights": false,
+      "nativeHomeKitLights": true,
       "wallSwitch": false,
       "groups": false,
       "group0": false,
@@ -94,7 +98,7 @@ For reference, the example below contains all parameters and their default value
       "rules": false,
       "heartrate": 5,
       "timeout": 5,
-      "resouce": true,
+      "resource": true,
       "parallelRequests": 10,
       "waitTimeResend": 300,
       "waitTimeSwitch": 100,
