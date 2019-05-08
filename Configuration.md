@@ -4,6 +4,7 @@ This page provides an overview of the `config.json` parameters used by homebridg
 Key | Default | Description
 --- | ------- | -----------
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
+`forceEveWeather` | `false` | Expose temperature/humidity sensors like an Eve Weather, by exposing a dummy pressure sensor.
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
 `heartrate`| `5` | The rate, in seconds, at which to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
@@ -11,7 +12,6 @@ Key | Default | Description
 `hueDimmerRepeat` | `false` | Flag whether to enable repeat mode for the Hue dimmer switch _Dim Up_ and _Dim Down_ buttons.  When enabled, while the button is pressed, homebridge-hue continuously fires _Single Press_ events, instead of a single _Long Press_ event.
 `hueMotionTemperatureHistory` | `false` | Flag whether to expose the ZLLTemperature/ZHATemperature sensor resource for the Hue motion sensor as a separate HomeKit accessory, to enable temperature history in Eve, next to the motion history.
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
-`linkButton` | `true` | Flag whether to expose the link button on the Hue bridge to HomeKit as stateless switch.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
 `nativeHomeKitLights` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose lights.  With this setting, homebridge-hue does not expose Philips Hue lights, connected to a v2 (square) Hue bridge.
