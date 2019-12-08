@@ -4,6 +4,7 @@ This page provides an overview of the `config.json` parameters used by homebridg
 Key | Default | Description
 --- | ------- | -----------
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
+`forceCt` | `true` | Expose _Color Temperature_ for all lights that support it.  Set to `false` to expose extended color lights with only _Hue_ and _Saturation_, like the Hue bridge does.  This might give a better user experience for the colour wheel in Apple's Home app, but you'll no longer be able from HomeKit to drive the CW/WW channels on RGB+CCT lights (like the Hue gamut-C lights).
 `forceEveWeather` | `false` | Expose temperature/humidity sensors like an Eve Weather, by exposing a dummy pressure sensor.
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
