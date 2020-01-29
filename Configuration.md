@@ -23,6 +23,8 @@ Key | Default | Description
 `resource` | `true` | Flag whether to expose `Resource` characteristic. <br>Set to `false`, to reduce the memory footprint of the accessories exposed by homebridge-hue.
 `rooms` | `false` | Flag whether to include Room groups when groups are exposed.
 `rules` | `false` | Flag whether to expose Hue bridge rules to HomeKit.
+`scenes` | `false` | Flag whether to expose Hue bridge scenes to HomeKit. <br>Note that `GroupScene` scenes are exposed under their corresponding group, and `LightScene` and v1 scenes under group 0, so make sure the group is exposed.
+`scenesAsSwitch` | `false` | Flag whether to expose scenes as standard _Switch_ services, so they'll be visible in Apple's Home app. <br>Note that with this setting, Siri will activate all scenes when you turn on the room.
 `schedules` | `false` | Flag whether to expose Hue bridge schedules to HomeKit.
 `sensors` | `false` | Flag whether to expose Hue bridge sensors to HomeKit.
 `timeout` | `5` | The timeout in seconds to wait for a response from a Hue bridge (or the Meethue portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if homebridge-hue reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
