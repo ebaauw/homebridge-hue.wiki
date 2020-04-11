@@ -13,7 +13,7 @@ Key | Default | Description
 `host`<br>`hosts` | `""`<br>`[]` | The hostname or IP address (optionally with port) of the Hue bridge.  When set, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use a string, e.g. `"host": "192.168.1.10"`. <br>To specify multiple hostnames and/or IP addresses use an array, e.g. `"hosts": ["192.168.1.10", "192.168.1.11"]` or `"hosts": ["192.168.1.10", "192.168.1.11:8080"]`.
 `hueDimmerRepeat` | `false` | Flag whether to enable repeat mode for the Hue dimmer switch (_Dim Up_ and _Dim Down_ buttons) and for the Hue smart button.  When enabled, while the button is pressed, homebridge-hue continuously fires _Single Press_ events, instead of a single _Long Press_ event.
 `hueMotionTemperatureHistory` | `false` | Flag whether to expose the ZLLTemperature/ZHATemperature sensor resource for the Hue motion sensor as a separate HomeKit accessory, to enable temperature history in Eve, next to the motion history.
-`linkButton` | `false` | Flag whether to expose the link button on the Hue bridge.
+`linkButton` | | Flag whether to expose the link button on the Hue bridge.<br>By default, the link button is exposed for the gen-1 (round) Hue bridge, and for the gen-2 (square) Hue bridge with old firmware (API version < 1.31.0).
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
