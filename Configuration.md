@@ -5,7 +5,7 @@ Key | Default | Description
 --- | ------- | -----------
 `anyOn` | `true` | Expose a group's `state.any_on` as a separate (custom) _AnyOn_ characteristic.  In this case, the _On_ characteristic maps to `state.all_on`. <br>Set to `false` to suppress _AnyOn_ and map _On_ to `state.any_on`.
 `brightnessAdjustment` | `100` | For adaptive lighting: the adjustment factor to apply to a light's brightness, before computing the colour temperature.  Must be between 10% and 100%.<br>For instance, with a factor of 50% and a brightness of 80%, the colour temperature for 40% brightness will be used.
-`effects` | `true` | Expose additional _Switch_ services to activate special effects of Tint by Mueller Light bulbs and LIDL Xmas light strip.
+`effects` | `true` | Expose additional _Switch_ services to activate special effects of Tint by Mueller Light bulbs and LIDL Xmas light strip, and additional _Lightbulb_ services for the effect colours of the LIDL Xmas light strip.
 `excludeSensorTypes` | `[]` | An array of sensor types to ignore.  The sensor type is the (case sensitive) `type` attribute of the bridge sensor resource, or `"CLIP"` as a shortcut for all CLIP sensors. <br>For example, to expose only the Hue motion sensors, Hue taps, and Hue dimmer switches, specify: `"excludeSensorTypes": ["CLIP", "Geofence", "Daylight"]`.
 `forceEveWeather` | `false` | Expose temperature/humidity sensors like an Eve Weather, by exposing a dummy pressure sensor.
 `forceHttp` | `false` | Connect to the v2 (square) Hue bridge (and to the NPM registry) over plain `http` instead of over `https`.
