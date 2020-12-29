@@ -1,0 +1,62 @@
+Homebridge Hue does **not** connect to any Zigbee device itself, it needs a Hue bridge or deCONZ gateway for that.
+Consequently, Homebridge Hue can only support devices that are supported by the Hue bridge and/or the deCONZ gateway, or more precisely, by their respective APIs.
+
+Homebridge Hue should support any device this is supported by the Hue bridge or by the deCONZ API.
+Most devices work out of the box, but some (notably wireless switches) need special handling by Homebridge Hue.
+To request support for such a device, please open an issue in GitHub, listing the warning message Homebridge Hue issues for the unknown device.
+
+The Hue bridge only supports a limited set of Zigbee devices.
+While it does support non-Hue ZLL and ZB3 lights, plugs, and wired switches, it won't expose these to HomeKit.
+It only supports (Friends-of-)Hue wireless switches, and Hue sensors.
+It exposes these to HomeKit, but not as extensively as Homebridge Hue.
+On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the API.
+
+
+The following table compares the features of
+- The native HomeKit function of the gen-2 (square) Hue bridge;
+- Homebridge Hue connected to a gen-1 (round) or gen-2 (square) Hue bridge; and
+- Homebridge Hue connected to a deCONZ gateway.
+
+Feature | Hue bridge<br>native (1)| Hue bridge<br>with Hb Hue| deCONZ<br>with Hb Hue
+--- | --- | --- | ---
+HomeKit Certified | Y | - | -
+Push notifications | Y | - | Y
+**Zigbee Device Support**
+Hue light | Y | Y | Y
+Other light | - | (2) | Y
+Hue smart plug | Y | Y | Y
+Other smart plug<br>Wired switch | - | (2) | Y
+Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | Y
+Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_) | Y | Y | Y
+Hue dimmer switch (_Long Press_)<br>Hue smart button (_Long Press_) | - | Y | Y
+Hue tap | Y | Y | (3)
+Friends-of-Hue wireless switch | Y | Y | (3)
+Other wireless switch | - | - | Y
+Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
+Hue motion sensor (Eve history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
+Other motion sensor | - | - | Y
+Carbon Monoxide (CO) detector | - | - | Y
+Contact sensor | - | - | Y
+Leak sensor | - | - | Y
+Smoke detector | - | - | Y
+Thermostat | - | - | Y
+Vibration sensor | - | - | Y
+Warning Device (siren) | - | - | Y
+Weather sensor | - | - | Y
+Window Covering | - | - | Y
+**Other Resource Support**
+Hue bridge link button | - | (4) | -
+Virtual Daylight sensor | - | (5) | Y
+CLIP sensor | - | (6) | Y
+Zigbee group | - | Y | Y
+Zigbee scene | - | Y | Y
+Schedule | - | Y | Y
+Rule | - | Y | Y
+
+#### Notes
+1. Gen-2 (square) Hue bridge only.
+2. The Hue bridge only supports ZLL and ZB3 lights, plugs and wired switches.  It does not support ZHA devices.
+3. deCONZ support for Zigbee Green Power (ZGP) switches is work in progress.
+4. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with firmware before v1.31.0.
+5. Hue bridge only supports daylight, not sunrise, sunset and extended events.
+6. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
