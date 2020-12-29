@@ -8,5 +8,5 @@
 - [Attributes](Attributes)
 - [Services](Services)
 - [Characteristics](Characteristics)
-- [Features](Supported Features)
+- [Features](Supported-Features)
 - [Configuration](Configuration)
