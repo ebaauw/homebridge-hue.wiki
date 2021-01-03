@@ -42,13 +42,13 @@ Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
 Hue motion sensor ([Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
 Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | Y
 Carbon Monoxide (CO) detector | - | - | Y
-Contact sensor | - | - | Y
+Contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
 Leak sensor | - | - | Y
 Smoke detector | - | - | Y
-Thermostat | - | - | Y
+Thermostat (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
 Vibration sensor | - | - | Y
 Warning Device (siren) | - | - | Y
-Weather sensor | - | - | Y
+Weather sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
 Window Covering | - | - | Y
 **Other Resource Support**
 Hue bridge link button | - | (5) | -
