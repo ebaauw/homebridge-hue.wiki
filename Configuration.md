@@ -1,6 +1,6 @@
 This page provides an overview of the `config.json` parameters used by homebridge-hue.
 
-Note that these parameters allow configuration of Homebridge Hue at the level of resource types.
+Note that these parameters allow configuration of Homebridge Hue at the level of resource type.
 For advanced configuration, per individual resource, Homebridge Hue makes use of [resource links](Resource-Links).
 
 ### 1. Overview
