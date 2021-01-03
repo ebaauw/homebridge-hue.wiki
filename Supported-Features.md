@@ -1,21 +1,21 @@
 Homebridge Hue does **not** connect to any Zigbee device itself, it needs a Hue bridge or deCONZ gateway for that.
 Consequently, Homebridge Hue can only support devices that are supported by the Hue bridge and/or the deCONZ gateway, or more precisely, by their respective APIs.
 
-Homebridge Hue should support any device this is supported by the Hue bridge API or by the deCONZ API.
+Homebridge Hue should support any device this is supported by the [Hue API](https://developers.meethue.com/develop/get-started-2/) or by the [deCONZ REST API](https://dresden-elektronik.github.io/deconz-rest-doc/).
 Most devices work out of the box, but some (notably wireless switches) need special handling by Homebridge Hue.
 To request support for such a device, please open an issue in GitHub, listing the warning message Homebridge Hue issues for the unknown device.
 
-The Hue bridge only supports a limited set of Zigbee devices.
-While it does support non-Hue ZLL and ZB3 lights, plugs, and wired switches, it won't expose these to HomeKit.
-It only supports (Friends-of-)Hue wireless switches, and Hue sensors.
-It exposes these to HomeKit, but not as extensively as Homebridge Hue.
+The Hue API only supports a limited set of Zigbee devices.
+While it does support non-Hue ZLL and ZB3 lights, plugs, and wired switches, the Hue bridge won't expose these to HomeKit.
+The Hue API only supports (Friends-of-)Hue wireless switches, and Hue sensors.
+The Hue bridge exposes these to HomeKit, but not as extensively as Homebridge Hue.
 On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the API.
 
-deCONZ strives to support all ZB3, ZHA, and ZLL devices.
+The deCONZ REST API strives to support all ZB3, ZHA, ZLL, and ZGP devices.
 For a list of devices currently supported by deCONZ, see the [deCONZ Wiki](https://github.com/dresden-elektronik/deconz-rest-plugin/wiki/Supported-Devices).
-That page also links to the instructions how to request deCONZ support for another device.
+That page also links to the instructions how to request deCONZ REST API support for another device.
 
-The following table compares the features of
+The following table compares the features of:
 - The native HomeKit function of the gen-2 (square) Hue bridge;
 - Homebridge Hue connected to a gen-1 (round) or gen-2 (square) Hue bridge; and
 - Homebridge Hue connected to a deCONZ gateway.
