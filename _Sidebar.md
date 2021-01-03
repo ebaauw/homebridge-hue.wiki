@@ -10,3 +10,4 @@
 - [Characteristics](Characteristics)
 - [Features](Supported-Features)
 - [Configuration](Configuration)
+- [Resource Links](Resource-Links)
