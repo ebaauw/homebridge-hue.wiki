@@ -15,7 +15,7 @@ created for that formula.
 
 Homebridge Hue uses resource links for advanced configuration,
 i.e. configuration per individual resource, rather than per resource type.
-The configuration per resource type is done in `config.json`, see [Configuration](../Configuration).
+The configuration per resource type is done in `config.json`, see [Configuration](Configuration).
 
 Homebridge Hue uses resource links to:
 - To specify which resources to expose (`blacklist`, `whitelist`);
