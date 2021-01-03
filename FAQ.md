@@ -43,14 +43,14 @@ Why does Home show a <i>Not Responding</i> tile?
 </summary><br>
 
 > The HomeKit run-time on your device cannot reach the accessory.
-This is **not** caused by Homebridge Hue, but by connectivity issues between your device and Homebridge.
+This is **not** caused by Homebridge Hue, but by connectivity issues between your iDevice and Homebridge.
 
 > To troubleshoot these connectivity issues:
 > - Double-check that Homebridge is up and running;
-> - Try refreshing your screen, of switch between the _Home_ and _Rooms_ view;
-> - Double-check if you can access the accessory from another device;
-> - Try switching the WiFi on your device off and back on;
-> - Double-check (using `netstat`) that your device has connected to Homebridge (there should be an incoming TCP session from your device to the Homebridge port specified in `config.json`);
+> - Try refreshing your screen, or switch between the _Home_ and _Rooms_ view;
+> - Double-check if you can access the accessory from another iDevice;
+> - Try switching the WiFi on your iDevice off and back on;
+> - Double-check (using `netstat`) that your iDevice has connected to Homebridge (there should be an incoming TCP session from your iDevice to the Homebridge port specified in `config.json`);
 > - Restart Homebridge.
 
 > Note that HomeKit needs to be able to find the accessories over Bonjour (multicast DNS) before it connects over HAP (HTTPS).
@@ -65,12 +65,12 @@ Why does my wireless switch not work in HomeKit even though the tile in the Home
 </summary><br>
 
 > Your [home hub](https://support.apple.com/en-us/HT207057) isn't connected to Homebridge.
-Note that button actions are executed by the home hub, whereas bounding the tile is execution on your iDevice.
+Note that button actions are executed by the home hub, whereas bouncing the tile is executed locally on your iDevice.
 
 > To troubleshoot these connectivity issues:
-> - Double-check under _Hubs & Bridges_ under the _Home Settings_ in the Home app that your home hub shows as _Connected_;
-> - Double-check (using `netstat`) that your home hub has connected to Homebridge (there should be an incoming TCP session from your home hub to the Homebridge port specified in `config.json`);
-> - Restart your home hub;
+> - Double-check under _Hubs & Bridges_ under the _Home Settings_ in the Home app that the home hub shows as _Connected_;
+> - Double-check (using `netstat`) that the home hub has connected to Homebridge (there should be an incoming TCP session from the home hub to the Homebridge port specified in `config.json`);
+> - Restart (power cycle) the home hub;
 > - Restart Homebridge.
 
 > Note that your home hub needs to be able to find the accessories over Bonjour (multicast DNS) before it connects over HAP (HTTPS).
@@ -80,3 +80,14 @@ Be sure to use the latest released software version for your Home hub.
 For reliability, best use for home hub an Apple TV connected over wired Ethernet.
 </details>
 
+### Homebridge Hue
+
+<details><summary>
+Why is my (smart) plug exposed as a <i>Lightbulb</i>?
+</summary><br>
+
+> By default, Homebridge Hue exposes `/lights` resources as _Lightbulb_.
+Too many Zigbee devices identify themselves wrongly, frustrating automated discovery of plugs vs lights.
+Create an `outlet` resource link to list the resources that should be exposed as _Outlet_ instead of _Lightbulb_.
+See [Resource Links](Resource-Links) for more info.
+</details>
