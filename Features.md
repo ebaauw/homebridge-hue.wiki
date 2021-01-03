@@ -53,7 +53,7 @@ Window Covering | - | - | Y
 **Other Resource Support**
 Hue bridge link button | - | (5) | -
 Virtual Daylight sensor | - | (6) | Y
-CLIP sensor | - | (7) | Y
+CLIP sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | (7) | Y
 Zigbee group | - | Y | Y
 Zigbee scene | - | Y | Y
 Schedule | - | Y | Y
