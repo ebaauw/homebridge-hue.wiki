@@ -33,11 +33,11 @@ Other light | - | (2) | Y
 Hue smart plug | Y | Y | Y
 Other smart plug<br>Wired switch | - | (2) | Y
 Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | Y
-Hue dimmer switch* (_Single Press_)<br>Hue smart button (_Single Press_) | Y | Y | Y
-Hue dimmer switch* (_Long Press_)<br>Hue smart button (_Long Press_) | - | Y | Y
-Hue tap* | Y | Y | (3)
-Friends-of-Hue wireless switch* | Y | Y | (3)
-Other wireless switch* | - | - | Y
+Hue dimmer switch* (_Single Press_)<br>Hue smart button (_Single Press_) | (3) | (3) | (3)
+Hue dimmer switch* (_Long Press_)<br>Hue smart button (_Long Press_) | - | (3) | (3)
+Hue tap* | (3) | (3) | (3, 4)
+Friends-of-Hue wireless switch* | (3) | (3) | (3, 4)
+Other wireless switch* | - | - | (3)
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
 Hue motion sensor (Eve history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
 Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | Y
@@ -51,19 +51,19 @@ Warning Device (siren) | - | - | Y
 Weather sensor | - | - | Y
 Window Covering | - | - | Y
 **Other Resource Support**
-Hue bridge link button | - | (4) | -
-Virtual Daylight sensor | - | (5) | Y
-CLIP sensor | - | (6) | Y
+Hue bridge link button | - | (5) | -
+Virtual Daylight sensor | - | (6) | Y
+CLIP sensor | - | (7) | Y
 Zigbee group | - | Y | Y
 Zigbee scene | - | Y | Y
 Schedule | - | Y | Y
 Rule | - | Y | Y
 
 #### Notes
-\*. Note that you need a [home hub](https://support.apple.com/en-us/HT207057) to use wireless switches in HomeKit.
 1. Gen-2 (square) Hue bridge only.
 2. The Hue bridge only supports ZLL and ZB3 lights, plugs and wired switches.  It does not support ZHA devices.
-3. deCONZ support for Zigbee Green Power (ZGP) switches is work in progress.
-4. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with firmware before v1.31.0.
-5. Hue bridge only supports daylight, not sunrise, sunset and extended events.
-6. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
+3. Note that you need a [home hub](https://support.apple.com/en-us/HT207057) to use wireless switches in HomeKit.
+4. deCONZ support for Zigbee Green Power (ZGP) switches is work in progress.
+5. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with firmware before v1.31.0.
+6. Hue bridge only supports daylight, not sunrise, sunset and extended events.
+7. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
