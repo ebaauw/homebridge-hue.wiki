@@ -1,1 +1,82 @@
 ## Frequently Asked Questions
+
+### Apple's Home app
+
+<details><summary>
+Why does Home show a <i>Not Supported</i> tile?
+</summary><br>
+
+> Normally, Home shows a tile per supported HomeKit service.
+If an accessory doesn't expose any supported services, Home shows a _Not Supported_ tile.
+Use another HomeKit app, like [Eve](https://www.evehome.com/en/eve-app) to interact with the accessory.
+</details>
+
+<details><summary>
+How can I remove the <i>Not Supported</I> tile for the Hue bridge or deCONZ gateway?
+</summary><br>
+
+> You cannot, it is needed by Homebridge Hue.
+Use another HomeKit app, like [Eve](https://www.evehome.com/en/eve-app) to interact with the bridge or gateway accessory.
+</details>
+
+<details><summary>
+How can I unset the <i>Not Supported</I> tile for the Hue bridge or deCONZ gateway as favourite?
+</summary><br>
+
+> Apple has removed the _Favorite_ setting from unsupported accessories in iOS 14.
+Use Home on iOS 13 or on macOS Catalina to change the setting.
+If you don't have access to these, set `linkButton` in config.json, to have Homebridge Hue expose the Hue bridge or deCONZ gateway
+as dummy _Stateless Programmable Switch_, so Home supports it.
+You can then deselect the _Favorite_ setting.
+The setting sticks if you later remove `linkButton` and once again expose the bridge or gateway as _Not Supported_ accessory.
+</details>
+
+<details><summary>
+Why does home show an exclamation point for my wireless switch?
+</summary><br>
+
+> Wireless switches require a [home hub](https://support.apple.com/en-us/HT207057).
+</details>
+
+<details><summary>
+Why does Home show a <i>Not Responding</i> tile?
+</summary><br>
+
+> The HomeKit run-time on your device cannot reach the accessory.
+This is **not** caused by Homebridge Hue, but by connectivity issues between your device and Homebridge.
+
+> To troubleshoot these connectivity issues:
+> - Double-check that Homebridge is up and running;
+> - Try refreshing your screen, of switch between the _Home_ and _Rooms_ view;
+> - Double-check if you can access the accessory from another device;
+> - Try switching the WiFi on your device off and back on;
+> - Double-check (using `netstat`) that your device has connected to Homebridge (there should be an incoming TCP session from your device to the Homebridge port specified in `config.json`);
+> - Restart Homebridge.
+
+> Note that HomeKit needs to be able to find the accessories over Bonjour (multicast DNS) before it connects over HAP (HTTPS).
+Apple devices don't work well with routers, access points and switches that try to be smart and forward multicast traffic only to ports with devices subscribed to the multicast address.
+Be sure to turn off IGMP snooping on your routers, access points, and switches.
+</details>
+
+### HomeKit
+
+<details><summary>
+Why does my wireless switch not work in HomeKit even though the tile in the Home app bounces.
+</summary><br>
+
+> Your [home hub](https://support.apple.com/en-us/HT207057) isn't connected to Homebridge.
+Note that button actions are executed by the home hub, whereas bounding the tile is execution on your iDevice.
+
+> To troubleshoot these connectivity issues:
+> - Double-check under _Hubs & Bridges_ under the _Home Settings_ in the Home app that your home hub shows as _Connected_;
+> - Double-check (using `netstat`) that your home hub has connected to Homebridge (there should be an incoming TCP session from your home hub to the Homebridge port specified in `config.json`);
+> - Restart your home hub;
+> - Restart Homebridge.
+
+> Note that your home hub needs to be able to find the accessories over Bonjour (multicast DNS) before it connects over HAP (HTTPS).
+Apple devices don't work well with routers, access points and switches that try to be smart and forward multicast traffic only to ports with devices subscribed to the multicast address.
+Be sure to turn off IGMP snooping on your routers, access points, and switches.
+Be sure to use the latest released software version for your Home hub.
+For reliability, best use for home hub an Apple TV connected over wired Ethernet.
+</details>
+
