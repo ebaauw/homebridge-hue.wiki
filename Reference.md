@@ -1,14 +1,16 @@
 - [Glossary](Glossary)  
-Provides an overview of the terms used in the homebridge-hue Wiki.
+Provides an overview of the terms used in the Homebridge Hue Wiki.
 - [Devices](Devices)  
-Provides an overview of the devices supported by homebridge-hue.
+Provides an overview of the devices supported by Homebridge Hue.
 - [Attributes](Attributes)  
-Provides an overview of the Hue bridge attributes supported by homebridge-hue.
+Provides an overview of the Hue bridge attributes supported by Homebridge Hue.
 - [Services](Services)  
-Provides an overview of the HomeKit service types used by homebridge-hue.
+Provides an overview of the HomeKit service types used by Homebridge Hue.
 - [Characteristics](Characteristics)  
-Provides an overview of the HomeKit characteristic types used by homebridge-hue.
+Provides an overview of the HomeKit characteristic types used by Homebridge Hue.
 - [Features](Supported-Features)  
 Provides a comparison of Hue bridge vs Homebridge Hue connected to a Hue bridge vs Homebridge Hue connected to a deCONZ gateway.
 - [Configuration](Configuration)  
-Provides an overview of the `config.json` parameters used by homebridge-hue.
+Provides an overview of the `config.json` parameters used by Homebridge Hue.
+- [Resource Links](Resource-Links)   
+Provides an overview of the resource links used by Homebridge Hue for advanced configuration.
