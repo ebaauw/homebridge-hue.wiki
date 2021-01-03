@@ -21,6 +21,7 @@ Feature | Hue bridge<br>native (1)| Hue bridge<br>with Hb Hue| deCONZ<br>with Hb
 --- | --- | --- | ---
 HomeKit Certified | Y | - | -
 Push notifications | Y | - | Y
+Adaptive lighting | Y | Y | Y
 **Zigbee Device Support**
 Hue light | Y | Y | Y
 Other light | - | (2) | Y
