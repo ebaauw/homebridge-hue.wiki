@@ -39,7 +39,7 @@ Hue tap* | (3) | (3) | (3, 4)
 Friends-of-Hue wireless switch* | (3) | (3) | (3, 4)
 Other wireless switch* | - | - | (3)
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
-Hue motion sensor (Eve history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
+Hue motion sensor ([Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
 Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | Y
 Carbon Monoxide (CO) detector | - | - | Y
 Contact sensor | - | - | Y
