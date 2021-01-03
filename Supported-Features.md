@@ -11,6 +11,7 @@ It only supports (Friends-of-)Hue wireless switches, and Hue sensors.
 It exposes these to HomeKit, but not as extensively as Homebridge Hue.
 On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the API.
 
+For a list of devices supported by deCONZ, see the [deCONZ Wiki](https://github.com/dresden-elektronik/deconz-rest-plugin/wiki/Supported-Devices)
 
 The following table compares the features of
 - The native HomeKit function of the gen-2 (square) Hue bridge;
@@ -20,8 +21,10 @@ The following table compares the features of
 Feature | Hue bridge<br>native (1)| Hue bridge<br>with Hb Hue| deCONZ<br>with Hb Hue
 --- | --- | --- | ---
 HomeKit Certified | Y | - | -
-Push notifications | Y | - | Y
 Adaptive lighting | Y | Y | Y
+Configure what resources to expose | - | Y | Y
+Configure how to expose resources | - | Y | Y
+Push notifications | Y | - | Y
 **Zigbee Device Support**
 Hue light | Y | Y | Y
 Other light | - | (2) | Y
@@ -36,6 +39,8 @@ Other wireless switch | - | - | Y
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
 Hue motion sensor (Eve history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
 Other motion sensor | - | - | Y
+Other ambient light sensor | - | - | Y
+Other temperature sensor | - | - | Y
 Carbon Monoxide (CO) detector | - | - | Y
 Contact sensor | - | - | Y
 Leak sensor | - | - | Y
