@@ -83,11 +83,43 @@ For reliability, best use for home hub an Apple TV connected over wired Ethernet
 ### Homebridge Hue
 
 <details><summary>
-Why is my (smart) plug exposed as a <i>Lightbulb</i>?
+How can I make Homebridge Hue not expose the accessory for the Hue bridge or deCONZ gateway?
+</summary><br>
+
+> You cannot, the accessory is needed by Homebridge Hue.
+</details>
+
+<details><summary>
+Why is my smart plug exposed as a <i>Lightbulb</i>?
 </summary><br>
 
 > By default, Homebridge Hue exposes `/lights` resources as _Lightbulb_.
 Too many Zigbee devices identify themselves wrongly, frustrating automated discovery of plugs vs lights.
 Create an `outlet` resource link to list the resources that should be exposed as _Outlet_ instead of _Lightbulb_.
 See [Resource Links](Resource-Links) for more info.
+</details>
+
+<details><summary>
+Why is Homebridge Hue exposing my wireless switch as <i>Lightbulb</i>?
+</summary><br>
+
+> It is not.  You're probably seeing the `/groups` resource associated with the wireless switch.
+Double-check the value of the _Resource_ characteristic in the Eve app to be sure.
+</details>
+
+<details><summary>
+Why is Homebridge Hue exposing a device I've never seen before?
+</summary><br>
+
+> You're probably seeing a virtual sensor (CLIP sensor) created by a Hue app or by Phoscon.
+Double-check the value of the _Resource_ characteristic in the Eve app to be sure.
+Set `excludeSensorTypes` in config.json to prevent exposing CLIP sensors, see [Configuration](Configuration).
+
+</details>
+
+<details><summary>
+Why do I need to press the link button / unlock the gateway every time Homebridge restarts?
+</summary><br>
+
+> You need to edit config.json manually, entering the `bridgeid` and `username` (API key), see the [README](https://github.com/ebaauw/homebridge-hue#installation)
 </details>
