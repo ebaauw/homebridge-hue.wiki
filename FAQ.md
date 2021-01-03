@@ -61,7 +61,21 @@ Be sure to turn off IGMP snooping on your routers, access points, and switches.
 ### HomeKit
 
 <details><summary>
-Why does my wireless switch not work in HomeKit even though the tile in the Home app bounces.
+Why isn't my device state updated in HomeKit?
+</summary><br>
+
+> Probably because the deCONZ REST API hasn't properly setup binding and attribute reporting.
+
+> To troubleshoot these connectivity issues:
+> - Double-check in Phoscon, or in another REST API client like `ph`, that the API doesn't update the device state.
+> - Double-check in the deCONZ GUI that the device state is updated when manually reading the corresponding cluster attributes.
+> - Re-set and re-pair the device with deCONZ.  Do **not** delete the device from the deCONZ REST API nor from the deCONZ GUI.
+> - Alternatively, manually setup the binding and attribute reporting configuration in the deCONZ GUI.  See the _User Manual_ under the _Help_ menu for more info.
+
+</details>
+
+<details><summary>
+Why does my wireless switch not work in HomeKit even though the tile in the Home app bounces?
 </summary><br>
 
 > Your [home hub](https://support.apple.com/en-us/HT207057) isn't connected to Homebridge.
