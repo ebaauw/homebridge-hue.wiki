@@ -137,3 +137,12 @@ Why do I need to press the link button / unlock the gateway every time Homebridg
 
 > You need to edit config.json manually, entering the `bridgeid` and `username` (API key), see the [README](https://github.com/ebaauw/homebridge-hue#installation)
 </details>
+
+<details><summary>
+Where can I find the debug dump file?
+</summary><br>
+
+> You can download it from the Homebridge UI, in the popup window for the Homebridge Hue _SETTINGS_ in the _Plugins_ tab.
+If you don't use the Homebridge UI, you need to get it from the Homebridge user directory (`~/.homebridge` by default) on your Homebridge server.
+</details>
+
