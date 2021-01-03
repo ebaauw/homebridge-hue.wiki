@@ -1,7 +1,7 @@
 Homebridge Hue does **not** connect to any Zigbee device itself, it needs a Hue bridge or deCONZ gateway for that.
 Consequently, Homebridge Hue can only support devices that are supported by the Hue bridge and/or the deCONZ gateway, or more precisely, by their respective APIs.
 
-Homebridge Hue should support any device this is supported by the Hue bridge or by the deCONZ API.
+Homebridge Hue should support any device this is supported by the Hue bridge API or by the deCONZ API.
 Most devices work out of the box, but some (notably wireless switches) need special handling by Homebridge Hue.
 To request support for such a device, please open an issue in GitHub, listing the warning message Homebridge Hue issues for the unknown device.
 
@@ -38,9 +38,7 @@ Friends-of-Hue wireless switch | Y | Y | (3)
 Other wireless switch | - | - | Y
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
 Hue motion sensor (Eve history)<br>Hue outdoor motion sensor (Eve history) | - | Y | Y
-Other motion sensor | - | - | Y
-Other ambient light sensor | - | - | Y
-Other temperature sensor | - | - | Y
+Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | Y
 Carbon Monoxide (CO) detector | - | - | Y
 Contact sensor | - | - | Y
 Leak sensor | - | - | Y
