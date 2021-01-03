@@ -8,8 +8,8 @@ Provides an overview of the Hue bridge attributes supported by Homebridge Hue.
 Provides an overview of the HomeKit service types used by Homebridge Hue.
 - [Characteristics](Characteristics)  
 Provides an overview of the HomeKit characteristic types used by Homebridge Hue.
-- [Features](Supported-Features)  
-Provides a comparison of Hue bridge vs Homebridge Hue connected to a Hue bridge vs Homebridge Hue connected to a deCONZ gateway.
+- [Features](Features)  
+Lists Homebridge Hue features, including a comparison of Hue bridge vs Homebridge Hue connected to a Hue bridge vs Homebridge Hue connected to a deCONZ gateway.
 - [Configuration](Configuration)  
 Provides an overview of the `config.json` parameters used by Homebridge Hue.
 - [Resource Links](Resource-Links)   
