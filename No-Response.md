@@ -73,7 +73,7 @@ It clears _Status Fault_ when `reachable` becomes `true` again.
 Otherwise, Homebridge Hue does
 
 To change the default behaviour, set `wallSwitch`, either in [config.json](Configuration) for all `/lights` resources,
-or using a [resource link](Resource-Link) for individual `/lights` resources.
+or using a [resource link](Resource-Links) for individual `/lights` resources.
 
 
 ### Clearing or Setting `reachable`
