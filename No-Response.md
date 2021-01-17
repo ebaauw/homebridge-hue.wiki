@@ -1,3 +1,34 @@
+## _No Response_ in HomeKit
+HomeKit sets the _No Response_ state for an accessory, when a request to that accessory times out, or results in an error response.
+It clears the _No Response_ state, when a request to the accessory results in a valid response.
+_No Response_ doesn't mean that the accessory isn't currently responding, only that the last request to the accessory didn't result in a valid response.
+
+### HomeKit Accessory Protocol (HAP)
+A HomeKit accessory provides a web server to HomeKit, for HomeKit to interact with the accessory.
+They communicate using the HomeKit Accessory Protocol (HAP), which is based on HTTP.
+Bluntly speaking, HAP provides three operations on characteristics:
+- `read`: HomeKit issues a request to get the current value, the accessory responds with the value or with an error;
+- `write`: HomeKit issues a request to set a new value; the accessory response with the status (success or error) and, optionally, with the new value;
+- `event`: The accessory pushes a new value to HomeKit, or rather, to HomeKit runtime instances that subscribed to notifications for this characteristic.
+
+When a `read` or `write` results in an error or in no response at all, HomeKit sets the _No Response_ state for the accessory, and Home shows _No Response_ in the tile(s).
+Other HomeKit apps might show this state in a different way, e.g. Eve shows a little red triangle.  
+When a subsequent `read` or `write` succeeds, the _No Response_ state is cleared, and Home no longer shows _No Response_.  
+The _No Response_ state isn't updated on an `event` (I think this is because HomeKit cancels the subscriptions when it sets _No Response_).
+So an accessory cannot set not clear _No Response_, the initiative for this needs to come from HomeKit.
+
+### Bridged Accessories
+A HomeKit bridge (like Homebridge) provides access to multiple accessories from a single HAP server.
+When the bridge doesn't respond, HomeKit marks all accessories exposed by that bridge as _No Response_.
+By returning an error a bridge can cause _No Response_ to be set for a single bridged accessory, e.g. in case the
+corresponding device is not reachable.
+
+You can trigger a `write` by changing a characteristic value in Home or another HomeKit app.
+Triggering a `read` is very tricky.
+The surest way is to force-quit and restart Home.
+
+Tip: Run Homebridge with `DEBUG=*` set in the environment, to have HAP-NodeJS log the interaction with HomeKit.
+
 I want to change the way Homebridge Hue handles `/lights` resources with `state.reachable` set to `false`.
 
 ### New Functionality
