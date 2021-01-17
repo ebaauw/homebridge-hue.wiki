@@ -67,13 +67,35 @@ The Hue bridge and deCONZ handle a `reachable` value of `false` differently:
 - The deCONZ API returns api error 202 (201 before v2.10) and doesn't send the corresponding Zigbee command(s).
 
 ## Homebridge Hue
-By default, Homebridge Hue exposes `reachable` as _Status Fault_.
+Because _No Response_ cannot be set or cleared directly from an accessory, Homebridge Hue exposes `reachable` as
+_Status Fault_ by default.
+It does **not** return any error response, causing HomeKit to set _No Response_.
+To change this, and make Homebridge Hue behave more like the native Hue bridge HomeKit function and other plugins,
+set `wallSwitch`.
+
+### _Status Fault_
 When the API reports a resource with `reachable` `false`, Homebridge Hue sets _Status Fault_.
 It clears _Status Fault_ when `reachable` becomes `true` again.
-Otherwise, Homebridge Hue does
+Otherwise, Homebridge Hue does not handle `reachable` in any special way.
+In particular, the deCONZ api error 202 is logged, but not returned to HomeKit.
 
+Like any number or boolean characteristic, _Status Fault_ can be used on HomeKit automations.
+
+There are also some issues with using _Status Fault_:
+- Most other Homebridge plugins and the native HomeKit feature of the Hue bridge report unreachable devices by returning an error status on `read` or `write`, causing HomeKit to set _No Response_;
+- The Home app gracefully ignores _Status Fault_, so if you're only using that app, you have no clue about `reachable` being `false`;
+- Quite a number of people continue to use 20th century wall switches to power off their smart lights.  Homebridge Hue continues to show these lights as on.
+
+To address these issues, the `wallSwitch` setting was introduced.
+
+### _No Response_
 To change the default behaviour, set `wallSwitch`, either in [config.json](Configuration) for all `/lights` resources,
 or using a [resource link](Resource-Links) for individual `/lights` resources.
+When `reachable` becomes `false` and `wallSwitch` is set, Homebridge Hue, in addition to setting _Status Fault_:
+- Pushes an error value to the _On_ or _Active_ characteristic, causing HomeKit to show the device as Off (but not yet setting _No Response_);
+- Returns an error response on a HomeKit `read` of _On_ or _Active_;
+- Ignores any updates of `state.on`, so _On_ or _Active_ continues to show as Off;
+- Returns an error response on a HomeKit `write` for any `state` attribute, but still sends the corresponding request to the Hue bridge or deCONZ gateway.
 
 
 ### Clearing or Setting `reachable`
