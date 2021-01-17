@@ -88,12 +88,6 @@ There are also some issues with using _Status Fault_:
 
 To address these issues, the `wallSwitch` setting was introduced.
 
-#### Example Log Output
-When `reachable` is set to `false`:
-```
-```
-##### deCONZ
-
 ### _No Response_
 To change the default behaviour, set `wallSwitch`, either in [config.json](Configuration) for all `/lights` resources,
 or using a [resource link](Resource-Links) for individual `/lights` resources.
@@ -104,7 +98,7 @@ When `reachable` becomes `false` and `wallSwitch` is set, Homebridge Hue, in add
 - Returns an error response on a HomeKit `write` for any `state` attribute, but still sends the corresponding request to the Hue bridge or deCONZ gateway.
 
 #### Example Log Output - deCONZ
-When `reachable` is set to `false` (several minutes after powering down the light):
+When `reachable` is set to `false` (some time after powering off the light):
 ```
 [1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: state changed event: {"reachable":false}
 [1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: light reachable changed from true to false
@@ -119,15 +113,39 @@ When trying to change the light while `reachable` is `false`:
 [1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: PUT /lights/9/state {"on":true}
 [1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: api error 202: resource, /lights/9/state, is not modifiable. Device is not reachable.
 ```
-When the light is powered up:
+When the light is powered on:
 ```
 [1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: state changed event: {"reachable":true}
 [1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: light reachable changed from false to true
 [1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: set homekit status fault from 1 to 0
-[1/17/2021, 4:56:57 PM] [Hue] pi5: request 7097: GET /sensors
-[1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: attr changed event: {"lastseen":"2021-01-17T15:56Z"}
-[1/17/2021, 4:56:57 PM] [Hue] pi5: request 7097: 200 OK
 [1/17/2021, 4:56:57 PM] [Hue] pi5: request 7098: GET /lights
 [1/17/2021, 4:56:57 PM] [Hue] pi5: request 7098: 200 OK
 [1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: set homekit on from No Response to true
+```
+#### Example Output Log - Hue Bridge
+When `reachable` is set to `false` (some time after powering off the light):
+```
+[1/17/2021, 5:00:17 PM] [Hue] hue-3: request 7180: GET /lights
+[1/17/2021, 5:00:17 PM] [Hue] hue-3: request 7180: 200 OK
+[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: light reachable changed from true to false
+[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: set homekit status fault from 0 to 1
+[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: set homekit on from false to No Response
+```
+When trying to change the light while `reachable` is `false`:
+```
+[1/17/2021, 5:00:38 PM] [Hue] Living Room 9: homekit on changed from No Response to true
+[1/17/2021, 5:00:38 PM] [Hue] hue-3: request 7189: PUT /lights/25/state {"on":true}
+[1/17/2021, 5:00:38 PM] [Hue] hue-3: request 7189: 200 OK
+[1/17/2021, 5:00:38 PM] [Hue] Living Room 9: /lights/25 not reachable
+```
+When the light is powered on:
+```
+[1/17/2021, 5:00:57 PM] [Hue] hue-3: request 7197: GET /lights
+[1/17/2021, 5:00:57 PM] [Hue] hue-3: request 7197: 200 OK
+[1/17/2021, 5:00:57 PM] [Hue] Living Room 9: light reachable changed from false to true
+[1/17/2021, 5:00:57 PM] [Hue] Living Room 9: set homekit status fault from 1 to 0
+[1/17/2021, 5:01:02 PM] [Hue] hue-3: request 7199: GET /lights
+[1/17/2021, 5:01:02 PM] [Hue] hue-3: request 7199: 200 OK
+[1/17/2021, 5:01:02 PM] [Hue] Living Room 9: light on changed from false to true
+[1/17/2021, 5:01:02 PM] [Hue] Living Room 9: set homekit on from No Response to true
 ```
