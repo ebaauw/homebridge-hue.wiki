@@ -39,13 +39,15 @@ Why does home show an exclamation point for my wireless switch?
 </details>
 
 <details><summary>
-Why does Home show a <i>Not Responding</i> tile?
+Why does Home show a <i>No Response</i> tile?
 </summary><br>
 
-> The HomeKit run-time on your device cannot reach the accessory.
-This is **not** caused by Homebridge Hue, but by connectivity issues between your iDevice and Homebridge.
+> The accessory returned an error response or didn't respond at all.
+See [No Response](No-Response) for details.
+Unless you set `wallSwitch`, this is **not** caused by Homebridge Hue, but by connectivity issues between your iDevice and Homebridge.
 
 > To troubleshoot these connectivity issues:
+> - Force-quit and restart Home;
 > - Double-check that Homebridge is up and running;
 > - Try refreshing your screen, or switch between the _Home_ and _Rooms_ view;
 > - Double-check if you can access the accessory from another iDevice;
