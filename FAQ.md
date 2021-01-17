@@ -32,14 +32,14 @@ The setting sticks if you later remove `linkButton` and once again expose the br
 </details>
 
 <details><summary>
-Why does home show an exclamation point for my wireless switch?
+Why does Home show an exclamation point for my wireless switch?
 </summary><br>
 
 > Wireless switches require a [home hub](https://support.apple.com/en-us/HT207057).
 </details>
 
 <details><summary>
-Why does Home show a <i>No Response</i> tile?
+Why does Home show <i>No Response</i> on a tile?
 </summary><br>
 
 > The accessory returned an error response or didn't respond at all.
