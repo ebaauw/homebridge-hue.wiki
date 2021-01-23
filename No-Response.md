@@ -71,7 +71,7 @@ Because _No Response_ cannot be set or cleared directly from an accessory, Homeb
 _Status Fault_ by default.
 It does **not** return any error response, causing HomeKit to set _No Response_.
 To change this, and make Homebridge Hue behave more like the native Hue bridge HomeKit function and other plugins,
-set `wallSwitch`.
+set `noResponse`.
 
 ### _Status Fault_
 When the API reports a resource with `reachable` `false`, Homebridge Hue sets _Status Fault_.
@@ -86,66 +86,10 @@ There are also some issues with using _Status Fault_:
 - The Home app gracefully ignores _Status Fault_, so if you're only using that app, you have no clue about `reachable` being `false`;
 - Quite a number of people continue to use 20th century wall switches to power off their smart lights.  Homebridge Hue continues to show these lights as on.
 
-To address these issues, the `wallSwitch` setting was introduced.
+To address these issues, the `noResponse` setting was introduced.
 
 ### _No Response_
-To change the default behaviour, set `wallSwitch`, either in [config.json](Configuration) for all `/lights` resources,
-or using a [resource link](Resource-Links) for individual `/lights` resources.
-When `reachable` becomes `false` and `wallSwitch` is set, Homebridge Hue, in addition to setting _Status Fault_:
-- Pushes an error value to the _On_ or _Active_ characteristic, causing HomeKit to show the device as Off (but not yet setting _No Response_);
+To change the default behaviour, set `noResponse`, in [config.json](Configuration).
+When `reachable` becomes `false` and `noResponse ` is set, Homebridge Hue, in addition to setting _Status Fault_:
 - Returns an error response on a HomeKit `read` of _On_ or _Active_;
-- Ignores any updates of `state.on`, so _On_ or _Active_ continues to show as Off;
 - Returns an error response on a HomeKit `write` for any `state` attribute, but still sends the corresponding request to the Hue bridge or deCONZ gateway.
-
-#### Example Log Output - deCONZ
-When `reachable` is set to `false` (some time after powering off the light):
-```
-[1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: state changed event: {"reachable":false}
-[1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: light reachable changed from true to false
-[1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: set homekit status fault from 0 to 1
-[1/17/2021, 4:56:31 PM] [Hue] LIDL RGB: set homekit on from true to No Response
-```
-When trying to change the light while `reachable` is `false`:
-```
-[1/17/2021, 4:56:44 PM] [Hue] LIDL RGB: homekit on changed from No Response to true
-[1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: PUT /lights/9/state {"on":true}
-[1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: 200 OK
-[1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: PUT /lights/9/state {"on":true}
-[1/17/2021, 4:56:44 PM] [Hue] pi5: request 7092: api error 202: resource, /lights/9/state, is not modifiable. Device is not reachable.
-```
-When the light is powered on:
-```
-[1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: state changed event: {"reachable":true}
-[1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: light reachable changed from false to true
-[1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: set homekit status fault from 1 to 0
-[1/17/2021, 4:56:57 PM] [Hue] pi5: request 7098: GET /lights
-[1/17/2021, 4:56:57 PM] [Hue] pi5: request 7098: 200 OK
-[1/17/2021, 4:56:57 PM] [Hue] LIDL RGB: set homekit on from No Response to true
-```
-#### Example Output Log - Hue Bridge
-When `reachable` is set to `false` (some time after powering off the light):
-```
-[1/17/2021, 5:00:17 PM] [Hue] hue-3: request 7180: GET /lights
-[1/17/2021, 5:00:17 PM] [Hue] hue-3: request 7180: 200 OK
-[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: light reachable changed from true to false
-[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: set homekit status fault from 0 to 1
-[1/17/2021, 5:00:17 PM] [Hue] Living Room 9: set homekit on from false to No Response
-```
-When trying to change the light while `reachable` is `false`:
-```
-[1/17/2021, 5:00:38 PM] [Hue] Living Room 9: homekit on changed from No Response to true
-[1/17/2021, 5:00:38 PM] [Hue] hue-3: request 7189: PUT /lights/25/state {"on":true}
-[1/17/2021, 5:00:38 PM] [Hue] hue-3: request 7189: 200 OK
-[1/17/2021, 5:00:38 PM] [Hue] Living Room 9: /lights/25 not reachable
-```
-When the light is powered on:
-```
-[1/17/2021, 5:00:57 PM] [Hue] hue-3: request 7197: GET /lights
-[1/17/2021, 5:00:57 PM] [Hue] hue-3: request 7197: 200 OK
-[1/17/2021, 5:00:57 PM] [Hue] Living Room 9: light reachable changed from false to true
-[1/17/2021, 5:00:57 PM] [Hue] Living Room 9: set homekit status fault from 1 to 0
-[1/17/2021, 5:01:02 PM] [Hue] hue-3: request 7199: GET /lights
-[1/17/2021, 5:01:02 PM] [Hue] hue-3: request 7199: 200 OK
-[1/17/2021, 5:01:02 PM] [Hue] Living Room 9: light on changed from false to true
-[1/17/2021, 5:01:02 PM] [Hue] Living Room 9: set homekit on from No Response to true
-```
