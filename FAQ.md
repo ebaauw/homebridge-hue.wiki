@@ -218,3 +218,16 @@ Homebridge Hue logs a message with the full path:
 > [Hue] masked debug info dumped to /var/lib/homebridge/homebridge-hue.json.gz
 > ```
 </details>
+
+### `ph`
+<details><summary>
+I'm getting "ph: error: localhost: not a Hue bridge nor deCONZ gateway"?
+</summary><br>
+
+> You need to specify where `ph` can find the Hue bridge or deCONZ gateway, through `ph -H `_hostname_`:`_port_ or by setting `PH_HOST`.
+See `ph --help` for more info.
+
+> Use `ph discover` to find you bridges and/or gateways.
+</details>
+
+
