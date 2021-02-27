@@ -135,7 +135,7 @@ How do I capture and download a debug log file, in a non-standard Homebridge ins
 </details>
 
 <details><summary>
-How do I run a plugin solo?
+How do I run Homebridge Hue solo?
 </summary><br>
 
 > - In the Homebridge UI, select _Plugins_;
@@ -144,12 +144,12 @@ How do I run a plugin solo?
 </details>
 
 <details><summary>
-How do I run a plugin solo, in a non-standard Homebridge installation?
+How do I run Homebridge Hue solo, in a non-standard Homebridge installation?
 </summary><br>
 
 > - Make a backup of your `config.json`;
 > - Edit `config.json` (using a text editor - not a document editor):
->   - On the top-level object, add a `"plugins": [ "homebridge-config-ui-x", "homebridge-xxx" ],`;
+>   - On the top-level object, add a `"plugins": [ "homebridge-config-ui-x", "homebridge-hue" ],`;
 >   - For each of the other plugins, remove the section for that plugin from the `"platforms" or `"accessories"` array;
 > - Restart Homebridge.
 </details>
