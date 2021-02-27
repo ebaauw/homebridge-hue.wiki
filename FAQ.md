@@ -96,20 +96,64 @@ Be sure to use the latest released software version for your Home hub.
 For reliability, best use for home hub an Apple TV connected over wired Ethernet.
 </details>
 
+### Homebridge
+
 <details><summary>
 How do I turn on Homebridge debug mode?
 </summary><br>
 
-> If you have a standard Homebridge installation, use the Homebridge UI to turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_, and restart Homebridge.
-Otherwise stop the service running homebridge and run `homebridge -D` manually, or change the service definition to run `homebridge -D`.
+> - In the Homebridge UI, turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_;
+> - In the Homebridge UI, press the _Restart_ button.
 </details>
 
 <details><summary>
-</summary><br>
 How do I capture and download a debug log file?
+</summary><br>
+
+> - In the Homebridge UI, turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_;
+> - In the Homebridge UI, press the _Restart_ button;
+> - Interact with HomeKit as you would normally, reproducing the issue;
+> - In the Homebridge UI, press _Download Log File_ under _View Logs_.
 </details>
 
-> If you have a standard Homebridge installation, use the Homebridge UI to turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_, and restart Homebridge.
+<details><summary>
+How do I capture and download a debug log file, in a non-standard Homebridge installation?
+</summary><br>
+
+> - If you're running Homebridge as a service, stop that service;
+> - Run Homebridge manually, capturing the output into a file, by issuing:
+>   ```
+>   $ homebridge -CD 2>&1 | tee homebridge.log
+>   ```
+> - Interact with HomeKit as you would normally, reproducing the issue;
+> - Hit interrupt (ctrl-C) to stop Homebridge;
+> - If you're running Homebridge as a service, restart the service;
+> - Compress the log file by issuing:
+>   ```
+>   $ gzip homebridge.log
+>   ```
+</details>
+
+<details><summary>
+How do I run a plugin solo?
+</summary><br>
+
+> - In the Homebridge UI, select _Plugins_;
+> - For each of the other plugins, select _Disable_ on the _Configuration_ button on the plugin;
+> - Press the _Restart_ button.
+</details>
+
+<details><summary>
+How do I run a plugin solo, in a non-standard Homebridge installation?
+</summary><br>
+
+> - Make a backup of your `config.json`;
+> - Edit `config.json` (using a text editor - not a document editor):
+>   - On the top-level object, add a `"plugins": [ "homebridge-config-ui-x", "homebridge-xxx" ],`;
+>   - For each of the other plugins, remove the section for that plugin from the `"platforms" or `"accessories"` array;
+> - Restart Homebridge.
+</details>
+
 ### Homebridge Hue
 
 <details><summary>
@@ -155,10 +199,22 @@ Why do I need to press the link button / unlock the gateway every time Homebridg
 </details>
 
 <details><summary>
-Where can I find the debug dump file?
+How do I download the debug dump file?
 </summary><br>
 
-> You can download it from the Homebridge UI, in the popup window for the Homebridge Hue _SETTINGS_ in the _Plugins_ tab.
-If you don't use the Homebridge UI, you need to get it from the Homebridge user directory (`~/.homebridge` by default) on your Homebridge server.
+> - In the Homebridge UI, select _Plugins_;
+> - Press _SETTINGS_ on the Homebridge Hue plugin;
+> - In the popup window, press _DOWNLOAD DUMP FILE_.
 </details>
 
+<details><summary>
+How do I download the debug dump file, in a non-standard Homebridge installation?
+</summary><br>
+
+> On startup, Homebridge Hue writes the file `homebridge-hue.json.gz` to the Homebridge user directory (`~/.homebridge` by default).
+This is the directory where you keep `config.json`.
+Homebridge Hue logs a message with the full path:
+> ```
+> [Hue] masked debug info dumped to /var/lib/homebridge/homebridge-hue.json.gz
+> ```
+</details>
