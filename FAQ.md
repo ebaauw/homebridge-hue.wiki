@@ -96,6 +96,20 @@ Be sure to use the latest released software version for your Home hub.
 For reliability, best use for home hub an Apple TV connected over wired Ethernet.
 </details>
 
+<details><summary>
+How do I turn on Homebridge debug mode?
+</summary><br>
+
+> If you have a standard Homebridge installation, use the Homebridge UI to turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_, and restart Homebridge.
+Otherwise stop the service running homebridge and run `homebridge -D` manually, or change the service definition to run `homebridge -D`.
+</details>
+
+<details><summary>
+</summary><br>
+How do I capture and download a debug log file?
+</details>
+
+> If you have a standard Homebridge installation, use the Homebridge UI to turn on _Homebridge Debug Mode -D_ under _Homebridge Settings_, and restart Homebridge.
 ### Homebridge Hue
 
 <details><summary>
