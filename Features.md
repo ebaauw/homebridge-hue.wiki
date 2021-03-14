@@ -33,8 +33,8 @@ Other light | - | (2) | Y
 Hue smart plug | Y | Y | Y
 Other smart plug<br>Wired switch | - | (2) | Y
 Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | Y
-Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_) | (3) | (3) | (3)
-Hue dimmer switch (_Long Press_)<br>Hue smart button (_Long Press_) | - | (3) | (3)
+Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_)<br>Hue wall switch module (_Single Press_) | (3) | (3) | (3)
+Hue dimmer switch (_Long Press_)<br>Hue smart button (_Long Press_)<br>Hue wall switch module (_Long Press_) | - | (3) | (3)
 Hue tap | (3) | (3) | (3, 4)
 Friends-of-Hue wireless switch | (3) | (3) | (3, 4)
 Other wireless switch | - | - | (3)
