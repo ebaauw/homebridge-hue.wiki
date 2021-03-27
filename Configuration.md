@@ -16,7 +16,7 @@ Key | Default | Description
 `groups` | `false` | Flag whether to expose Hue bridge groups to HomeKit.
 `group0` | `false` | Flag whether to include group 0 (all lights) when groups are exposed.
 `heartrate`| `5` | The rate, in seconds, at which to poll the Hue bridge.  Must be between `1` and `30`. Note that this can be changed dynamically per bridge, through the _Heartbeat_ service. <br>I've been using a 2-second heartrate with no issues on my v2 (square) bridge.
-`host`<br>`hosts` | `""`<br>`[]` | The hostname or IP address (optionally with port) of the Hue bridge.  When set, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use a string, e.g. `"host": "192.168.1.10"`. <br>To specify multiple hostnames and/or IP addresses use an array, e.g. `"hosts": ["192.168.1.10", "192.168.1.11"]` or `"hosts": ["192.168.1.10", "192.168.1.11:8080"]`.
+`hosts` | `[]` | An array of hostnames or IP addresses (optionally with ports) of the Hue bridges/deCONZ gateways.  When non-empty, discovery of bridges is disabled. <br>To specify a single hostname or IP address, use an array with a single string entry, e.g. `"hosts": ["127.0.0.1"]`. <br>To specify multiple hostnames and/or IP addresses, separate the entries by commas, e.g. `"hosts": ["192.168.1.10", "192.168.1.11"]` or `"hosts": ["192.168.1.10", "192.168.1.11:8080"]`.
 `hueDimmerRepeat` | `false` | Flag whether to enable repeat mode for the Hue dimmer switch (_Dim Up_ and _Dim Down_ buttons) and for the Hue smart button.  When enabled, while the button is pressed, homebridge-hue continuously fires _Single Press_ events, instead of a single _Long Press_ event.
 `hueMotionTemperatureHistory` | `false` | Flag whether to expose the ZLLTemperature/ZHATemperature sensor resource for the Hue motion sensor as a separate HomeKit accessory, to enable temperature history in Eve, next to the motion history. `nativeHomeKitSensors` needs to be false for the history to work.
 `lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
@@ -89,7 +89,7 @@ For reference, the example below contains all parameters and their default value
   "platforms": [
     {
       "platform": "Hue",
-      "host": "",
+      "hosts": [],
       "users": {
         "001788FFFExxxxxx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "001788FFFEyyyyyy": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
