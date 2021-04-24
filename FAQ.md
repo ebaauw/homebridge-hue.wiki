@@ -44,7 +44,7 @@ Why does Home show <i>No Response</i> on a tile?
 
 > The accessory returned an error response or didn't respond at all.
 See [No Response](No-Response) for details.
-Unless you set `wallSwitch`, this is **not** caused by Homebridge Hue, but by connectivity issues between your iDevice and Homebridge.
+Unless you set `noResponse`, this is **not** caused by Homebridge Hue, but by connectivity issues between your iDevice and Homebridge.
 
 > To troubleshoot these connectivity issues:
 > - Force-quit and restart Home;
