@@ -1,4 +1,4 @@
-Homebridge Hue comes bundled with the `ph` command line utility to interacts with the Hue and/or deCONZ API from the command line.
+Homebridge Hue comes bundled with the `ph` command-line utility to interacts with the Hue and/or deCONZ API from the command line.
 It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the bridge or gateway).
 It can be included in shell scripts, as a backup to re-create your bridge/gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
 
