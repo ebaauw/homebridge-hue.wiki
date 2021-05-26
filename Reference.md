@@ -6,7 +6,7 @@ Provides an overview of the `config.json` parameters used by Homebridge Hue.
 Provides an overview of the resource links used by Homebridge Hue for advanced configuration.
 - [No Response](No-Response)  
 Explains the _No Response_ status in HomeKit, and the `reachable` attribute in the Hue/deCONZ API, and how Homebridge Hue handles with that, by default and when `wallSwitch` has been set.
-- [`ph` Tutorial](ph-Tutorial)
+- [`ph` Tutorial](ph-Tutorial)  
 Explains the `ph` command-line utility bundled with Homebridge Hue.
 
 The following is largely outdated:
