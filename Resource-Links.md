@@ -30,7 +30,7 @@ Homebridge Hue recognises the following types of resource links:
 
 Type | Resources | Description
 ---- | --------- | -----------
-`blacklist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Blacklist of resources **not** to expose.<br>Takes precedence over `config.json` settings.<br>Multiple `blacklist` resource links can be used; Homebridge Hue combines these into a single blacklist.
+`blacklist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Blacklist of resources **not** to expose.<br>Takes precedence over `config.json` settings.<br>Multiple `blacklist` resource links can be used; Homebridge Hue combines these into a single blacklist.<br>Note that deCONZ doesn't support `/scenes` resources.
 `lightlist` | `/lights` | Workaround for deCONZ issue [#2473](https://github.com/dresden-elektronik/deconz-rest-plugin/issues/2473).<br>Homebridge Hue will delay the startup of Homebridge, until all linked `/lights` resources are exposed by the API.<br>Multiple `lightlist` resource links can be used; Homebridge Hue combines these into a single list.
 `multiclip` | `/sensors` | CLIP sensors to combine into a single accessory.<br>The HomeKit services for the linked CLIP `/sensors` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to mimic a physical sensor with multiple resources.<br>Multiple `multiclip` resource links can be used, each specifying a different accessory.
 `multilight` | `/lights` | Lights to combine into a single accessory.<br>The HomeKit services for the linked `/lights` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to expose a luminary with multiple lightbulbs or spots as single accessory.<br>Multiple `multilight` resource links can be used, each specifying a different accessory.
@@ -39,7 +39,7 @@ Type | Resources | Description
 `switch` | `/lights` | Groups and lights to expose using a _Switch_ service instead of _Lightbulb_.<br>Multiple `switch ` resource links can be used.
 `valve` | `/lights` | Lights to expose using a _Valve_ service instead of _Lightbulb_.<br>Multiple `valve ` resource links can be used.
 `wallswitch` | `/lights` | _Not Recommended_<br>Lights that are controlled using a 20th century wall switch.<br>Homebridge Hue will mark the light as off, when the Hue bridge or deCONZ gateway reports it as unreachable.<br>Multiple `wallswitch` resource links can be used; Homebridge Hue combines these into a single list.
-`whitelist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Whitelist of resources to expose.<br>Takes precedence over `blacklist` resource links and `config.json` settings.<br>Multiple `whitelist` resource links can be used; Homebridge Hue combines these into a single whitelist.
+`whitelist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Whitelist of resources to expose.<br>Takes precedence over `blacklist` resource links and `config.json` settings.<br>Multiple `whitelist` resource links can be used; Homebridge Hue combines these into a single whitelist.<br>Note that deCONZ doesn't support `/scenes` resources.<br>Note that `GroupScene` scenes are exposed under the associated group and `LightScene` and v1 scenes under group 0, so make sure the group is exposed.
 
 ## Maintaining Resource Links
 
