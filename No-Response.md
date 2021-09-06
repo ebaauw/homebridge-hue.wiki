@@ -48,7 +48,7 @@ How would the device send the message without power?
 
 When the firmware of a Zigbee device boots, it broadcasts a _Device Announcement_ message, to announce its presence in the Zigbee network.
 As the gateway picks this up, it sets `reachable`.
-deCONZ keeps track when the last _Device Announcement_ message was received and exposes this as `lastboot`.
+deCONZ keeps track when the last _Device Announcement_ message was received and exposes this as `last announced`.
 
 ### End Devices
 Technically, Zigbee end devices are unreachable almost all of the time.
