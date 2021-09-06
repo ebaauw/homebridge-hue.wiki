@@ -54,9 +54,9 @@ deCONZ keeps track when the last _Device Announcement_ message was received and 
 Technically, Zigbee end devices are unreachable almost all of the time.
 They turn off their radio to preserve (battery) power.
 Messages to an end device are delivered to its parent router, who saves them for 7.5 seconds.
-Periodically, the end devices wakes up and "polls" its parent, it asks its parent if there's any messages.
+Periodically, the end device wakes up and "polls" its parent, it asks its parent if there's any messages.
 "Light sleepers" poll their parent router at least every 7.5 seconds, and appear to be responding to requests, albeit with a delay.
-"Deep sleepers" poll their perent at longer intervals (up to several hours), and appear to be dead.
+"Deep sleepers" poll their parent at longer intervals (up to several hours), and appear to be dead.
 The gateway needs to hold any requests, until the end device is awake.
 The pending requests are exposed through `config.pending`.
 
