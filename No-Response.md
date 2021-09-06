@@ -15,7 +15,7 @@ When a `read` or `write` results in an error or in no response at all, HomeKit s
 Other HomeKit apps might show this state in a different way, e.g. Eve shows a little red triangle.  
 When a subsequent `read` or `write` succeeds, the _No Response_ state is cleared, and Home no longer shows _No Response_.  
 The _No Response_ state isn't updated on an `event` (I think this is because HomeKit cancels the subscriptions when it sets _No Response_).
-So an accessory cannot set not clear _No Response_, the initiative for this needs to come from HomeKit.
+So an accessory cannot clear _No Response_, the initiative for this needs to come from HomeKit.
 
 ### Bridged Accessories
 A HomeKit bridge (like Homebridge) provides access to multiple accessories from a single HAP server.
