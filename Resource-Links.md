@@ -55,7 +55,8 @@ Type | Resources | Description
 As mentioned in the [Introduction](#Introduction), resource links are maintained through the API.
 - To get an overview of all resourcelinks, do a GET of `/resourcelinks`;
 - To get a single resourcelink, do a GET of `/resourcelinks/`_id_;
-- To create a resource link, do a POST to `/resourcelinks`;
+- To create a resource link, do a POST to `/resourcelinks`.  If you use the `ownResourcelinks` setting, make sure to use the Homebridge Hue `username` when creating the resource link, using `ph -u `_username_` post /resourcelinks '{`_body_`}'`.
+
 - To update the linked resources, do a PUT to the `/resourcelinks/`_id_ resource.
 Note that you need to specify all resources under `links` when updating the resource link.
 You cannot add or remove a single entry from `links`;
@@ -73,7 +74,7 @@ Note that `type` is populated from the Zigbee _device type_, and not all devices
 You might want to review and update the `outlet` and `switch` resource links manually.
 
 If you use the `ownResourcelinks` setting, make sure to use the Homebridge Hue `username` when creating the resource link,
-using `ph -u `_username_.
+e.g. `ph -u `_username_` lightlist`.
 
 ## Examples
 
