@@ -25,7 +25,16 @@ Homebridge Hue uses resource links to:
 - To change the handling of unreachable lights (`wallswitch`).
 
 ## Supported Resource Links
+Homebridge Hue recognises resource links with a `name` of `"homebridge-hue"` and a `description` specifying the type,
+see [Resource Link Types](#Resource-Link-Types) below.
+By default, Homebridge Hue recognises resource links from any `owner`.
+This means that resource links are shared between all instances of Homebridge Hue connecting to the bridge/gateway,
+unlike the `config.json` settings.
 
+To use different resource links for different Homebridge Hue instances, set `ownResourcelinks` in `config.json`.
+With this setting, Homebridge Hue only processes resource links owned by the `username` used by Homebridge Hue to connect to the bridge/gateway.
+
+## Resource Link Types
 Homebridge Hue recognises the following types of resource links:
 
 Type | Resources | Description
@@ -34,10 +43,10 @@ Type | Resources | Description
 `lightlist` | `/lights` | Workaround for deCONZ issue [#2473](https://github.com/dresden-elektronik/deconz-rest-plugin/issues/2473).<br>Homebridge Hue will delay the startup of Homebridge, until all linked `/lights` resources are exposed by the API.<br>Multiple `lightlist` resource links can be used; Homebridge Hue combines these into a single list.
 `multiclip` | `/sensors` | CLIP sensors to combine into a single accessory.<br>The HomeKit services for the linked CLIP `/sensors` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to mimic a physical sensor with multiple resources.<br>Multiple `multiclip` resource links can be used, each specifying a different accessory.
 `multilight` | `/lights` | Lights to combine into a single accessory.<br>The HomeKit services for the linked `/lights` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to expose a luminary with multiple lightbulbs or spots as single accessory.<br>Multiple `multilight` resource links can be used, each specifying a different accessory.
-`outlet` | `/lights`<br>`/groups` | Groups and lights to expose using an _Outlet_ service instead of _Lightbulb_.<br>Multiple `outlet ` resource links can be used.
+`outlet` | `/lights`<br>`/groups` | Groups and lights to expose using an _Outlet_ service instead of _Lightbulb_.<br>Multiple `outlet` resource links can be used.
 `splitlight` | `/lights` | Lights to expose as separate accessory.<br>For wired in-wall switches with multiple gangs controlling lights in different rooms.<br>Multiple `splitlight` resource links can be used.
-`switch` | `/lights` | Groups and lights to expose using a _Switch_ service instead of _Lightbulb_.<br>Multiple `switch ` resource links can be used.
-`valve` | `/lights` | Lights to expose using a _Valve_ service instead of _Lightbulb_.<br>Multiple `valve ` resource links can be used.
+`switch` | `/lights` | Groups and lights to expose using a _Switch_ service instead of _Lightbulb_.<br>Multiple `switch` resource links can be used.
+`valve` | `/lights` | Lights to expose using a _Valve_ service instead of _Lightbulb_.<br>Multiple `valve` resource links can be used.
 `wallswitch` | `/lights` | _Not Recommended_<br>Lights that are controlled using a 20th century wall switch.<br>Homebridge Hue will mark the light as off, when the Hue bridge or deCONZ gateway reports it as unreachable.<br>Multiple `wallswitch` resource links can be used; Homebridge Hue combines these into a single list.
 `whitelist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Whitelist of resources to expose.<br>Takes precedence over `blacklist` resource links and `config.json` settings.<br>Multiple `whitelist` resource links can be used; Homebridge Hue combines these into a single whitelist.<br>Note that deCONZ doesn't support `/scenes` resources.<br>Note that `GroupScene` scenes are exposed under the associated group and `LightScene` and v1 scenes under group 0, so make sure the group is exposed.
 
@@ -63,8 +72,8 @@ The `ph` command-line utility supports maintaining some of the resource links, i
 Note that `type` is populated from the Zigbee _device type_, and not all devices identify themselves correctly.
 You might want to review and update the `outlet` and `switch` resource links manually.
 
-Homebridge Hue recognises resource links with a `name` of `"homebridge-hue"` and a `description` specifying the type,
-see [Supported Resource Links](#Supported-Resource-Links).
+If you use the `ownResourcelinks` setting, make sure to use the Homebridge Hue `username` when creating the resource link,
+using `ph -u `_username_.
 
 ## Examples
 
