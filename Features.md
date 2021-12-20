@@ -9,7 +9,7 @@ The Hue API only supports a limited set of Zigbee devices.
 While it does support non-Hue ZLL and ZB3 lights, plugs, and wired switches, the Hue bridge won't expose these to HomeKit.
 The Hue API only supports (Friends-of-)Hue wireless switches, and Hue sensors.
 The Hue bridge exposes these to HomeKit, but not as extensively as Homebridge Hue.
-On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the API.
+On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the (original) API.  With the API v2, the Hue bridge supports push notifications through an event stream.
 
 The deCONZ REST API strives to support all ZB3, ZHA, ZLL, and ZGP devices.
 For a list of devices currently supported by deCONZ, see the [deCONZ Wiki](https://github.com/dresden-elektronik/deconz-rest-plugin/wiki/Supported-Devices).
@@ -26,7 +26,7 @@ HomeKit Certified | Y | - | -
 Adaptive lighting | Y | Y | Y
 Configure what resources to expose | - | Y | Y
 Configure how to expose resources | - | Y | Y
-Push notifications | Y | - | Y
+Push notifications | Y | (7) | Y
 **Zigbee Device Support**
 Hue light | Y | Y | Y
 Other light | - | (2) | Y
@@ -64,6 +64,7 @@ Rule | - | Y | Y
 1. Gen-2 (square) Hue bridge only.
 2. The Hue bridge only supports ZLL and ZB3 lights, plugs and wired switches.  It does not support ZHA devices.
 3. Note that you need a [home hub](https://support.apple.com/en-us/HT207057) to use wireless switches in HomeKit.
-4. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with firmware before v1.31.0.
+4. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with api version before v1.31.0.
 5. Hue bridge only supports daylight, not sunrise, sunset and extended events.
 6. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
+7. On gen-2 (square) Hue bridges with api version from v1.48.0, the Hue bridge provides push notifications through the API v2 event stream.  Homebridge Hue uses these from version v1.13.31 onwards. 
