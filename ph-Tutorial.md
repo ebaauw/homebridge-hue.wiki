@@ -115,7 +115,6 @@ It also stores the API key in `~/.ph`, so you don't have to specify it for furth
 ## Help
 Run `ph -h` to see the commands and options `ph` supports:
 ```
-$ ph -h
 Command line interface to Philips Hue or deCONZ API.
 
 Usage: ph [-hVDp] [-H hostname[:port]] [-u username] [-t timeout] command [argument ...]
@@ -155,7 +154,10 @@ Commands:
   delete [-hv] resource [body]
   Delete resource from bridge/gateway with body.
 
-  discover [-hv] [-t timeout]
+  eventlog [-hnrs]
+  Log events from deCONZ web socket or Hue API v2 event stream.
+
+  discover [-hS]
   Discover bridges/gateways.
 
   config [-hs]
@@ -194,11 +196,10 @@ Commands:
 For more help, issue: ph command -h
 
 See https://github.com/ebaauw/homebridge-hue for more info.
-(homebridge-hue v0.13.11, node v14.17.0)
+(homebridge-hue v0.13.43, node v16.16.0)
 ```
 To see the options for a particular command, run `ph `_command_` -h`, e.g:
 ```
-$ ph get -h
 Command line interface to Philips Hue or deCONZ API.
 
 Usage: ph get [-hsnjuatlkv] [path]
@@ -223,5 +224,5 @@ Parameters:
   path        Path to retrieve from the Hue bridge / deCONZ gateway.
 
 See https://github.com/ebaauw/homebridge-hue for more info.
-(homebridge-hue v0.13.11, node v14.17.0)
+(homebridge-hue v0.13.43, node v16.16.0)
 ```
