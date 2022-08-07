@@ -1,4 +1,4 @@
-Homebridge Hue comes bundled with the `ph` command-line utility to interacts with the Hue and/or deCONZ API from the command line.
+Homebridge Hue includes the `ph` command-line utility to interact with the Hue and/or deCONZ API from the command line.
 It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the bridge or gateway).
 It can be included in shell scripts, as a backup to re-create your bridge/gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
 
@@ -7,7 +7,7 @@ When Homebridge Hue was installed through the Homebridge UI, or through `sudo np
 If not, you might need to run `npx ph`.
 
 By default, `ph` tries to connect to deCONZ running at port 80 of the local host.
-If you're not running deCONZ locally, `ph` will report an error, and you'll need to specify to `ph` where to find the API server.
+If you're not running deCONZ locally, `ph` will report an error, and you'll need to specify to `ph` where to find the bridge/gateway.
 ```
 $ ph config
 ph: localhost: request 1: GET /config
@@ -100,10 +100,9 @@ ph createuser: request 1: POST / {"devicetype":"ph#macmini"}
 ph createuser: error: request 1: api error 101: link button not pressed
 ```
 
-That didn't work, as the API server wants confirmation that it's OK to give out a new API key.
+That didn't work, as the bridge/gateway wants confirmation that it's OK to give out a new API key.
 For the Hue bridge, this is done by pressing the link button on the Hue bridge.
-For deCONZ, this is done through Phoscon.
-In the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app_.
+For deCONZ, this is done through Phoscon: in the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app_.
 Do so, and issue another `ph createuser`:
 ```
 $ ph createuser
