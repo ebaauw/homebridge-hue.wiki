@@ -103,7 +103,7 @@ ph createuser: error: request 1: api error 101: link button not pressed
 That didn't work, as the API server wants confirmation that it's OK to give out a new API key.
 For the Hue bridge, this is done by pressing the link button on the Hue bridge.
 For deCONZ, this is done through Phoscon.
-In the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app.
+In the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app_.
 Do so, and issue another `ph createuser`:
 ```
 $ ph createuser
