@@ -28,6 +28,7 @@ Key | Default | Description
 `nativeHomeKitLights` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose lights.  With this setting, homebridge-hue does not expose Philips Hue lights, connected to a v2 (square) Hue bridge.
 `nativeHomeKitSensors` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose sensors.  With this setting, homebridge-hue doesn’t expose Philips Hue motion sensors, dimmer switches, and tab switches, connected to a v2 (square) Hue bridge.
 `noResponse` | `false` | Report unreachable lights as _No Response_ in HomeKit.
+`ownResourceLinks` | `false` | Only consider `resourcelinks` created by the API key (`username`) used by Homebridge Hue itself.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
 `resource` | `true` | Flag whether to expose `Resource` characteristic. <br>Set to `false`, to reduce the memory footprint of the accessories exposed by homebridge-hue.
