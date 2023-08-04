@@ -11,55 +11,58 @@ The Hue API only supports (Friends-of-)Hue wireless switches, and Hue sensors.
 The Hue bridge exposes these to HomeKit, but not as extensively as Homebridge Hue.
 On the other hand, the native HomeKit function uses push notifications, whereas Homebridge Hue needs to poll the bridge, lacking push notification support by the (original) API.  With the API v2, the Hue bridge supports push notifications through an event stream.
 
+When pairing the Hue bridge over Matter to HomeKit, it does expose non-Hue lights, and _Long Press_ on the Hue dimmer, Hue smart button and Hue tap dial switch.  But no support for adaptive lighting.  Note that Matter support is currently in [developer beta](https://developers.meethue.com/matter/).
+
 The deCONZ REST API strives to support all ZB3, ZHA, ZLL, and ZGP devices.
 For a list of devices currently supported by deCONZ, see the [deCONZ Wiki](https://github.com/dresden-elektronik/deconz-rest-plugin/wiki/Supported-Devices).
 That page also links to the instructions how to request deCONZ REST API support for another device.
 
 The following table compares the features of:
 - The native HomeKit function of the gen-2 (square) Hue bridge;
+- The native Matter function of the gen-2 (square) Hue bridge;
 - Homebridge Hue connected to a gen-1 (round) or gen-2 (square) Hue bridge; and
 - Homebridge Hue connected to a deCONZ gateway.
 
-Feature | Hue bridge<br>native (1)| Hue bridge<br>with Hb Hue| deCONZ<br>with Hb Hue
---- | --- | --- | ---
-HomeKit Certified | Y | - | -
-Adaptive lighting | Y | Y | Y
-Configure what resources to expose | - | Y | Y
-Configure how to expose resources | - | Y | Y
-Push notifications | Y | (7) | Y
+Feature | Hue bridge<br>native (1)| Hue bridge<br>Matter | Hue bridge<br>with Hb Hue| deCONZ<br>with Hb Hue
+--- | --- | --- | --- | ---
+HomeKit Certified | Y | n/a | - | -
+Adaptive lighting | Y | - | Y | Y
+Configure what resources to expose | - | - | Y | Y
+Configure how to expose resources | - | - | Y | Y
+Push notifications | Y | Y | (7) | Y
 **Zigbee Device Support**
-Hue light | Y | Y | Y
-Other light | - | (2) | Y
-Hue smart plug | Y | Y | Y
-Other smart plug<br>Wired switch | - | (2) | Y
-Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | Y
-Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_)<br>Hue wall switch module (_Single Press_)<br>Hue tap dial switch (buttons, _Single Press_) | (3) | (3) | (3)
-Hue dimmer switch (_Long Press_)<br>Hue smart button (_Long Press_)<br>Hue wall switch module (_Long Press_)<br>Hue tap dial switch (buttons, _Long Press_) | - | (3) | (3)
-Hue tap dial switch (dial) | - | (3) | (3)
-Hue tap | (3) | (3) | (3)
-Friends-of-Hue wireless switch (_Single Press_)| (3) | (3) | (3)
-Friends-of-Hue wireless switch (_Long Press_)| - | - | (3)
-Other wireless switch | - | - | (3)
-Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y
-Hue motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | Y | Y
-Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | Y
-Carbon Monoxide (CO) detector | - | - | Y
-Contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
-Leak sensor | - | - | Y
-Smoke detector | - | - | Y
-Thermostat (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
-Vibration sensor | - | - | Y
-Warning Device (siren) | - | - | Y
-Weather sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y
-Window Covering | - | - | Y
+Hue light | Y | Y | Y | Y
+Other light | - | (2) | (2) | Y
+Hue smart plug | Y | Y | Y | Y
+Other smart plug<br>Wired switch | - | - | (2) | Y
+Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | - | Y
+Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_)<br>Hue wall switch module (_Single Press_)<br>Hue tap dial switch (buttons, _Single Press_) | (3) | (3) | (3) | (3)
+Hue dimmer switch (_Long Press_)<br>Hue smart button (_Long Press_)<br>Hue wall switch module (_Long Press_)<br>Hue tap dial switch (buttons, _Long Press_) | - | (3) | (3) | (3)
+Hue tap dial switch (dial) | - | - | (3) | (3)
+Hue tap | (3) | (3) | (3) | (3)
+Friends-of-Hue wireless switch (_Single Press_)| (3) | (3) | (3) | (3)
+Friends-of-Hue wireless switch (_Long Press_)| - | - | - | (3)
+Other wireless switch | - | - | - | (3)
+Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y | Y
+Hue motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y | Y
+Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | - | Y
+Carbon Monoxide (CO) detector | - | - | - | Y
+Contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
+Leak sensor | - | - | - | Y
+Smoke detector | - | - | - | Y
+Thermostat (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
+Vibration sensor | - | - | - | Y
+Warning Device (siren) | - | - | - | Y
+Weather sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
+Window Covering | - | - | - | Y
 **Other Resource Support**
-Hue bridge link button | - | (4) | -
-Virtual Daylight sensor | - | (5) | Y
-CLIP sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | (6) | Y
-Zigbee group | - | Y | Y
-Zigbee scene | - | Y | Y
-Schedule | - | Y | Y
-Rule | - | Y | Y
+Hue bridge link button | - | - | (4) | -
+Virtual Daylight sensor | - | - | (5) | Y
+CLIP sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | (6) | Y
+Zigbee group | - | - | Y | Y
+Zigbee scene | - | - | Y | Y
+Schedule | - | - | Y | Y
+Rule | - | - | Y | Y
 
 #### Notes
 1. Gen-2 (square) Hue bridge only.
