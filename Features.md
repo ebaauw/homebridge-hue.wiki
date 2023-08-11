@@ -21,9 +21,9 @@ The following table compares the features of:
 - The native HomeKit function of the gen-2 (square) Hue bridge;
 - The native Matter function of the gen-2 (square) Hue bridge;
 - Homebridge Hue connected to a gen-1 (round) or gen-2 (square) Hue bridge; and
-- Homebridge Hue connected to a deCONZ gateway.
+- Homebridge deCONZ connected to a deCONZ gateway.
 
-Feature | Hue bridge<br>native (1)| Hue bridge<br>Matter | Hue bridge<br>with Hb Hue| deCONZ<br>with Hb Hue
+Feature | Hue bridge<br>native (1)| Hue bridge<br>Matter | Hue bridge<br>with Hb Hue| deCONZ<br>with Hb deCONZ
 --- | --- | --- | --- | ---
 HomeKit Certified | Y | n/a | - | -
 Adaptive lighting | Y | - | Y | Y
