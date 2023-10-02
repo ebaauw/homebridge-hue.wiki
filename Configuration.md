@@ -32,7 +32,7 @@ Key | Default | Description
 `ownResourceLinks` | `false` | Only consider `resourcelinks` created by the API key (`username`) used by Homebridge Hue itself.
 `parallelRequests` | `10`<br>`3` | The number of ansynchronous requests homebridge-hue sends in parallel to a Hue bridge.  Must be between `1` and `30`.  You might want to decrease this if homebridge-hue reports `ECONNRESET` errors. <br>The default is `10` for a v2 bridge and `3` for a v1 bridge.
 `platform` | | The name of the platform homebridge-hue provides to homebridge. <br>Mandatory, must be set to `"Hue"`.
-`resetTimeout | `500` | The time, in milliseconds, after which pulse-like controls (e.g. for recalling a scene) reset.
+`resetTimeout` | `500` | The time, in milliseconds, after which pulse-like controls (e.g. for recalling a scene) reset.
 `resource` | `true` | Flag whether to expose `Resource` characteristic. <br>Set to `false`, to reduce the memory footprint of the accessories exposed by homebridge-hue.
 `rooms` | `false` | Flag whether to include Room groups when groups are exposed.
 `rules` | `false` | Flag whether to expose Hue bridge rules to HomeKit.
