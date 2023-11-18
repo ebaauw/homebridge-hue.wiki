@@ -46,7 +46,7 @@ Other wireless switch | - | - | - | (3)
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y | Y
 Hue motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y | Y
 Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | - | Y
-Hue secure contact sensor | Y | - | - | Y
+Hue secure contact sensor | (8) | - | - | Y
 Hue secure contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
 Other contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
 Carbon Monoxide (CO) detector | - | - | - | Y
