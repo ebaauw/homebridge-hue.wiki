@@ -46,7 +46,7 @@ Other wireless switch | - | - | - | (3)
 Hue motion sensor<br>Hue outdoor motion sensor | Y | Y | Y | Y
 Hue motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history)<br>Hue outdoor motion sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | Y | Y
 Other motion sensor<br>Other ambient light sensor<br>Other temperature sensor | - | - | - | Y
-Hue secure contact sensor | (8) | - | - | Y
+Hue secure contact sensor | Y | - | - | Y
 Hue secure contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
 Other contact sensor (incl. [Eve](https://www.evehome.com/en/eve-app) history) | - | - | - | Y
 Carbon Monoxide (CO) detector | - | - | - | Y
@@ -73,5 +73,4 @@ Rule | - | - | Y | Y
 4. Gen-1 (round) Hue bridge and gen-2 (square) Hue bridge with api version before v1.31.0.
 5. Hue bridge only supports daylight, not sunrise, sunset and extended events.
 6. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
-7. On gen-2 (square) Hue bridges with api version from v1.48.0, the Hue bridge provides push notifications through the API v2 event stream.  Homebridge Hue uses these from version v1.13.31 onwards. 
-8. The gen-2 Hue bridge only exposes the Hue secure contact sensor over API v2.  I don't think the gen-1 Hue bridge supports it.  I don't see it over the native HomeKit integration, nor over Matter, even though HomeKit support was [rumoured](https://hueblog.com/2023/11/16/hue-secure-contact-sensor-now-compatible-with-homekit/).
+7. On gen-2 (square) Hue bridges with api version from v1.48.0, the Hue bridge provides push notifications through the API v2 event stream.  Homebridge Hue uses these from version v1.13.31 onwards.
