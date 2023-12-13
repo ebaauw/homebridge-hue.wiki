@@ -34,21 +34,20 @@ Triggering a `read` is very tricky.
 Sometimes refreshing a view, or changing views in Home or another HomeKit app triggers a `read`, but other times it doesn't.
 The only sure way to trigger a `read` is to force-quit and restart Home.
 
-## `reachable` in the Hue/deCONZ API
-Both the Hue and the deCONZ API expose a `reachable` attribute on resources corresponding to Zigbee devices.
+## `reachable` in the Hue API
+The Hue API exposes a `reachable` attribute on resources corresponding to Zigbee devices.
 This attribute is set on receipt of a message from the device.
 It is cleared when a few subsequent requests to the device go unanswered.
-A value `false` for `reachable` doesn't mean that the device is currently unreachable, only that it didn't respond the last couple of times that the gateway tried to reach the device.
+A value `false` for `reachable` doesn't mean that the device is currently unreachable, only that it didn't respond the last couple of times that the bridge tried to reach the device.
 
 ### Power Off
 Of course, devices are unreachable when powered off.
-However, they is no definite way for other devices, including the gateway, to ascertain whether a device is powered off or no response is received for another reason.
-Not surprisingly, Zigbee doesn't define any message for a device to announce that it's powering down.
+However, they is no definite way for other devices, including the bridge, to ascertain whether a device is powered off or no response is received for another reason.
+Not surprisingly, Zigbee doesn't define any message for a device to announce that it's powered down.
 How would the device send the message without power?
 
 When the firmware of a Zigbee device boots, it broadcasts a _Device Announcement_ message, to announce its presence in the Zigbee network.
-As the gateway picks this up, it sets `reachable`.
-deCONZ keeps track when the last _Device Announcement_ message was received and exposes this as `lastannounced`.
+As the bridge picks this up, it sets `reachable`.
 
 ### End Devices
 Technically, Zigbee end devices are unreachable almost all of the time.
@@ -57,14 +56,13 @@ Messages to an end device are delivered to its parent router, who saves them for
 Periodically, the end device wakes up and "polls" its parent, it asks its parent if there's any messages.
 "Light sleepers" poll their parent router at least every 7.5 seconds, and appear to be responding to requests, albeit with a delay.
 "Deep sleepers" poll their parent at longer intervals (up to several hours), and appear to be dead.
-The gateway needs to hold any requests, until the end device is awake.
+The bridge needs to hold any requests, until the end device is awake.
 The pending requests are exposed through `config.pending`.
 
 ### What Happens When `reachable` Is `false`?
-The Hue bridge and deCONZ handle a `reachable` value of `false` differently:
-- The Hue API continues to accept PUT requests, returning OK.  Initially, it still sends the corresponding commands to the Zigbee device.  After some time, it concludes that the device really is unreachable, stops polling it, and silently drops any requests to it, while still returning OK to the API call;
-- The native HomeKit function of the Hue bridge returns an error on `read` or `write`, and doesn't send the corresponding Zigbee commands, even when the API still would;
-- The deCONZ API returns api error 202 (201 before v2.10) and doesn't send the corresponding Zigbee command(s).
+The Hue API continues to accept PUT requests, returning OK.  Initially, it still sends the corresponding commands to the Zigbee device.  After some time, it concludes that the device really is unreachable, stops polling it, and silently drops any requests to it, while still returning OK to the API call.
+
+The native HomeKit function of the Hue bridge returns an error on `read` or `write`, and doesn't send the corresponding Zigbee commands, even when the API still would.
 
 ## Homebridge Hue
 Because _No Response_ cannot be set or cleared directly from an accessory, Homebridge Hue exposes `reachable` as
@@ -77,7 +75,6 @@ set `noResponse`.
 When the API reports a resource with `reachable` `false`, Homebridge Hue sets _Status Fault_.
 It clears _Status Fault_ when `reachable` becomes `true` again.
 Otherwise, Homebridge Hue does not handle `reachable` in any special way.
-In particular, the deCONZ api error 202 is logged, but not returned to HomeKit.
 
 Like any number or boolean characteristic, _Status Fault_ can be used on HomeKit automations.
 
@@ -92,4 +89,4 @@ To address these issues, the `noResponse` setting was introduced.
 To change the default behaviour, set `noResponse`, in [config.json](Configuration).
 When `reachable` becomes `false` and `noResponse ` is set, Homebridge Hue, in addition to setting _Status Fault_:
 - Returns an error response on a HomeKit `read` of _On_ or _Active_;
-- Returns an error response on a HomeKit `write` for any `state` attribute, but still sends the corresponding request to the Hue bridge or deCONZ gateway.
+- Returns an error response on a HomeKit `write` for any `state` attribute, but still sends the corresponding request to the Hue bridge.
