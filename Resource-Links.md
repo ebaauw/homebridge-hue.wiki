@@ -1,12 +1,11 @@
 ## Introduction
 
-A resource link is a type of resource on the Hue bridge or deCONZ gateway.
-Resource links are maintained using the [Hue API](https://developers.meethue.com/develop/get-started-2/)
-or the [deCONZ API](https://dresden-elektronik.github.io/deconz-rest-doc/),
+A resource link is a type of resource on the Hue bridge.
+Resource links are maintained using the [Hue API](https://developers.meethue.com/develop/get-started-2/),
 through the `/resourcelinks` endpoint.
 
 As the name suggests, a resource link contains a list of links to other resources.
-The Hue bridge and deCONZ gateway don't do anything with resource links,
+The Hue bridge doesn't do anything with resource links,
 but API clients can use these to keep track of what resources belong together, interact with each other.
 For instance, the Hue app will create a resource link per formula, referring to all the CLIP sensors, rules, groups, scenes, etc.,
 created for that formula.
@@ -40,7 +39,6 @@ Homebridge Hue recognises the following types of resource links:
 Type | Resources | Description
 ---- | --------- | -----------
 `blacklist` | `/lights`<br>`/groups`<br>`/scenes`<br>`/sensors`<br>`/schedules`<br>`/rules`<br> | Blacklist of resources **not** to expose.<br>Takes precedence over `config.json` settings.<br>Multiple `blacklist` resource links can be used; Homebridge Hue combines these into a single blacklist.<br>Note that deCONZ doesn't support `/scenes` resources.
-`lightlist` | `/lights` | Workaround for deCONZ issue [#2473](https://github.com/dresden-elektronik/deconz-rest-plugin/issues/2473).<br>Homebridge Hue will delay the startup of Homebridge, until all linked `/lights` resources are exposed by the API.<br>Multiple `lightlist` resource links can be used; Homebridge Hue combines these into a single list.
 `multiclip` | `/sensors` | CLIP sensors to combine into a single accessory.<br>The HomeKit services for the linked CLIP `/sensors` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to mimic a physical sensor with multiple resources.<br>Multiple `multiclip` resource links can be used, each specifying a different accessory.
 `multilight` | `/lights` | Lights to combine into a single accessory.<br>The HomeKit services for the linked `/lights` resources are exposed under a single HomeKit accessory, to mitigate the HomeKit limit of 149 bridged accessories per HomeKit bridge (i.c. Homebridge), or to expose a luminary with multiple lightbulbs or spots as single accessory.<br>Multiple `multilight` resource links can be used, each specifying a different accessory.
 `outlet` | `/lights`<br>`/groups` | Groups and lights to expose using an _Outlet_ service instead of _Lightbulb_.<br>Multiple `outlet` resource links can be used.
@@ -63,11 +61,7 @@ Note that you need to specify all resources under `links` when updating the reso
 You cannot add or remove a single entry from `links`;
 - To delete a resource link, do a DELETE of `/resourcelinks/`_id_.
 
-Note that the deCONZ API documentation fails to mention resource links, but they work just like the Hue API.
-<br>Note that, unlike the Hue bridge, the deCONZ gateway doesn't update resource links automatically, when a linked resource is deleted.
-
 The `ph` command-line utility supports maintaining some of the resource links, issue `ph -h` for details:
-- `ph lightlist` creates or updates a `lightest` resource link, linking all `/lights` resources currently exposed;
 - `ph outlet` creates or updates an initial `outlet` resource link, linking all `/lights` resource with a `type` that includes `plug`.
 - `ph switch` creates or updates a `switch` resource link, linking all `/lights` resources with a `type` that includes `on/off`.
 
@@ -167,26 +161,6 @@ $ ph get /resourcelinks/4
   "links": [
     "/lights/1",
     "/lights/2",
-    "/lights/3"
-  ],
-  "name": "homebridge-hue",
-  "owner": "**********",
-  "recycle": false,
-  "type": "Link"
-}
-```
-
-### Light List
-To create a light list:
-```
-$ ph lightlist -v
-ph lightlist: /resourcelinks/1: 2 lights
-$ ph get /resourcelinks/1
-{
-  "classid": 1,
-  "description": "lightlist",
-  "links": [
-    "/lights/1",
     "/lights/3"
   ],
   "name": "homebridge-hue",
