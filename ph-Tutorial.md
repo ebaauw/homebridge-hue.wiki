@@ -1,75 +1,53 @@
-Homebridge Hue includes the `ph` command-line utility to interact with the Hue and/or deCONZ API from the command line.
-It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the bridge or gateway).
-It can be included in shell scripts, as a backup to re-create your bridge/gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
+Homebridge Hue includes the `ph` command-line utility to interact with the Hue API from the command line.
+It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the bridge).
+It can be included in shell scripts, as a backup to re-create your bridge configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
 
 ## Initial Setup
 When Homebridge Hue was installed through the Homebridge UI, or through `sudo npm -g i homebridge-hue`, `npm` should have installed `ph`.
 If not, you might need to run `npx ph`.
 
-By default, `ph` tries to connect to deCONZ running at port 80 of the local host.
-If you're not running deCONZ locally, `ph` will report an error, and you'll need to specify to `ph` where to find the bridge/gateway.
-```
-$ ph config
-ph: localhost: request 1: GET /config
-ph: warning: localhost: request 1: 127.0.0.1:80: cannot connect: ECONNREFUSED
-ph: error: localhost: not a Hue bridge nor deCONZ gateway
-```
+You'll need to specify to `ph` where to find the bridge.
 
 ### Locating a Remote Bridge or Gateway.
-To find the IP addresses (and ports) of the bridges and/or gateways on your local network, use `ph discover`:
+To find the IP addresses (and ports) of the bridges on your local network, use `ph discover`:
 ```
 $ ph discover
 {
   "192.x.x.10": {
-    "apiversion": "1.44.0",
+    "apiversion": "1.61.0",
     "bridgeid": "ECB5FAFFFE0A55DA",
-    "datastoreversion": "103",
+    "datastoreversion": "165",
     "factorynew": false,
     "mac": "ec:b5:fa:0a:55:da",
     "modelid": "BSB002",
     "name": "hue-3",
     "replacesbridgeid": null,
     "starterkitid": "",
-    "swversion": "1945091050"
-  },
-  "192.x.x.101": {
-    "apiversion": "1.16.0",
-    "bridgeid": "00212EFFFF05BBDB",
-    "datastoreversion": "93",
-    "devicename": "RaspBee II",
-    "factorynew": false,
-    "mac": "dc:a6:32:e0:1a:6a",
-    "modelid": "deCONZ",
-    "name": "pi1",
-    "replacesbridgeid": null,
-    "starterkitid": "",
-    "swversion": "2.11.5"
+    "swversion": "1961135030"
   }
 }
 ```
-In the above example, it finds Hue bridge at 192.x.x.10 and a deCONZ gateway at 192.x.x.101.
-Both are running at (default) port 80.
+In the above example, it finds Hue bridge at 192.x.x.10.
 
-### Specifying a Remote Bridge or Gateway
-Now, we can specify the location of the server using the `-H` option:
+### Specifying a Hue Bridge
+Now, we can specify the location of the bridge using the `-H` option:
 ```
-$ ph -H 192.x.x.101 config
+$ ph -H 192.x.x.10 config
 {
-  "apiversion": "1.16.0",
-  "bridgeid": "00212EFFFF05BBDB",
-  "datastoreversion": "93",
-  "devicename": "RaspBee II",
+  "name": "hue-3",
+  "datastoreversion": "165",
+  "swversion": "1961135030",
+  "apiversion": "1.61.0",
+  "mac": "ec:b5:fa:0a:55:da",
+  "bridgeid": "ECB5FAFFFE0A55DA",
   "factorynew": false,
-  "mac": "dc:a6:32:e0:1a:6a",
-  "modelid": "deCONZ",
-  "name": "pi1",
   "replacesbridgeid": null,
-  "starterkitid": "",
-  "swversion": "2.11.5"
+  "modelid": "BSB002",
+  "starterkitid": ""
 }
 ```
-Note that `config` does an unauthenticated request to get the basic configuration of the bridge or gateway.
-This info is also returned by `ph discover`, checking that the discovered bridge or gateway is indeed reachable.
+Note that `config` does an unauthenticated request to get the basic configuration of the bridge.
+This info is also returned by `ph discover`, checking that the discovered bridge is indeed reachable.
 
 Alternatively, you can set the `PH_HOST` environment variable, so you don't have to specify `-H` with each call:
 ```
@@ -100,9 +78,8 @@ ph createuser: request 1: POST / {"devicetype":"ph#macmini"}
 ph createuser: error: request 1: api error 101: link button not pressed
 ```
 
-That didn't work, as the bridge/gateway wants confirmation that it's OK to give out a new API key.
+That didn't work, as the bridge wants confirmation that it's OK to give out a new API key.
 For the Hue bridge, this is done by pressing the link button on the Hue bridge.
-For deCONZ, this is done through Phoscon: in the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app_.
 Do so, and issue another `ph createuser`:
 ```
 $ ph createuser
@@ -114,9 +91,10 @@ It also stores the API key in `~/.ph`, so you don't have to specify it for furth
 ## Help
 Run `ph -h` to see the commands and options `ph` supports:
 ```
-Command line interface to Philips Hue or deCONZ API.
+$ ph -h
+Command line interface to Philips Hue API.
 
-Usage: ph [-hVDp] [-H hostname[:port]] [-u username] [-t timeout] command [argument ...]
+Usage: ph [-hVD] [-H hostname] [-u username] [-t timeout] command [argument ...]
 
 Parameters:
   -h, --help
@@ -126,13 +104,10 @@ Parameters:
   Print version and exit.
 
   -D, --debug
-  Print debug messages for communication with Hue bridge / deCONZ gateway.
+  Print debug messages for communication with the Hue bridge.
 
-  -p, --phoscon
-  Imitate the Phoscon app.  Only works for deCONZ.
-
-  -H hostname[:port], --host=hostname[:port]
-  Connect to hostname:80 or hostname:port instead of the default localhost:80.
+  -H hostname, --host=hostname
+  Connect to hostname.
 
   -u username, --username=username
   Use username instead of the username saved in ~/.ph.
@@ -154,31 +129,28 @@ Commands:
   Delete resource from bridge/gateway with body.
 
   eventlog [-hnrs]
-  Log events from deCONZ web socket or Hue API v2 event stream.
+  Log events from the Hue API v2 event stream.
 
   discover [-hS]
-  Discover bridges/gateways.
+  Discover Hue bridges.
 
   config [-hs]
-  Retrieve bridge/gateway configuration (unauthenticated).
+  Retrieve Hue bridge configuration (unauthenticated).
 
   description [-hs]
-  Retrieve bridge/gateway description.
+  Retrieve Hue bridge description.
 
   createuser [-hv]
-  Create bridge/gateway API username.
+  Create Hue bridge API username.
 
   unlock [-hv]
-  Unlock bridge/gateway so new API username can be created.
+  Unlock Hue bridge so a new API username can be created.
 
   touchlink [-hv]
   Initiate a touchlink.
 
   search [-hv]
   Initiate a seach for new devices.
-
-  lightlist [-hv]
-  Create/update lightlist resourcelink.
 
   outlet [-hv]
   Create/update outlet resourcelink.
@@ -190,16 +162,17 @@ Commands:
   Probe light for supported colour (temperature) range.
 
   restart [-hv]
-  Restart Hue bridge or deCONZ gateway.
+  Restart Hue bridge.
 
 For more help, issue: ph command -h
 
 See https://github.com/ebaauw/homebridge-hue for more info.
-(homebridge-hue v0.13.43, node v16.16.0)
+(homebridge-hue v0.13.69, node v20.10.0)
 ```
 To see the options for a particular command, run `ph `_command_` -h`, e.g:
 ```
-Command line interface to Philips Hue or deCONZ API.
+$ ph -H 192.x.x.10 get -h
+Command line interface to Philips Hue API.
 
 Usage: ph get [-hsnjuatlkv] [path]
 
@@ -220,8 +193,8 @@ Parameters:
   -l          Limit output to leaf (non-array, non-object) key/values.
   -k          Limit output to keys. With -u output JSON array of paths.
   -v          Limit output to values. With -u output JSON array of values.
-  path        Path to retrieve from the Hue bridge / deCONZ gateway.
+  path        Path to retrieve from the Hue bridge.
 
 See https://github.com/ebaauw/homebridge-hue for more info.
-(homebridge-hue v0.13.43, node v16.16.0)
+(homebridge-hue v0.13.69, node v20.10.0)
 ```
