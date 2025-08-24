@@ -34,6 +34,7 @@ Push notifications | Y | Y | (7) | Y
 Hue light | Y | Y | Y | Y
 Other light | - | (2) | (2) | Y
 Hue smart plug | Y | Y | Y | Y
+Philips Living Whites plug | Y | - | Y | -
 Other smart plug<br>Wired switch | - | - | (2) | Y
 Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | - | Y
 Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_)<br>Hue wall switch module (_Single Press_)<br>Hue tap dial switch (buttons, _Single Press_) | (3) | (3) | (3) | (3)
