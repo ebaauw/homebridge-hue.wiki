@@ -34,7 +34,7 @@ Push notifications | Y | Y | (7) | Y
 Hue light | Y | Y | Y | Y
 Other light | - | (2) | (2) | Y
 Hue smart plug | Y | Y | Y | Y
-Philips Living Whites plug | Y | - | Y | -
+Philips Living Whites plug | Y | - (8) | Y (8) | -
 Other smart plug<br>Wired switch | - | - | (2) | Y
 Smart plug (with power consumption)<br>Wired switch (with power consumption) | - | - | - | Y
 Hue dimmer switch (_Single Press_)<br>Hue smart button (_Single Press_)<br>Hue wall switch module (_Single Press_)<br>Hue tap dial switch (buttons, _Single Press_) | (3) | (3) | (3) | (3)
@@ -75,3 +75,4 @@ Rule | - | - | Y | Y
 5. Hue bridge only supports daylight, not sunrise, sunset and extended events.
 6. Hue bridge only supports CLIPPresence, CLIPLightLevel, CLIPTemperature, CLIPHumidity, CLIPOpenClose, CLIPGenericFlag, and CLIPGenericStatus.
 7. On gen-2 (square) Hue bridges with api version from v1.48.0, the Hue bridge provides push notifications through the API v2 event stream.  Homebridge Hue uses these from version v1.13.31 onwards.
+8. See https://github.com/ebaauw/homebridge-hue/issues/1218.
