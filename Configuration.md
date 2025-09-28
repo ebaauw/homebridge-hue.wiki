@@ -21,7 +21,7 @@ Key | Default | Description
 `hueMotionTemperatureHistory` | `false` | Flag whether to expose the ZLLTemperature/ZHATemperature sensor resource for the Hue motion sensor as a separate HomeKit accessory, to enable temperature history in Eve, next to the motion history. `nativeHomeKitSensors` needs to be false for the history to work.
 `homebridgeDeconz` | | The ID of the migration resource link maintained by Homebridge deCONZ.  When set, Homebridge Hue blacklists the resources exposed by Homebridge deCONZ. 
 `homebridgeHue2` | | The ID of the migration resource link maintained by Homebridge Hue2.  When set, Homebridge Hue blacklists resources exposed by Homebridge Hue2. 
-`lights` | `false` | Flag whether to expose Hue bridge lights to HomeKit.
+`lights` | `false` | Flag whether to expose Hue bridge `/lights` resources to HomeKit.<br>The Hue bridge API exposes lights, plugs and wired switches as `/lights` resources.
 `linkButton` | | Flag whether to expose the link button on the Hue bridge.<br>By default, the link button is exposed for the gen-1 (round) Hue bridge, and for the gen-2 (square) Hue bridge with old firmware (API version < 1.31.0).
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
@@ -39,7 +39,7 @@ Key | Default | Description
 `scenes` | `false` | Flag whether to expose Hue bridge scenes to HomeKit. <br>Note that `GroupScene` scenes are exposed under their corresponding group, and `LightScene` and v1 scenes under group 0, so make sure the group is exposed.
 `scenesAsSwitch` | `false` | Flag whether to expose scenes as standard _Switch_ services, so they'll be visible in Apple's Home app. <br>Note that with this setting, Siri will activate all scenes when you turn on the room.
 `schedules` | `false` | Flag whether to expose Hue bridge schedules to HomeKit.
-`sensors` | `false` | Flag whether to expose Hue bridge sensors to HomeKit.
+`sensors` | `false` | Flag whether to expose Hue bridge `/sensors` resources to HomeKit.<br>The Hue bridge API exposes sensors and wireless switches using `/sensors` resources.
 `stealth` | `false` | Stealth mode: don't make any calls to the Internet.<br>Don't contact the MeetHue nor Phoscon portals; only use local discovery.  Don't check for the latest version with the NPM registry.
 `timeout` | `5` | The timeout in seconds to wait for a response from a Hue bridge (or the Meethue portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if homebridge-hue reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
 `users` | `{}` | A dictionary containing a key/value-pair per Hue bridge, where the key holds the bridge ID (in uppercase) and the value holds the bridge username (case sensitive), effectively a security token to access the bridge.  When connecting to a new bridge, homebridge-hue will create the username, and prompt to edit `config.json`.
