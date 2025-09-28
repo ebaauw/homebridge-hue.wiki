@@ -25,8 +25,8 @@ Key | Default | Description
 `linkButton` | | Flag whether to expose the link button on the Hue bridge.<br>By default, the link button is exposed for the gen-1 (round) Hue bridge, and for the gen-2 (square) Hue bridge with old firmware (API version < 1.31.0).
 `lowBattery` | `25` | The battery level threshold for `Status Low Battery`.
 `name` | | The prefix homebridge uses for log (debug, error) messages issued by homebridge-hue. <br>Highly recommended to set this to `"Hue"`.
-`nativeHomeKitLights` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose lights.  With this setting, homebridge-hue does not expose Philips Hue lights, connected to a v2 (square) Hue bridge.
-`nativeHomeKitSensors` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose sensors.  With this setting, homebridge-hue doesn’t expose Philips Hue motion sensors, dimmer switches, and tab switches, connected to a v2 (square) Hue bridge.
+`nativeHomeKitLights` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose `/lights` resources.  With this setting, homebridge-hue does not expose Philips Hue lights and plugs, connected to a v2 (square) Hue bridge.
+`nativeHomeKitSensors` | `true` | Indicates that you use the native HomeKit feature of the v2 (square) Hue bridge to expose `/sensors` resources.  With this setting, homebridge-hue does not expose Philips Hue sensors and wireless switches, connected to a v2 (square) Hue bridge.
 `noDeconz` | `false` | Do not discover deCONZ gateways.
 `noResponse` | `false` | Report unreachable lights as _No Response_ in HomeKit.
 `ownResourceLinks` | `false` | Only consider `resourcelinks` created by the API key (`username`) used by Homebridge Hue itself.
